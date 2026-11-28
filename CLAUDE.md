@@ -30,7 +30,7 @@ både ljust och mörkt läge samt SV/EN.
 - **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (teknikbandet:
   svart band (`--bandbg`, lite ljusare i mörkt läge) med bara loggor, namnet visas som tooltip och
   aria-label. `ICONS` har SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor (Kafka, Django,
-  MCP, Java, OpenAI) visas vita, AWS i orange. Röda punkter mellan), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+  MCP, Java, OpenAI) visas vita, AWS i orange. Bandet är halvtransparent med blur, inga punkter mellan loggorna), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
