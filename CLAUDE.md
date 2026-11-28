@@ -1,0 +1,63 @@
+# JBM Systems: hemsida (jbmsystems.se)
+
+Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre seniora utvecklare
+(Malik Musovic, Bari Hisham, Johan Marbinah) med 4–6 års erfarenhet från bland annat Tietoevry,
+HiQ och Softronic. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
+ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
+
+## Struktur
+
+- `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
+- `src/assets/*.jpg`: porträtt (600 px, kvadratiska).
+- `scripts/build.py`: bäddar in porträtten som base64 och skriver `index.html`.
+- `index.html`: byggd, fristående fil som laddas upp till webbhotellet. Redigera aldrig för hand.
+- `brand/`: profilbild/logga (`jbm.` med röd punkt på #151515).
+
+Efter varje ändring: `python3 scripts/build.py`, öppna `index.html` i webbläsaren och kontrollera
+både ljust och mörkt läge samt SV/EN.
+
+## Hur sidan fungerar
+
+- **Design:** "Manifest" (inspirerad av metic. via Mobbin). Accentfärg röd `#e5352b`, typsnitt Inter.
+- **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
+  `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
+- **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
+  Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
+  lägg till nyckeln i `EN`.
+- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `ROW1`/`ROW2` (det röda
+  teknikbandet), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`.
+  Om Cal.com inte laddat efter 8 s visas ett eget reservkort (kalender + tider) som skickar
+  förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, alla dagar
+  09:00–16:30, 90 dagar framåt, tidszon Europe/Stockholm.
+
+## Cal.com (konto jbmsystems)
+
+- Event "Introsamtal", 30 min, plats Cal Video. Tillgänglighet mån–sön 09–17, Europe/Stockholm,
+  ingen gräns för hur långt fram man kan boka. 24-timmarsformat, veckan börjar på måndag.
+- Kalender: one.com via CalDAV, krockkontroll aktiv. Bokningar hamnar i one.com-kalendern.
+- Teams: beskrivningen säger att kunden kan skicka en Teams-inbjudan till kontakt@jbmsystems.se.
+
+## Deploy
+
+- Netlify (projekt `jbmsystems-web`) bygger enligt `netlify.toml` och publicerar bara `dist/`.
+- Varje push till `main` går live. Varje pull request får en egen förhandslänk.
+- Repot är publikt (krav för Netlifys gratisplan). Lägg aldrig in lösenord, tokens eller
+  interna anteckningar här.
+
+## Regler för innehåll och copy
+
+- Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
+- Skriv aldrig att bolaget är "litet".
+- Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
+- **Inga leverantörsloggor** (AWS, Azure, Microsoft, Snowflake m.fl.) utan partneravtal. Teknik
+  nämns som ren text, som i det röda bandet.
+- Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
+  "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood".
+
+## Att göra
+
+- Hosting på jbmsystems.se (ladda upp `index.html`).
+- LinkedIn-länkar och enhetliga porträtt.
+- Eventuellt en fjärde konsult (CV + bild).
+- Johans AI-102-badge (Credly) när den finns.
