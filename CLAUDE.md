@@ -61,7 +61,7 @@ både ljust och mörkt läge samt SV/EN.
 - Koppla jbmsystems.se. Kräver inloggning i one.coms kontrollpanel (kontot som köpte domänen,
   inte mejlinloggningen). Under DNS-inställningar: A-poster för `jbmsystems.se` → `185.199.108.153`,
   `185.199.109.153`, `185.199.110.153`, `185.199.111.153` och CNAME `www` → `jbmsystems.github.io`.
-  Rör inte MX. Sätt sedan Custom domain `jbmsystems.se` och Enforce HTTPS under repots
+  Ta bort eventuell gammal A-post mot one.coms webbhotell. Rör inte MX. Sätt sedan Custom domain `jbmsystems.se` och Enforce HTTPS under repots
   Settings → Pages (inte förrän DNS pekar rätt, annars slutar github.io-adressen fungera).
 - LinkedIn-länkar och enhetliga porträtt.
 - Eventuellt en fjärde konsult (CV + bild).
