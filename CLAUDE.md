@@ -10,7 +10,7 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
 - `src/assets/*.jpg`: porträtt (600 px, kvadratiska).
 - `scripts/build.py`: bäddar in porträtten som base64 och skriver `index.html`.
-- `index.html`: byggd, fristående fil (Netlify bygger om den vid deploy). Redigera aldrig för hand.
+- `index.html`: byggd, fristående fil (byggs om vid deploy). Redigera aldrig för hand.
 - `brand/`: profilbild/logga (`jbm.` med röd punkt på #151515).
 
 Efter varje ändring: `python3 scripts/build.py`, öppna `index.html` i webbläsaren och kontrollera
@@ -40,9 +40,10 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Deploy
 
-- Netlify (projekt `jbmsystems-web`) bygger enligt `netlify.toml` och publicerar bara `dist/`.
-- Varje push till `main` går live. Varje pull request får en egen förhandslänk.
-- Repot är publikt (krav för Netlifys gratisplan). Lägg aldrig in lösenord, tokens eller
+- GitHub Pages via `.github/workflows/deploy.yml`: bygger `index.html` och publicerar bara `dist/`.
+- Varje push till `main` går live, adress tills domänen är kopplad:
+  https://jbmsystems.github.io/jbmsystems-web/
+- Repot är publikt (krav för gratis GitHub Pages). Lägg aldrig in lösenord, tokens eller
   interna anteckningar här.
 
 ## Regler för innehåll och copy
@@ -57,9 +58,11 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
-- Peka jbmsystems.se mot Netlify. Kräver inloggning i one.coms kontrollpanel (kontot som köpte
-  domänen, inte mejlinloggningen). Under DNS-inställningar: A-post `jbmsystems.se` → `75.2.60.5`,
-  CNAME `www` → `jbmsystems-web.netlify.app`. Rör inte MX. Domänen är redan tillagd i Netlify.
+- Koppla jbmsystems.se. Kräver inloggning i one.coms kontrollpanel (kontot som köpte domänen,
+  inte mejlinloggningen). Under DNS-inställningar: A-poster för `jbmsystems.se` → `185.199.108.153`,
+  `185.199.109.153`, `185.199.110.153`, `185.199.111.153` och CNAME `www` → `jbmsystems.github.io`.
+  Rör inte MX. Sätt sedan Custom domain `jbmsystems.se` och Enforce HTTPS under repots
+  Settings → Pages (inte förrän DNS pekar rätt, annars slutar github.io-adressen fungera).
 - LinkedIn-länkar och enhetliga porträtt.
 - Eventuellt en fjärde konsult (CV + bild).
 - Johans AI-102-badge (Credly) när den finns.
