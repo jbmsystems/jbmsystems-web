@@ -42,7 +42,7 @@ både ljust och mörkt läge samt SV/EN.
 
 - GitHub Pages via `.github/workflows/deploy.yml`: bygger `index.html` och publicerar bara `dist/`.
 - Varje push till `main` går live, adress tills domänen är kopplad:
-  https://jbmsystems.github.io/jbmsystems-web/
+  https://jbmsystems.github.io/
 - Repot är publikt (krav för gratis GitHub Pages). Lägg aldrig in lösenord, tokens eller
   interna anteckningar här.
 

@@ -1,4 +1,4 @@
-# jbmsystems-web
+# jbmsystems.github.io
 
 Hemsidan för JBM Systems AB, jbmsystems.se.
 
