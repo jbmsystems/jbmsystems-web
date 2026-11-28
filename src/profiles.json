@@ -74,7 +74,7 @@
       "photo": "malik.jpg",
       "name": "Malik Musovic",
       "role": {"sv": "Plattformsingenjör", "en": "Platform engineer"},
-      "years": {"sv": "5+ år som utvecklare", "en": "5+ years as a developer"},
+      "years": {"sv": "7+ år som utvecklare", "en": "7+ years as a developer"},
       "summary": {
         "sv": "Plattformsingenjör med erfarenhet av backend, frontend och infrastruktur. Bygger och moderniserar interna utvecklarplattformar i Django, driftar kritiska tjänster och har levererat i hela stacken inom bank, tillverkning och logistik.",
         "en": "Platform engineer with experience across backend, frontend and infrastructure. Builds and modernises internal developer platforms in Django, runs critical services and has delivered across the full stack in banking, manufacturing and logistics."

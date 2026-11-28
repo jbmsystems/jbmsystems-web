@@ -1,7 +1,7 @@
 # JBM Systems: hemsida (jbmsystems.se)
 
 Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre seniora utvecklare
-(Malik Musovic, Bari Hisham, Johan Marbinah) med 4–6 års erfarenhet från bland annat Tietoevry,
+(Malik Musovic, Bari Hisham, Johan Marbinah) med 4–7 års erfarenhet från bland annat Tietoevry,
 HiQ och Softronic. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
 
