@@ -57,7 +57,9 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
-- Peka jbmsystems.se mot Netlify (DNS hos one.com, rör inte MX).
+- Peka jbmsystems.se mot Netlify. Kräver inloggning i one.coms kontrollpanel (kontot som köpte
+  domänen, inte mejlinloggningen). Under DNS-inställningar: A-post `jbmsystems.se` → `75.2.60.5`,
+  CNAME `www` → `jbmsystems-web.netlify.app`. Rör inte MX. Domänen är redan tillagd i Netlify.
 - LinkedIn-länkar och enhetliga porträtt.
 - Eventuellt en fjärde konsult (CV + bild).
 - Johans AI-102-badge (Credly) när den finns.
