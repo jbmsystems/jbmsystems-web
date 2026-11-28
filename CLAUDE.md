@@ -29,6 +29,8 @@ både ljust och mörkt läge samt SV/EN.
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (det röda bandet:
   branscher vi har levererat inom, SV/EN, bara branscher som går att stå för), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
+  döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
   (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se.
   Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
