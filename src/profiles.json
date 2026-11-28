@@ -29,7 +29,7 @@
       "photo": "johan.jpg",
       "name": "Johan Marbinah",
       "role": {"sv": "AI-ingenjör", "en": "AI engineer"},
-      "years": {"sv": "4+ år som utvecklare", "en": "4+ years as a developer"},
+      "years": {"sv": "5+ år som utvecklare", "en": "5+ years as a developer"},
       "summary": {
         "sv": "AI-ingenjör med fokus på AI-lösningar i Azure. Jobbar genom hela uppdraget, från pre-sales-workshops och AI-roadmap till arkitektur, leverans och skalning. Har arbetat mot myndigheter, tillverkande industri och större företag.",
         "en": "AI engineer focused on AI solutions in Azure. Works across the whole engagement, from pre-sales workshops and AI roadmaps to architecture, delivery and scaling. Has worked with government agencies, manufacturing and larger enterprises."
@@ -119,7 +119,7 @@
       "photo": "bari.jpg",
       "name": "Bari Hisham",
       "role": {"sv": "Systemutvecklare", "en": "Software engineer"},
-      "years": {"sv": "Utvecklare sedan 2022", "en": "Developer since 2022"},
+      "years": {"sv": "5+ år som utvecklare", "en": "5+ years as a developer"},
       "summary": {
         "sv": "Systemutvecklare inom fullstack, mikrotjänster och integrationer. Arbetar just nu med en intern AI-chatt med RAG i försäkringsbranschen och har tidigare byggt integrationer mellan system med Kafka.",
         "en": "Software engineer working across full-stack, microservices and integrations. Currently builds an internal AI chat with RAG in insurance, and has previously built system integrations with Kafka."
