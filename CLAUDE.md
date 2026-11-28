@@ -10,7 +10,7 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
 - `src/assets/*.jpg`: porträtt (600 px, kvadratiska).
 - `scripts/build.py`: bäddar in porträtten som base64 och skriver `index.html`.
-- `index.html`: byggd, fristående fil som laddas upp till webbhotellet. Redigera aldrig för hand.
+- `index.html`: byggd, fristående fil (Netlify bygger om den vid deploy). Redigera aldrig för hand.
 - `brand/`: profilbild/logga (`jbm.` med röd punkt på #151515).
 
 Efter varje ändring: `python3 scripts/build.py`, öppna `index.html` i webbläsaren och kontrollera
@@ -57,7 +57,7 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
-- Hosting på jbmsystems.se (ladda upp `index.html`).
+- Peka jbmsystems.se mot Netlify (DNS hos one.com, rör inte MX).
 - LinkedIn-länkar och enhetliga porträtt.
 - Eventuellt en fjärde konsult (CV + bild).
 - Johans AI-102-badge (Credly) när den finns.
