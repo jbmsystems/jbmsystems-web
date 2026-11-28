@@ -119,6 +119,7 @@ def render(p: dict, lang: str) -> str:
 <section><h2>{lab['edu']}</h2><p>{esc(p['edu'][lang])}</p></section>
 {cert}
 <section><h2>{lab['lang']}</h2><p>{esc(p['lang'][lang])}</p></section>
+<section><h2>{lab['work']}</h2><p>{esc(lab['workText'])}</p></section>
 </div></div>
 <div class="foot"><span>{lab['footer']} <b>kontakt@jbmsystems.se</b></span><span class="mono">jbmsystems.se<span class="r">.</span></span></div>
 </div></body></html>"""

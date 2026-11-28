@@ -4,6 +4,8 @@ Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre senio
 (Malik Musovic, Bari Hisham, Johan Marbinah) med 4–7 års erfarenhet från bland annat Tietoevry,
 HiQ och Softronic. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
+Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
+Det står i inledningen, under Teamet och i profilerna (rutan "Säkerhet och plats").
 
 ## Struktur
 
@@ -27,10 +29,10 @@ både ljust och mörkt läge samt SV/EN.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
-- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (teknikbandet:
+- **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med), `STACK` (teknikerlista), `BAND` (teknikbandet:
   svart band (`--bandbg`, lite ljusare i mörkt läge) med bara loggor, namnet visas som tooltip och
   aria-label. `ICONS` har SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor (Kafka, Django,
-  MCP, Java, OpenAI) visas vita, AWS i orange. Helsvart band, inga punkter mellan loggorna), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+  MCP, Java, OpenAI) visas vita, AWS i orange. Helsvart band, inga punkter mellan loggorna), `feat`/`more` (leveranser/case med filter `FILT`, `w` = vem av oss som gjorde uppdraget), `team` (`y` = år som utvecklare).
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
@@ -72,6 +74,9 @@ både ljust och mörkt läge samt SV/EN.
   Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
+- Sidan riktar sig främst till mäklare och ramavtalsleverantörer: "Som underleverantör" står först under
+  Anlita oss. Skriv inte "Inga mellanhänder" och länka inte till frilansare (underleverantörer får ofta inte
+  anlita egna underleverantörer).
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood".
 

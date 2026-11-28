@@ -9,7 +9,7 @@
       "edu": "Utbildning",
       "cert": "Certifiering",
       "lang": "Språk",
-      "footer": "Fullständigt CV med referenser skickas på begäran:"
+      "footer": "Fullständigt CV med referenser skickas på begäran:", "work": "Säkerhet och plats", "workText": "Svensk medborgare, kan säkerhetsprövas. Hybrid eller på plats i Stockholm."
     },
     "en": {
       "doc": "Consultant profile",
@@ -20,7 +20,7 @@
       "edu": "Education",
       "cert": "Certification",
       "lang": "Languages",
-      "footer": "Full CV with references available on request:"
+      "footer": "Full CV with references available on request:", "work": "Clearance and location", "workText": "Swedish citizen, can be security vetted. Hybrid or on site in Stockholm."
     }
   },
   "people": [
