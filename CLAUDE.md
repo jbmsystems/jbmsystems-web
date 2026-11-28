@@ -12,13 +12,16 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 - `scripts/build.py`: bäddar in porträtten som base64 och skriver `index.html`.
 - `index.html`: byggd, fristående fil (byggs om vid deploy). Redigera aldrig för hand.
 - `brand/`: profilbild/logga (`jbm.` med röd punkt på #151515).
+- `profiler/*.pdf`: ensidiga konsultprofiler per person, på svenska och engelska. Genereras från
+  `src/profiles.json` med `python3 scripts/profiles.py` (kräver Playwright) och checkas in.
+  `src/fonts/` har typsnitten (OFL) som bäddas in i PDF:erna.
 
 Efter varje ändring: `python3 scripts/build.py`, öppna `index.html` i webbläsaren och kontrollera
 både ljust och mörkt läge samt SV/EN.
 
 ## Hur sidan fungerar
 
-- **Design:** "Manifest" (inspirerad av metic. via Mobbin). Accentfärg röd `#e5352b`, typsnitt Inter.
+- **Design:** "Manifest" (inspirerad av metic. via Mobbin). Accentfärg röd `#e5352b`, typsnitt Hanken Grotesk och JetBrains Mono.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
@@ -26,6 +29,10 @@ både ljust och mörkt läge samt SV/EN.
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `ROW1`/`ROW2` (det röda
   teknikbandet), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
+  (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se.
+  Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
+  står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`.
   Om Cal.com inte laddat efter 8 s visas ett eget reservkort (kalender + tider) som skickar
   förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, alla dagar

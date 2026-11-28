@@ -1,0 +1,160 @@
+{
+  "labels": {
+    "sv": {
+      "doc": "Konsultprofil",
+      "summary": "Sammanfattning",
+      "assignments": "Utvalda uppdrag",
+      "earlier": "Tidigare",
+      "tech": "Teknik",
+      "edu": "Utbildning",
+      "cert": "Certifiering",
+      "lang": "Språk",
+      "footer": "Fullständigt CV med referenser skickas på begäran:"
+    },
+    "en": {
+      "doc": "Consultant profile",
+      "summary": "Summary",
+      "assignments": "Selected assignments",
+      "earlier": "Earlier",
+      "tech": "Technology",
+      "edu": "Education",
+      "cert": "Certification",
+      "lang": "Languages",
+      "footer": "Full CV with references available on request:"
+    }
+  },
+  "people": [
+    {
+      "slug": "johan-marbinah",
+      "photo": "johan.jpg",
+      "name": "Johan Marbinah",
+      "role": {"sv": "AI-ingenjör", "en": "AI engineer"},
+      "years": {"sv": "4+ år som utvecklare", "en": "4+ years as a developer"},
+      "summary": {
+        "sv": "AI-ingenjör med fokus på AI-lösningar i Azure. Jobbar genom hela uppdraget, från pre-sales-workshops och AI-roadmap till arkitektur, leverans och skalning. Har arbetat mot myndigheter, tillverkande industri och större företag.",
+        "en": "AI engineer focused on AI solutions in Azure. Works across the whole engagement, from pre-sales workshops and AI roadmaps to architecture, delivery and scaling. Has worked with government agencies, manufacturing and larger enterprises."
+      },
+      "assignments": [
+        {
+          "title": {"sv": "Dokumentanalys med AI, statlig myndighet", "en": "AI document analysis, government agency"},
+          "meta": {"sv": "Via Softronic, 2024–", "en": "Via Softronic, 2024–"},
+          "text": {
+            "sv": "Ledde pre-sales-workshops och tog fram en teknisk roadmap som ledde till förlängt avtal. Byggde ett agentiskt flöde i LangChain och LangGraph på Azure Functions som tolkar 100+ tillståndsbeslut i PDF till strukturerad JSON, styrt av 15+ versionerade Pydantic-scheman. Egen utvärdering med LLM-as-a-judge som poängsätter träffsäkerheten och driver automatisk korrigering.",
+            "en": "Led pre-sales workshops and a technical roadmap that secured a contract extension. Built an agentic pipeline in LangChain and LangGraph on Azure Functions that parses 100+ permit decisions in PDF into structured JSON, governed by 15+ versioned Pydantic schemas. Custom LLM-as-a-judge evaluation scores accuracy and drives automated correction."
+          }
+        },
+        {
+          "title": {"sv": "AI för produktdatakvalitet, grossistbranschen", "en": "AI for product data quality, wholesale"},
+          "meta": {"sv": "Via Softronic, 2024–", "en": "Via Softronic, 2024–"},
+          "text": {
+            "sv": "Från PoC på 10 000 artiklar till hela katalogen på 300 000+ artiklar. Azure Document Intelligence, LangGraph och ett FastAPI-backend på App Service, skalat med Azure Service Bus. Analys av tokenkostnad mellan modeller och batchstrategier för att hålla nere priset.",
+            "en": "From a 10,000-item PoC to the full catalogue of 300,000+ items. Azure Document Intelligence, LangGraph and a FastAPI backend on App Service, scaled with Azure Service Bus. Token cost analysis across models and batching strategies to keep the price down."
+          }
+        },
+        {
+          "title": {"sv": "AI-sök och RAG, a-kassa och idrottsförbund", "en": "AI search and RAG, unemployment fund and sports federations"},
+          "meta": {"sv": "Via Softronic, 2024–", "en": "Via Softronic, 2024–"},
+          "text": {
+            "sv": "Index i Azure AI Search från grunden, inläsning från SharePoint och SiteVision via Azure Functions, ETL med Azure Data Factory och en RAG-chatt med Azure OpenAI. Även en MCP-server för långtidsminne mellan agenter i Copilot Studio.",
+            "en": "Azure AI Search indexes from scratch, ingestion from SharePoint and SiteVision via Azure Functions, ETL with Azure Data Factory and a RAG chatbot on Azure OpenAI. Also an MCP server for long-term memory across agents in Copilot Studio."
+          }
+        }
+      ],
+      "earlier": {
+        "sv": "Tietoevry: frontend i React för nytt pensionssystem, försäkringsbolag (2023–2024). HiQ: fullstack och dataanalys för elektrifiering av lastbilar, fordonsindustri (2022–2023).",
+        "en": "Tietoevry: React frontend for a new pension system, insurance company (2023–2024). HiQ: full-stack and data analysis for truck electrification, automotive (2022–2023)."
+      },
+      "tech": ["Python", "TypeScript", "LangChain", "LangGraph", "Pydantic", "Azure OpenAI", "Azure AI Search", "Document Intelligence", "Azure Functions", "Data Factory", "FastAPI", "React", "PyTorch", "RAG", "MCP"],
+      "edu": {"sv": "Civilingenjör datateknik, KTH (2016–2021), inriktning maskininlärning", "en": "MSc Computer Science, KTH (2016–2021), machine learning track"},
+      "cert": {"sv": "Microsoft Certified: Azure AI Engineer Associate (AI-102)", "en": "Microsoft Certified: Azure AI Engineer Associate (AI-102)"},
+      "lang": {"sv": "Svenska, engelska", "en": "Swedish, English"}
+    },
+    {
+      "slug": "malik-musovic",
+      "photo": "malik.jpg",
+      "name": "Malik Musovic",
+      "role": {"sv": "Plattformsingenjör", "en": "Platform engineer"},
+      "years": {"sv": "5+ år som utvecklare", "en": "5+ years as a developer"},
+      "summary": {
+        "sv": "Plattformsingenjör med erfarenhet av backend, frontend och infrastruktur. Bygger och moderniserar interna utvecklarplattformar i Django, driftar kritiska tjänster och har levererat i hela stacken inom bank, tillverkning och logistik.",
+        "en": "Platform engineer with experience across backend, frontend and infrastructure. Builds and modernises internal developer platforms in Django, runs critical services and has delivered across the full stack in banking, manufacturing and logistics."
+      },
+      "assignments": [
+        {
+          "title": {"sv": "Ny CMDB-plattform, bank", "en": "New CMDB platform, banking"},
+          "meta": {"sv": "Tieto Banktech, 2023–", "en": "Tieto Banktech, 2023–"},
+          "text": {
+            "sv": "Bygger om organisationens CMDB-plattform från grunden i Django: backendtjänster, modeller och REST-API:er, plus funktioner i plattformens SPA med TypeScript, React och Tailwind. Stöttar andra team när de börjar använda plattformen.",
+            "en": "Rebuilding the organisation's CMDB platform from the ground up in Django: backend services, models and REST APIs, plus features in the platform SPA with TypeScript, React and Tailwind. Supports other teams as they adopt the platform."
+          }
+        },
+        {
+          "title": {"sv": "Anonymisering av data, bank", "en": "Data anonymisation, banking"},
+          "meta": {"sv": "Tieto Banktech, 2023–", "en": "Tieto Banktech, 2023–"},
+          "text": {
+            "sv": "Driftar och utvecklar anonymiseringsflöden i Java Spring Batch som bearbetar stora datamängder i flera system, både databaser och filer, med maskering av data i Oracle. Byggde en Django-app där operatörer hanterar anonymiseringsregler på ett ställe i stället för manuellt i varje system.",
+            "en": "Runs and develops anonymisation pipelines in Java Spring Batch that process large datasets across several systems, both databases and files, including masking of Oracle data. Built a Django app where operators manage anonymisation rules in one place instead of manually in each system."
+          }
+        },
+        {
+          "title": {"sv": "Infrastruktur och utvecklarflöden, bank", "en": "Infrastructure and developer workflows, banking"},
+          "meta": {"sv": "Tieto Banktech, 2023–", "en": "Tieto Banktech, 2023–"},
+          "text": {
+            "sv": "Driftar interna tjänster som Artifactory och hjälper team med deployment på Kubernetes och OpenShift. Har moderniserat utvecklarflöden med CI/CD i GitHub Actions, Docker och konfigurationshantering med SaltStack.",
+            "en": "Runs internal services such as Artifactory and helps teams deploy on Kubernetes and OpenShift. Has modernised developer workflows with CI/CD in GitHub Actions, Docker and configuration management with SaltStack."
+          }
+        }
+      ],
+      "earlier": {
+        "sv": "HiQ: testverktyg för protokoll (WebSocket, Bluetooth, PKI) i C och Python, hushållsapparater (2022–2023). Pagero: logistiksystem i Java och Oracle SQL, teknisk ansvarig mot kunder (2021–2022).",
+        "en": "HiQ: protocol test tool (WebSocket, Bluetooth, PKI) in C and Python, home appliances (2022–2023). Pagero: logistics system in Java and Oracle SQL, tech lead towards customers (2021–2022)."
+      },
+      "tech": ["Python", "Django", "Django REST Framework", "Java", "Spring Boot", "Spring Batch", "TypeScript", "React", "Tailwind", "PostgreSQL", "Oracle", "Docker", "Kubernetes", "OpenShift", "GitHub Actions", "SaltStack"],
+      "edu": {"sv": "Datateknik, Mittuniversitetet (2017–2021)", "en": "Computer Engineering, Mid Sweden University (2017–2021)"},
+      "cert": null,
+      "lang": {"sv": "Svenska, engelska", "en": "Swedish, English"}
+    },
+    {
+      "slug": "bari-hisham",
+      "photo": "bari.jpg",
+      "name": "Bari Hisham",
+      "role": {"sv": "Systemutvecklare", "en": "Software engineer"},
+      "years": {"sv": "Utvecklare sedan 2022", "en": "Developer since 2022"},
+      "summary": {
+        "sv": "Systemutvecklare inom fullstack, mikrotjänster och integrationer. Arbetar just nu med en intern AI-chatt med RAG i försäkringsbranschen och har tidigare byggt integrationer mellan system med Kafka.",
+        "en": "Software engineer working across full-stack, microservices and integrations. Currently builds an internal AI chat with RAG in insurance, and has previously built system integrations with Kafka."
+      },
+      "assignments": [
+        {
+          "title": {"sv": "Intern AI-chatt, försäkring", "en": "Internal AI chat, insurance"},
+          "meta": {"sv": "Länsförsäkringar, 2025–", "en": "Länsförsäkringar, 2025–"},
+          "text": {
+            "sv": "En AI-chatt som ger säker åtkomst till språkmodeller inom organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg. Bygger frontend, backendtjänster mot flera externa LLM:er, RAG för svar med rätt sammanhang och integrationer mot verktyg och API:er. Tar fram krav tillsammans med beställarna.",
+            "en": "An AI chat that gives secure access to language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools. Builds the frontend, backend services for several external LLMs, RAG for context-aware answers and integrations with tools and APIs. Refines requirements with stakeholders."
+          }
+        },
+        {
+          "title": {"sv": "Integration av kunddata, försäkring", "en": "Customer data integration, insurance"},
+          "meta": {"sv": "Via Tietoevry, 2023–2024", "en": "Via Tietoevry, 2023–2024"},
+          "text": {
+            "sv": "Utvecklade och förvaltade en tjänst som samlar kunddata från fem system med Kafka och SMB: integrationsmoduler, datamodeller, SQL, REST-endpoints, automatiska tester och frontend. Vidareutvecklade gemensamma moduler för andra teams mikrotjänster och löste incidenter.",
+            "en": "Developed and maintained a service that brings together customer data from five systems using Kafka and SMB: integration modules, data models, SQL, REST endpoints, automated tests and frontend. Improved shared modules used by other teams' microservices and resolved incidents."
+          }
+        },
+        {
+          "title": {"sv": "Uppkopplade hushållsapparater", "en": "Connected home appliances"},
+          "meta": {"sv": "Via HiQ, 2022–2023", "en": "Via HiQ, 2022–2023"},
+          "text": {
+            "sv": "Testverktyg som kontrollerar leverantörers implementation av ett protokoll för apparater (WebSocket, Bluetooth, PKI), kodexempel för uppkoppling, omskrivning av ett större exempelprojekt och automatiserad hantering av certifikat och nycklar.",
+            "en": "A test tool that checks suppliers' implementation of an appliance protocol (WebSocket, Bluetooth, PKI), connectivity code examples, a rewrite of a large example project and automated handling of certificates and keys."
+          }
+        }
+      ],
+      "earlier": null,
+      "tech": ["Python", "Java", "TypeScript", "FastAPI", "Spring Boot", "React", "Kafka", "PostgreSQL", "pgvector", "MongoDB", "Oracle", "Docker", "Kubernetes", "OpenShift", "Azure", "RAG", "MCP"],
+      "edu": {"sv": "Datateknik, KTH (2018–2021)", "en": "Computer Engineering, KTH (2018–2021)"},
+      "cert": null,
+      "lang": {"sv": "Svenska, engelska", "en": "Swedish, English"}
+    }
+  ]
+}

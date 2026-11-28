@@ -91,6 +91,11 @@ h2{font-size:clamp(30px,3.8vw,50px);line-height:1.07;max-width:980px}
 .cert b{color:var(--ink);font-weight:600}
 .cvb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .cvb:hover{color:var(--dot);border-color:var(--dot)}
+.cvs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}
+.cvs .cvb{margin-top:0}
+.cvb.pdf{border:1px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:14px}
+.cvb.pdf svg{width:15px;height:15px}
+.cvb.pdf:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
 .filt button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .filt button span{font:12px/1 "JetBrains Mono",monospace;color:var(--grey)}
@@ -432,9 +437,9 @@ const more=[
  {c:["ai","data"],s:["A-kassa","Unemployment fund"],t:["AI-sök i egna dokument","AI search over internal documents"],d:["Sökindex med vektorer och inläsning från SharePoint och SiteVision, byggt från grunden i Azure.","A vector search index with ingestion from SharePoint and SiteVision, built end to end on Azure."]}
 ];
 const team=[
- {p:"johan",n:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:["Civilingenjör datateknik, KTH","MSc Computer Science, KTH"],l:[["Leder pre-sales-workshops och AI-roadmaps","Leads pre-sales workshops and AI roadmaps"],["Agentiska flöden, RAG och AI-utvärdering","Agentic pipelines, RAG and AI evaluation"],["Microsoft Certified: Azure AI Engineer","Microsoft Certified: Azure AI Engineer"]],b:"Softronic, Tietoevry, HiQ"},
- {p:"malik",n:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],e:["Datateknik, Mittuniversitetet","Computer Engineering, Mid Sweden University"],l:[["Plattformar i Django och React","Platforms in Django and React"],["Anonymisering av stora datamängder","Anonymisation of large datasets"],["Kubernetes, OpenShift och CI/CD","Kubernetes, OpenShift and CI/CD"]],b:"Tieto Banktech, HiQ, Pagero"},
- {p:"bari",n:"Bari Hisham",r:["Systemutvecklare","Software engineer"],e:["Datateknik, KTH","Computer Engineering, KTH"],l:[["Intern AI-chatt med RAG och mikrotjänster","Internal AI chat with RAG and microservices"],["Integrationer mellan system med Kafka","System integrations with Kafka"],["Fullstack i React, Python och Java","Full-stack in React, Python and Java"]],b:"Länsförsäkringar, Tietoevry, HiQ"}
+ {p:"johan",s:"johan-marbinah",n:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:["Civilingenjör datateknik, KTH","MSc Computer Science, KTH"],l:[["Leder pre-sales-workshops och AI-roadmaps","Leads pre-sales workshops and AI roadmaps"],["Agentiska flöden, RAG och AI-utvärdering","Agentic pipelines, RAG and AI evaluation"],["Microsoft Certified: Azure AI Engineer","Microsoft Certified: Azure AI Engineer"]],b:"Softronic, Tietoevry, HiQ"},
+ {p:"malik",s:"malik-musovic",n:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],e:["Datateknik, Mittuniversitetet","Computer Engineering, Mid Sweden University"],l:[["Plattformar i Django och React","Platforms in Django and React"],["Anonymisering av stora datamängder","Anonymisation of large datasets"],["Kubernetes, OpenShift och CI/CD","Kubernetes, OpenShift and CI/CD"]],b:"Tieto Banktech, HiQ, Pagero"},
+ {p:"bari",s:"bari-hisham",n:"Bari Hisham",r:["Systemutvecklare","Software engineer"],e:["Datateknik, KTH","Computer Engineering, KTH"],l:[["Intern AI-chatt med RAG och mikrotjänster","Internal AI chat with RAG and microservices"],["Integrationer mellan system med Kafka","System integrations with Kafka"],["Fullstack i React, Python och Java","Full-stack in React, Python and Java"]],b:"Länsförsäkringar, Tietoevry, HiQ"}
 ];
 const tags=k=>`<ul class="tags">${k.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 let L=0,booted=false;
@@ -451,7 +456,7 @@ const render=()=>{
   document.getElementById('feat').innerHTML=feat.map((c,i)=>`<article class="case"${show(c.c)?'':' hidden'}><div class="fig">${c.f}</div><div class="figl">${c.fl[L]}</div><div class="sector">0${i+1} — ${c.s[L]}</div><h3>${c.t[L]}</h3><p>${c.d[L]}</p>${tags(c.k)}</article>`).join('');
   document.getElementById('more').innerHTML=more.map((c,i)=>`<article${show(c.c)?'':' hidden'}><div class="sector">0${i+4} — ${c.s[L]}</div><h3>${c.t[L]}</h3><p>${c.d[L]}</p></article>`).join('');
   const bg=L?'Background':'Bakgrund';
-  document.getElementById('team').innerHTML=team.map(m=>`<article class="person"><img src="${P[m.p]}" alt="${m.n}"><h3>${m.n}</h3><div class="role">${m.r[L]}</div><div class="edu">${m.e[L]}</div><ul>${m.l.map(x=>`<li>${x[L]}</li>`).join('')}</ul><div class="bg">${bg}: ${m.b}</div><a class="cvb" href="mailto:kontakt@jbmsystems.se?subject=${encodeURIComponent('CV: '+m.n)}">${L?'Request CV':'Begär CV'} →</a></article>`).join('');
+  document.getElementById('team').innerHTML=team.map(m=>`<article class="person"><img src="${P[m.p]}" alt="${m.n}"><h3>${m.n}</h3><div class="role">${m.r[L]}</div><div class="edu">${m.e[L]}</div><ul>${m.l.map(x=>`<li>${x[L]}</li>`).join('')}</ul><div class="bg">${bg}: ${m.b}</div><div class="cvs"><a class="cvb pdf" href="profiler/${m.s}-${L?'en':'sv'}.pdf" download target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>${L?'Profile (PDF)':'Profil (PDF)'}</a><a class="cvb" href="mailto:kontakt@jbmsystems.se?subject=${encodeURIComponent((L?'Full CV: ':'Fullständigt CV: ')+m.n)}">${L?'Request full CV':'Begär fullständigt CV'} →</a></div></article>`).join('');
 };
 
 const tb=document.getElementById('theme');
