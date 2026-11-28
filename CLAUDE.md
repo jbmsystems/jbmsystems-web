@@ -27,8 +27,7 @@ både ljust och mörkt läge samt SV/EN.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
-- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (det röda bandet:
-  branscher vi har levererat inom, SV/EN, bara branscher som går att stå för), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
@@ -63,7 +62,8 @@ både ljust och mörkt läge samt SV/EN.
 - **Inga leverantörsloggor** (AWS, Azure, Microsoft, Snowflake m.fl.) utan partneravtal. Teknik
   nämns som ren text, som i teknikavsnittet.
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
-  "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood".
+  "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
+  det rullande röda bandet under hero (först teknik, sedan branscher).
 
 ## Att göra
 

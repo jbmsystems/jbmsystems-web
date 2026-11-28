@@ -13,7 +13,7 @@
    IDEA   ett tryckt manifest i mörker/ljus med glöd bakom: påståendet först, bevisen sedan, numrerat som ett manus
    PICTURE den stora påståendetexten över en långsam färgglöd; porträtt i färg
    COLOUR ljusgrå #f1f1ef eller grafit #121211, bläck, grått för andra halvan av varje påstående, röd signal #e5352b, glöd i rött/blått/bärnsten
-   TYPE   Hanken Grotesk 600 för påståenden och text, JetBrains Mono för index, band och flödespanelen
+   TYPE   Hanken Grotesk 600 för påståenden och text, JetBrains Mono för index och flödespanelen
    LAYOUT påstående över hela bredden; numrerade sektioner med index och linje; mobil: en kolumn */
 :root{color-scheme:light dark;--dot:#e5352b;--bg:#f1f1ef;--ink:#151515;--grey:#8d8d88;--mute:#5c5c57;--line:#d6d6d0;--card:rgba(255,255,255,.72);--glow:.42;--grain:.05}
 @media(prefers-color-scheme:dark){:root{--bg:#121211;--ink:#ecebe7;--grey:#85857f;--mute:#a9a9a3;--line:#2c2c29;--card:rgba(30,30,28,.72);--glow:.6;--grain:.07}}
@@ -66,16 +66,6 @@ section{padding-block:clamp(56px,8vw,112px)}
 .principles div,.steps div{border-top:1px solid var(--line);padding-top:16px}
 .principles b,.steps b{display:block;font-weight:600;font-size:18px}
 .principles p,.steps p{color:var(--mute);font-size:15px;line-height:1.55;margin-top:8px}
-.band{position:relative;z-index:1;background:var(--dot);color:#151515;overflow:hidden;white-space:nowrap}
-.btrack{display:flex;width:max-content;animation:slide 60s linear infinite}
-.band:hover .btrack{animation-play-state:paused}
-.band .lg span{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;white-space:nowrap;padding:22px clamp(18px,2vw,30px);line-height:1;color:#151515}
-.band .lg span.m{font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:-.02em;font-size:clamp(19px,2vw,26px)}
-.band .lg span.l{font-weight:400}
-.band .lg span.lab{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:clamp(13px,1.1vw,15px);letter-spacing:.08em;text-transform:uppercase;opacity:.7;padding-right:6px}
-.band .lg span.lab::after{content:" →"}
-.band .lg i{width:6px;height:6px;border-radius:50%;background:#151515;flex:none;opacity:.55}
-@keyframes slide{to{transform:translateX(-50%)}}
 h2{font-size:clamp(30px,3.8vw,50px);line-height:1.07;max-width:980px}
 .svc{margin-top:48px;border-top:1px solid var(--ink)}
 .svc article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -83,7 +73,6 @@ h2{font-size:clamp(30px,3.8vw,50px);line-height:1.07;max-width:980px}
 .svc p{color:var(--mute)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tags li{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);white-space:nowrap}
-.lg{display:flex;align-items:center}
 .stack{margin-top:48px;border-top:1px solid var(--ink)}
 .stack div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .stack small{font:12px/1.4 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
@@ -212,7 +201,7 @@ footer{padding-block:clamp(48px,6vw,80px) 32px;border-top:1px solid var(--line)}
 @media(max-width:900px){.links{display:none}.lang{margin-left:auto}}
 @media(max-width:760px){.stack div{grid-template-columns:minmax(0,1fr);gap:8px}.bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}.team,.ways{grid-template-columns:minmax(0,1fr)}.team{gap:40px}.person img{aspect-ratio:1/1}.svc article,.more article{grid-template-columns:minmax(0,1fr);gap:10px}.svc .tags{grid-column:auto}.more .sector{margin-bottom:0}.own{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.principles,.steps{grid-template-columns:minmax(0,1fr)}.nav .btn{display:none}.fields{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow i,.btrack{animation:none}.btrack{width:auto}.lg{flex-wrap:wrap}.lg+.lg{display:none}.prog i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow i{animation:none}.prog i{transition:none}}
 </style>
 </head>
 <body>
@@ -250,7 +239,6 @@ footer{padding-block:clamp(48px,6vw,80px) 32px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <div class="band" role="group" aria-label="Branscher vi har levererat inom"><div class="btrack" id="band"></div></div>
 
   <section id="tjanster">
     <div class="wrap">
@@ -422,8 +410,6 @@ const STACK=[
  [["Utveckling","Development"],["Python","TypeScript","Java","React","React Native","FastAPI","Django","Spring Boot"]],
  [["Plattform","Platform"],["Kubernetes","OpenShift","Docker","GitHub Actions","Azure DevOps","Azure Functions","Service Bus"]]
 ];
-const BAND=[["Myndighet","Government",""],["Bank","Banking","m"],["Försäkring","Insurance","l"],["Pension","Pensions",""],["Fordonsindustri","Automotive","m"],["Tillverkning","Manufacturing","l"],["Logistik","Logistics",""],["Grossisthandel","Wholesale","m"],["A-kassa","Unemployment funds","l"],["Idrottsförbund","Sports federations",""]];
-const lrow=r=>{const g=`<span class="lab">${L?'Delivered in':'Levererat inom'}</span>`+r.map(x=>`<span class="${x[2]}">${x[L]}</span><i></i>`).join('');return `<div class="lg">${g}</div><div class="lg" aria-hidden="true">${g}</div>`};
 const FILT=[["all",["Alla","All"]],["ai",["AI","AI"]],["data",["Data","Data"]],["sys",["System","Systems"]]];
 let F='all';
 const show=c=>F==='all'||c.includes(F);
@@ -449,7 +435,7 @@ const R=document.documentElement,B=document.body;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const render=()=>{
-  document.getElementById('band').innerHTML=lrow(BAND);document.querySelector('.band').setAttribute('aria-label',L?'Industries we have delivered in':'Branscher vi har levererat inom');
+  
   document.getElementById('svc').innerHTML=svc.map(s=>`<article><h3>${s.t[L]}</h3><p>${s.d[L]}</p></article>`).join('');
   document.getElementById('stack').innerHTML=STACK.map(r=>`<div><small>${r[0][L]}</small><p>${r[1].map(x=>`<span>${x}</span>`).join('')}</p></div>`).join('');
   document.getElementById('techn').textContent='('+STACK.reduce((a,r)=>a+r[1].length,0)+')';
