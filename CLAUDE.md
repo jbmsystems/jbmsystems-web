@@ -8,8 +8,8 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 ## Struktur
 
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
-- `src/assets/*.jpg`: porträtt (600 px, kvadratiska).
-- `scripts/build.py`: bäddar in porträtten som base64 och skriver `index.html`.
+- `src/assets/*.jpg`: porträtt (600 px, kvadratiska). `src/assets/azure.png`: Azure-loggan i färg (128 px).
+- `scripts/build.py`: bäddar in porträtten och `azure.png` som base64 och skriver `index.html`.
 - `index.html`: byggd, fristående fil (byggs om vid deploy). Redigera aldrig för hand.
 - `brand/`: profilbild/logga (`jbm.` med röd punkt på #151515).
 - `profiler/*.pdf`: ensidiga konsultprofiler per person, på svenska och engelska. Genereras från
@@ -67,7 +67,8 @@ både ljust och mörkt läge samt SV/EN.
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
-- **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure, AWS, Power BI,
+- **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
+  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html). AWS, Power BI,
   Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
