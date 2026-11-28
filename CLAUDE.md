@@ -27,7 +27,8 @@ både ljust och mörkt läge samt SV/EN.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
-- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (det röda bandet:
+  teknik med logga från Simple Icons där den finns, `ICONS` har SVG-banorna), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
@@ -36,12 +37,14 @@ både ljust och mörkt läge samt SV/EN.
   står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`.
   Om Cal.com inte laddat efter 8 s visas ett eget reservkort (kalender + tider) som skickar
-  förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, alla dagar
-  09:00–16:30, 90 dagar framåt, tidszon Europe/Stockholm.
+  förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, tider enligt `WIN`
+  (samma veckoschema som i Cal.com), 90 dagar framåt, tidszon Europe/Stockholm.
 
 ## Cal.com (konto jbmsystems)
 
-- Event "Introsamtal", 30 min, plats Cal Video. Tillgänglighet mån–sön 09–17, Europe/Stockholm,
+- Event "Introsamtal", 30 min, plats Cal Video. Tillgänglighet varierar per veckodag med luckor
+  (mån 9–11 och 13–16, tis 10–12 och 14–17, ons 9–10:30 och 13:30–16:30, tors 9:30–11:30 och 14–16,
+  fre 9–12, lör 10–12, sön 13–15), Europe/Stockholm,
   ingen gräns för hur långt fram man kan boka. 24-timmarsformat, veckan börjar på måndag.
 - Kalender: one.com via CalDAV, krockkontroll aktiv. Bokningar hamnar i one.com-kalendern.
 - Teams: beskrivningen säger att kunden kan skicka en Teams-inbjudan till kontakt@jbmsystems.se.
@@ -59,11 +62,12 @@ både ljust och mörkt läge samt SV/EN.
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
-- **Inga leverantörsloggor** (AWS, Azure, Microsoft, Snowflake m.fl.) utan partneravtal. Teknik
-  nämns som ren text, som i teknikavsnittet.
+- **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28, trots att AWS och
+  Microsoft inte tillåter sina loggor utan partnerlicens). Azure, AWS, Azure OpenAI, Power BI och
+  Azure DevOps visas som text eftersom deras loggor inte finns i Simple Icons. Rita inte egna
+  versioner av varumärkesloggor.
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
-  "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
-  det rullande röda bandet under hero (först teknik, sedan branscher).
+  "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood".
 
 ## Att göra
 
