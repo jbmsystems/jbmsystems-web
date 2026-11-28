@@ -72,6 +72,8 @@ section{padding-block:clamp(56px,8vw,112px)}
 .band .lg span{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;white-space:nowrap;padding:22px clamp(18px,2vw,30px);line-height:1;color:#151515}
 .band .lg span.m{font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:-.02em;font-size:clamp(19px,2vw,26px)}
 .band .lg span.l{font-weight:400}
+.band .lg span.lab{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:clamp(13px,1.1vw,15px);letter-spacing:.08em;text-transform:uppercase;opacity:.7;padding-right:6px}
+.band .lg span.lab::after{content:" →"}
 .band .lg i{width:6px;height:6px;border-radius:50%;background:#151515;flex:none;opacity:.55}
 @keyframes slide{to{transform:translateX(-50%)}}
 h2{font-size:clamp(30px,3.8vw,50px);line-height:1.07;max-width:980px}
@@ -202,7 +204,7 @@ footer{padding-block:clamp(48px,6vw,80px) 32px;border-top:1px solid var(--line)}
 .fgrid a{display:block;text-decoration:none;padding:5px 0;font-size:16px}
 .fgrid a:hover{color:var(--dot)}
 .fgrid p{color:var(--mute);font-size:14px;margin-top:12px;max-width:34ch}
-.mark{font-weight:600;font-size:clamp(120px,27vw,380px);line-height:1;padding-bottom:.1em;letter-spacing:-.07em;margin-top:clamp(32px,5vw,64px);color:var(--ink);user-select:none;white-space:nowrap}
+.mark{font-weight:600;font-size:clamp(72px,13vw,190px);line-height:1;padding-bottom:.1em;letter-spacing:-.07em;margin-top:clamp(32px,5vw,64px);color:var(--ink);user-select:none;white-space:nowrap}
 .mark span{color:var(--dot)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--grey)}
 @media(max-width:1000px){.principles,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}.svc article{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.svc .tags{grid-column:2}.more article{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.more .sector{grid-column:1 / -1;margin-bottom:-18px}.book{grid-template-columns:minmax(0,1fr)}.bside{border-right:0;border-bottom:1px solid #2c2c29}.bpick{margin-top:6px}.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1 / -1}}
@@ -247,7 +249,7 @@ footer{padding-block:clamp(48px,6vw,80px) 32px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <div class="band" role="group" aria-label="Teknik vi använder"><div class="btrack" id="band"></div></div>
+  <div class="band" role="group" aria-label="Branscher vi har levererat inom"><div class="btrack" id="band"></div></div>
 
   <section id="tjanster">
     <div class="wrap">
@@ -419,9 +421,8 @@ const STACK=[
  [["Utveckling","Development"],["Python","TypeScript","Java","React","React Native","FastAPI","Django","Spring Boot"]],
  [["Plattform","Platform"],["Kubernetes","OpenShift","Docker","GitHub Actions","Azure DevOps","Azure Functions","Service Bus"]]
 ];
-const ROW1=[["Azure",""],["AWS",""],["Python","l"],["TypeScript",""],["Java","l"],["React",""],["Kubernetes",""],["Docker","l"],["PostgreSQL",""],["Kafka","m"],["OpenShift",""],["FastAPI","m"],["Django",""],["Spring Boot","l"]];
-const ROW2=[["Azure OpenAI",""],["LangGraph","m"],["LangChain","l"],["RAG",""],["MCP","m"],["PyTorch",""],["Document Intelligence","l"],["AI Search",""],["Data Factory","l"],["Snowflake",""],["Power BI","l"],["GitHub Actions","m"],["Azure DevOps",""],["pgvector","m"],["MongoDB",""]];
-const lrow=r=>{const g=r.map(x=>`<span class="${x[1]}">${x[0]}</span><i></i>`).join('');return `<div class="lg">${g}</div><div class="lg" aria-hidden="true">${g}</div>`};
+const BAND=[["Myndighet","Government",""],["Bank","Banking","m"],["Försäkring","Insurance","l"],["Pension","Pensions",""],["Fordonsindustri","Automotive","m"],["Tillverkning","Manufacturing","l"],["Logistik","Logistics",""],["Grossisthandel","Wholesale","m"],["A-kassa","Unemployment funds","l"],["Idrottsförbund","Sports federations",""]];
+const lrow=r=>{const g=`<span class="lab">${L?'Delivered in':'Levererat inom'}</span>`+r.map(x=>`<span class="${x[2]}">${x[L]}</span><i></i>`).join('');return `<div class="lg">${g}</div><div class="lg" aria-hidden="true">${g}</div>`};
 const FILT=[["all",["Alla","All"]],["ai",["AI","AI"]],["data",["Data","Data"]],["sys",["System","Systems"]]];
 let F='all';
 const show=c=>F==='all'||c.includes(F);
@@ -447,7 +448,7 @@ const R=document.documentElement,B=document.body;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const render=()=>{
-  document.getElementById('band').innerHTML=lrow(ROW1.concat(ROW2));
+  document.getElementById('band').innerHTML=lrow(BAND);document.querySelector('.band').setAttribute('aria-label',L?'Industries we have delivered in':'Branscher vi har levererat inom');
   document.getElementById('svc').innerHTML=svc.map(s=>`<article><h3>${s.t[L]}</h3><p>${s.d[L]}</p></article>`).join('');
   document.getElementById('stack').innerHTML=STACK.map(r=>`<div><small>${r[0][L]}</small><p>${r[1].map(x=>`<span>${x}</span>`).join('')}</p></div>`).join('');
   document.getElementById('techn').textContent='('+STACK.reduce((a,r)=>a+r[1].length,0)+')';

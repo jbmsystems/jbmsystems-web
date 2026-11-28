@@ -27,8 +27,8 @@ både ljust och mörkt läge samt SV/EN.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
-- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `ROW1`/`ROW2` (det röda
-  teknikbandet), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (det röda bandet:
+  branscher vi har levererat inom, SV/EN, bara branscher som går att stå för), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
   (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se.
   Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
@@ -59,7 +59,7 @@ både ljust och mörkt läge samt SV/EN.
 - Skriv aldrig att bolaget är "litet".
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Inga leverantörsloggor** (AWS, Azure, Microsoft, Snowflake m.fl.) utan partneravtal. Teknik
-  nämns som ren text, som i det röda bandet.
+  nämns som ren text, som i teknikavsnittet.
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood".
 
