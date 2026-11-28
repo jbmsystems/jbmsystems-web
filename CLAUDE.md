@@ -27,8 +27,10 @@ både ljust och mörkt läge samt SV/EN.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
-- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (det röda bandet:
-  teknik med logga från Simple Icons där den finns, `ICONS` har SVG-banorna), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+- **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (teknikbandet:
+  svart band (`--bandbg`, lite ljusare i mörkt läge), loggor från Simple Icons där de finns, `ICONS` har
+  SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor som Kafka, Django, MCP och Java visas
+  vita, röda punkter mellan), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
