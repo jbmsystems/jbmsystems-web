@@ -499,12 +499,13 @@ new MutationObserver(paintTheme).observe(R,{attributes:true,attributeFilter:['da
 
 const TZ='Europe/Stockholm';
 // Speglar tillgängligheten i Cal.com (Europe/Stockholm). Nyckel = veckodag, 0 = söndag.
-const WIN={0:[['13:00','15:00']],1:[['09:00','11:00'],['13:00','16:00']],2:[['10:00','12:00'],['14:00','17:00']],3:[['09:00','10:30'],['13:30','16:30']],4:[['09:30','11:30'],['14:00','16:00']],5:[['09:00','12:00']],6:[['10:00','12:00']]};
+const WIN={0:[['13:00','15:00'],['18:00','20:30']],1:[['09:00','11:00'],['13:00','16:00'],['18:00','21:00']],2:[['10:00','12:00'],['14:00','17:00'],['19:00','21:00']],3:[['09:00','10:30'],['13:30','16:30'],['18:30','20:30']],4:[['09:30','11:30'],['14:00','16:00'],['17:30','20:00']],5:[['09:00','12:00'],['13:30','15:00']],6:[['10:00','12:00'],['17:00','19:00']]};
+const OVR={'2026-11-30':[['09:00','09:30'],['10:00','11:00'],['13:00','14:30'],['15:00','16:00'],['19:00','21:00']],'2026-12-01':[],'2026-12-04':[['09:00','11:00'],['13:30','14:00'],['14:30','15:00']],'2026-12-06':[['14:00','15:00'],['18:00','19:30'],['20:00','20:30']],'2026-12-09':[],'2026-12-10':[['09:30','10:30'],['11:00','11:30'],['14:00','14:30'],['15:30','16:00'],['17:30','18:00'],['18:30','19:00']],'2026-12-14':[['09:00','11:00'],['13:00','13:30'],['14:30','16:00'],['18:00','19:30'],['20:30','21:00']],'2026-12-18':[['09:00','09:30'],['10:00','10:30'],['13:30','15:00']],'2026-12-20':[['13:00','13:30'],['14:00','14:30'],['18:00','18:30'],['19:00','19:30'],['20:00','20:30']]};
 const toM=t=>{const[h,m]=t.split(':');return h*60+ +m},toT=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const slotsFor=k=>(WIN[new Date(k).getUTCDay()]||[]).flatMap(([a,b])=>{const o=[];for(let m=toM(a);m+30<=toM(b);m+=30)o.push(toT(m));return o});
+const slotsFor=k=>(OVR[new Date(k).toISOString().slice(0,10)]??WIN[new Date(k).getUTCDay()]??[]).flatMap(([a,b])=>{const o=[];for(let m=toM(a);m+30<=toM(b);m+=30)o.push(toT(m));return o});
 const [ty,tm,td]=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
 const TODAY=Date.UTC(ty,tm-1,td,12),MAX=TODAY+90*864e5;
-const avail=x=>x>TODAY&&x<=MAX;
+const avail=x=>x>TODAY&&x<=MAX&&slotsFor(x).length>0;
 let vy=ty,vm=tm-1,selK=null,selT=null,mailText='';
 const fmt=(x,o)=>new Intl.DateTimeFormat(L?'en-GB':'sv-SE',Object.assign({timeZone:'UTC'},o)).format(new Date(x));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);

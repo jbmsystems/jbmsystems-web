@@ -40,13 +40,16 @@ både ljust och mörkt läge samt SV/EN.
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`.
   Om Cal.com inte laddat efter 8 s visas ett eget reservkort (kalender + tider) som skickar
   förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, tider enligt `WIN`
-  (samma veckoschema som i Cal.com), 90 dagar framåt, tidszon Europe/Stockholm.
+  (samma veckoschema som i Cal.com) och `OVR` (samma date overrides; dagar utan tider går inte att välja), 90 dagar framåt, tidszon Europe/Stockholm.
 
 ## Cal.com (konto jbmsystems)
 
-- Event "Introsamtal", 30 min, plats Cal Video. Tillgänglighet varierar per veckodag med luckor
-  (mån 9–11 och 13–16, tis 10–12 och 14–17, ons 9–10:30 och 13:30–16:30, tors 9:30–11:30 och 14–16,
-  fre 9–12, lör 10–12, sön 13–15), Europe/Stockholm,
+- Event "Introsamtal", 30 min, plats Cal Video. Tillgänglighet varierar per veckodag med luckor och kvällstider
+  (mån 9–11, 13–16, 18–21; tis 10–12, 14–17, 19–21; ons 9–10:30, 13:30–16:30, 18:30–20:30;
+  tors 9:30–11:30, 14–16, 17:30–20; fre 9–12, 13:30–15; lör 10–12, 17–19; sön 13–15, 18–20:30), Europe/Stockholm.
+  Date overrides (slumpade 2026-11-28) för 30 nov–20 dec: 1 och 9 dec helt stängda, enstaka tider borttagna
+  30 nov, 4, 6, 10, 14, 18 och 20 dec. Efter 20 dec gäller bara veckoschemat. Lägg in nya overrides
+  i Cal.com och i `OVR` i template.html samtidigt.
   ingen gräns för hur långt fram man kan boka. 24-timmarsformat, veckan börjar på måndag.
 - Kalender: one.com via CalDAV, krockkontroll aktiv. Bokningar hamnar i one.com-kalendern.
 - Teams: beskrivningen säger att kunden kan skicka en Teams-inbjudan till kontakt@jbmsystems.se.
