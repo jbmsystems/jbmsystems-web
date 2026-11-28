@@ -28,9 +28,9 @@ både ljust och mörkt läge samt SV/EN.
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster), `STACK` (teknikerlista), `BAND` (teknikbandet:
-  svart band (`--bandbg`, lite ljusare i mörkt läge), loggor från Simple Icons där de finns, `ICONS` har
-  SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor som Kafka, Django, MCP och Java visas
-  vita, röda punkter mellan), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
+  svart band (`--bandbg`, lite ljusare i mörkt läge) med bara loggor, namnet visas som tooltip och
+  aria-label. `ICONS` har SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor (Kafka, Django,
+  MCP, Java, OpenAI) visas vita, AWS i orange. Röda punkter mellan), `feat`/`more` (leveranser/case med filter `FILT`), `team`.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
@@ -67,10 +67,10 @@ både ljust och mörkt läge samt SV/EN.
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
-- **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28, trots att AWS och
-  Microsoft inte tillåter sina loggor utan partnerlicens). Azure, AWS, Azure OpenAI, Power BI och
-  Azure DevOps visas som text eftersom deras loggor inte finns i Simple Icons. Rita inte egna
-  versioner av varumärkesloggor.
+- **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure, AWS, Power BI,
+  Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
+  borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
+  Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood".
 
