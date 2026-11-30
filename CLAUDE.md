@@ -5,7 +5,7 @@ Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre senio
 HiQ och Softronic. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
 Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
-Det står i inledningen, under Teamet och i profilerna (rutan "Säkerhet och plats").
+Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
 
 ## Struktur
 
@@ -23,16 +23,27 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Hur sidan fungerar
 
-- **Design:** "Manifest" (inspirerad av metic. via Mobbin). Accentfärg röd `#e5352b`, typsnitt Hanken Grotesk och JetBrains Mono.
+- **Design:** "Paneler" (2026-11-30, upplägget inspirerat av modulai.io, inte deras text, bilder eller utseende).
+  Mörk hero med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
+  med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
+  Mörka ytor (hero, nyckeltalsrutorna, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
+  Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
+- **Sektioner i ordning:** hero (med teknikbandet i botten), I korthet (fyra rutor), Tjänster (fem kort +
+  teknikpanel), Referensuppdrag (tre case-kort + Fler uppdrag), Teamet, Arbetssätt, Anlita oss (tre sätt +
+  panelen "Fakta för avrop" med Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
-- **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med), `STACK` (teknikerlista), `BAND` (teknikbandet:
-  svart band (`--bandbg`, lite ljusare i mörkt läge) med bara loggor, namnet visas som tooltip och
+- **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som"), `STACK` (teknikpanelen under tjänsterna), `BAND` (teknikbandet:
+  svart band i botten av hero-panelen med bara loggor, namnet visas som tooltip och
   aria-label. `ICONS` har SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor (Kafka, Django,
-  MCP, Java, OpenAI) visas vita, AWS i orange. Helsvart band, inga punkter mellan loggorna), `work` (leveranserna: en enhetlig lista utan filter, nio uppdrag hämtade ur profilerna; `w` = vem av oss, `m` = arbetsgivare och period som i profilen, `k` = teknik. Siffrorna står i texten, inte som stora tal), `team` (`y` = år som utvecklare).
+  MCP, Java, OpenAI) visas vita, AWS i orange. Inga punkter mellan loggorna), `cases` (tre utvalda referensuppdrag, ett per person, med
+  `b` = bransch, `m` = arbetsgivare och period som i profilen, `k` = teknik, `f` = nyckelfaktum som visas stort i den mörka rutan och
+  `s` = profilens filnamn för knappen "Johans profil (PDF)"), `more` (övriga sex uppdrag, en rad var). Alla nio är hämtade ur profilerna.
+  Stora tal används bara i nyckelfaktarutorna; annars står siffrorna i texten. `team` (`y` = år som utvecklare, `o` = en rad om personen).
+  Uppdragen gjordes hos arbetsgivarna, inte i JBM Systems, och det står under rubriken.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
