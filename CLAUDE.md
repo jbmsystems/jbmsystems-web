@@ -1,10 +1,12 @@
 # JBM Systems: hemsida (jbmsystems.se)
 
-Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre seniora utvecklare
-(Malik Musovic, Bari Hisham, Johan Marbinah) med 5–7 års erfarenhet från bland annat Tietoevry,
-HiQ och Softronic. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
+Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Fyra utvecklare
+(Malik Musovic, Bari Hisham, Johan Marbinah och sedan 2026-12-01 Sylwester Liljegren, dataingenjör) med 4–7 års
+erfarenhet från bland annat Tietoevry, HiQ, Softronic och Forefront. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
-Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
+Alla är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
+Malik, Bari och Johan).
+Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet står inte på sidan (beslut 2026-11-30).
 
@@ -35,7 +37,7 @@ både ljust och mörkt läge samt SV/EN.
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band med åtta loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
-  hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fyra referensblad + Fler uppdrag),
+  hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fem referensblad, ett eller två per person, + Fler uppdrag),
   Teamet, Arbetssätt, Anlita oss (underleverantör först, fast pris direkt, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
@@ -47,7 +49,7 @@ både ljust och mörkt läge samt SV/EN.
   `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Åtta
   loggor med namnet bredvid, i textfärg; varumärkesfärgen visas vid hover. Ingen karusell (beslut 2026-12-01).
-  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser som
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
   referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
@@ -111,5 +113,4 @@ både ljust och mörkt läge samt SV/EN.
   Ta bort eventuell gammal A-post mot one.coms webbhotell. Rör inte MX. Sätt sedan Custom domain `jbmsystems.se` och Enforce HTTPS under repots
   Settings → Pages (inte förrän DNS pekar rätt, annars slutar github.io-adressen fungera).
 - LinkedIn-länkar och enhetliga porträtt.
-- Eventuellt en fjärde konsult (CV + bild).
 - Johans AI-102-badge (Credly) när den finns.

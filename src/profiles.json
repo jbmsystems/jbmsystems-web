@@ -155,6 +155,54 @@
       "edu": {"sv": "Datateknik, KTH (2018–2021)", "en": "Computer Engineering, KTH (2018–2021)"},
       "cert": null,
       "lang": {"sv": "Svenska, engelska", "en": "Swedish, English"}
+    },
+    {
+      "slug": "sylwester-liljegren",
+      "photo": "sylwester.jpg",
+      "name": "Sylwester Liljegren",
+      "role": {"sv": "Dataingenjör", "en": "Data engineer"},
+      "years": {"sv": "4+ år inom data och AI", "en": "4+ years in data and AI"},
+      "summary": {
+        "sv": "Data- och AI-ingenjör med bakgrund inom dataplattformar, maskininlärning och generativ AI. Bygger dataflöden och analysplattformar i Azure, från inläsning och modellering till rapporter i Power BI. Har varit med och tagit fram riktlinjer för hur utvecklare använder AI-verktyg i det dagliga arbetet.",
+        "en": "Data and AI engineer with a background in data platforms, machine learning and generative AI. Builds data pipelines and analytics platforms in Azure, from ingestion and modelling to Power BI reports. Has helped draft guidelines for how developers use AI tools in their daily work."
+      },
+      "assignments": [
+        {
+          "title": {"sv": "Analysplattform med Power BI, idrottsförbund", "en": "Analytics platform with Power BI, sports federation"},
+          "meta": {"sv": "Via Softronic, 2025–", "en": "Via Softronic, 2025–"},
+          "text": {
+            "sv": "Del av teamet som byggde en ny analysplattform när ett äldre system ersattes. Data från bland annat Dynamics CRM förädlas i tre lager (brons, silver och guld) med Azure Data Factory och SQL Server/T-SQL, med SQL-databasprojekt och CI/CD i Azure DevOps. Resultatet är rapporter i Power BI om verksamheten.",
+            "en": "Part of the team that built a new analytics platform when a legacy system was replaced. Data from sources such as Dynamics CRM is refined in three layers (bronze, silver and gold) with Azure Data Factory and SQL Server/T-SQL, using SQL database projects and CI/CD in Azure DevOps. The result is Power BI reports on the organisation's operations."
+          }
+        },
+        {
+          "title": {"sv": "Generativ AI för kunddata och intern AI-chatt, fastighetsförvaltning", "en": "Generative AI for customer data and an internal AI chat, property management"},
+          "meta": {"sv": "Odevo, 2024", "en": "Odevo, 2024"},
+          "text": {
+            "sv": "Gjorde om kunddata till importmallar för ett affärssystem med generativ AI. Vidareutvecklade en intern AI-chatt byggd på LibreChat. Docker, TypeScript, FastAPI, Python, LangChain, OpenAI och Gemini i Azure.",
+            "en": "Converted customer data into import templates for an ERP system using generative AI. Further developed an internal AI chat built on LibreChat. Docker, TypeScript, FastAPI, Python, LangChain, OpenAI and Gemini on Azure."
+          }
+        },
+        {
+          "title": {"sv": "Datapipelines för rekommendationsmotor, dagligvaruhandel", "en": "Data pipelines for a recommendation engine, grocery retail"},
+          "meta": {"sv": "Via Forefront, 2022", "en": "Via Forefront, 2022"},
+          "text": {
+            "sv": "Optimerade och övervakade datapipelines i produktion och skrev verktyg som teamets data scientists använde i det dagliga arbetet. SQL, Python, PySpark, Hive och Airflow.",
+            "en": "Optimised and monitored production data pipelines and wrote tooling the team's data scientists used in their daily work. SQL, Python, PySpark, Hive and Airflow."
+          }
+        }
+      ],
+      "earlier": {
+        "sv": "Forefront: analys av nyckeltal och dokument med språkmodeller via OpenAI Assistants API och RAG, IT-bolag (2023–2024). Maskininlärning med scikit-learn som kategoriserar produkter utifrån namn och beskrivning, apotekskedja (2023).",
+        "en": "Forefront: analysis of KPIs and documents with language models via the OpenAI Assistants API and RAG, IT company (2023–2024). Machine learning with scikit-learn that categorises products from name and description, pharmacy chain (2023)."
+      },
+      "tech": ["Python", "SQL", "T-SQL", "Data Factory", "SQL Server", "Power BI", "Azure DevOps", "PySpark", "Airflow", "Hive", "scikit-learn", "LangChain", "FastAPI", "Docker", "RAG"],
+      "edu": {
+        "sv": "Master i datateknik, KTH (2017–2019), examensarbete om textgenerering med djupinlärning. Kandidat i datateknik, KTH (2014–2017)",
+        "en": "MSc Computer Science and Engineering, KTH (2017–2019), thesis on text generation with deep learning. BSc Computer Engineering, KTH (2014–2017)"
+      },
+      "cert": {"sv": "Microsoft Certified: Azure AI Engineer Associate (AI-102)", "en": "Microsoft Certified: Azure AI Engineer Associate (AI-102)"},
+      "lang": {"sv": "Svenska, polska, engelska, tyska", "en": "Swedish, Polish, English, German"}
     }
   ]
 }
