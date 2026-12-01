@@ -4,8 +4,8 @@ Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Fyra utve
 (Malik Musovic, Bari Hisham, Johan Marbinah och sedan 2026-12-01 Sylwester Liljegren, dataingenjör) med 4–7 års
 erfarenhet från bland annat Tietoevry, HiQ, Softronic och Forefront. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
-Alla är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
-Malik, Bari och Johan).
+Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
+Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet står inte på sidan (beslut 2026-11-30).
