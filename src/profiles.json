@@ -161,7 +161,7 @@
       "photo": "sylwester.jpg",
       "name": "Sylwester Liljegren",
       "role": {"sv": "AI-ingenjör / dataingenjör", "en": "AI engineer / Data engineer"},
-      "years": {"sv": "4+ år inom data och AI", "en": "4+ years in data and AI"},
+      "years": {"sv": "5+ år inom data och AI", "en": "5+ years in data and AI"},
       "summary": {
         "sv": "AI-ingenjör och dataingenjör med bakgrund inom ETL, dataplattformar, maskininlärning och generativ AI. Bygger dataflöden och analysplattformar i Azure, från inläsning och modellering till rapporter i Power BI. Har varit med och tagit fram riktlinjer för hur utvecklare använder AI-verktyg i det dagliga arbetet.",
         "en": "AI engineer and data engineer with a background in ETL, data platforms, machine learning and generative AI. Builds data pipelines and analytics platforms in Azure, from ingestion and modelling to Power BI reports. Has helped draft guidelines for how developers use AI tools in their daily work."

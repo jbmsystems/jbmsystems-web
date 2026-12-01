@@ -28,7 +28,7 @@ både ljust och mörkt läge samt SV/EN.
 ## Hur sidan fungerar
 
 - **Design:** "Paneler" (2026-11-30, upplägget inspirerat av modulai.io, inte deras text, bilder eller utseende).
-  Mörk hero med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
+  Mörk hero i full bredd och full skärmhöjd (inga marginaler eller rundade hörn, 2026-12-01) med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
   med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
@@ -37,7 +37,7 @@ både ljust och mörkt läge samt SV/EN.
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
-- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band med åtta loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
   hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fem referensblad, ett eller två per person, + Fler uppdrag),
   Teamet, Arbetssätt, Anlita oss (underleverantör först, fast pris direkt, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
@@ -48,8 +48,9 @@ både ljust och mörkt läge samt SV/EN.
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
   `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna), `BAND` (teknikbandet:
-  statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Åtta
-  loggor med namnet bredvid, i textfärg; varumärkesfärgen visas vid hover. Ingen karusell (beslut 2026-12-01).
+  statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
+  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord), i textfärg;
+  varumärkesfärgen visas vid hover. Länken "Hela listan" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
   referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
