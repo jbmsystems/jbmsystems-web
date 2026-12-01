@@ -1,7 +1,7 @@
 # JBM Systems: hemsida (jbmsystems.se)
 
 Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Fyra utvecklare
-(Malik Musovic, Bari Hisham, Johan Marbinah och sedan 2026-12-01 Sylwester Liljegren, dataingenjör) med 4–7 års
+(Malik Musovic, Bari Hisham, Johan Marbinah och sedan 2026-12-01 Sylwester Liljegren, AI-ingenjör / dataingenjör) med 4–7 års
 erfarenhet från bland annat Tietoevry, HiQ, Softronic och Forefront. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
 Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
