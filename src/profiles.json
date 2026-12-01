@@ -30,7 +30,7 @@
       "name": "Johan Marbinah",
       "role": {"sv": "AI-ingenjör", "en": "AI engineer"},
       "years": {"sv": "5+ års erfarenhet", "en": "5+ years of experience"},
-      "focus": {"sv": "AI / Azure", "en": "AI / Azure"},
+      "focus": {"sv": "AI / Azure / fullstack", "en": "AI / Azure / full-stack"},
       "summary": {
         "sv": "AI-ingenjör med fokus på AI-lösningar i Azure. Jobbar genom hela uppdraget, från pre-sales-workshops och AI-roadmap till arkitektur, leverans och skalning. Har arbetat mot myndigheter, tillverkande industri och större företag.",
         "en": "AI engineer focused on AI solutions in Azure. Works across the whole engagement, from pre-sales workshops and AI roadmaps to architecture, delivery and scaling. Has worked with government agencies, manufacturing and larger enterprises."
@@ -165,7 +165,7 @@
       "name": "Sylwester Liljegren",
       "role": {"sv": "AI-ingenjör / dataingenjör", "en": "AI engineer / Data engineer"},
       "years": {"sv": "5+ års erfarenhet", "en": "5+ years of experience"},
-      "focus": {"sv": "Data / AI", "en": "Data / AI"},
+      "focus": {"sv": "Data / AI / fullstack", "en": "Data / AI / full-stack"},
       "summary": {
         "sv": "AI-ingenjör och dataingenjör med bakgrund inom ETL, dataplattformar, maskininlärning och generativ AI. Bygger dataflöden och analysplattformar i Azure, från inläsning och modellering till rapporter i Power BI. Har varit med och tagit fram riktlinjer för hur utvecklare använder AI-verktyg i det dagliga arbetet.",
         "en": "AI engineer and data engineer with a background in ETL, data platforms, machine learning and generative AI. Builds data pipelines and analytics platforms in Azure, from ingestion and modelling to Power BI reports. Has helped draft guidelines for how developers use AI tools in their daily work."
