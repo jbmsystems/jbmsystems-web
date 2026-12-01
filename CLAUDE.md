@@ -85,8 +85,16 @@ både ljust och mörkt läge samt SV/EN.
 ## Deploy
 
 - GitHub Pages via `.github/workflows/deploy.yml`: bygger `index.html` och publicerar bara `dist/`.
-- Varje push till `main` går live, adress tills domänen är kopplad:
-  https://jbmsystems.github.io/
+- Varje push till `main` går live på https://jbmsystems.se/ (kopplad 2026-12-01).
+  `www.jbmsystems.se` och https://jbmsystems.github.io/ skickar vidare dit.
+- Domänen: DNS ligger hos one.com (DNS-inställningar → DNS-post). Egna poster: fyra A-poster för
+  `jbmsystems.se` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+  CNAME `www` → `jbmsystems.github.io` och TXT `_github-pages-challenge-jbmsystems` (domänen är
+  verifierad under organisationens Settings → Pages, så ingen annan kan använda den på GitHub).
+  one.coms standardposter för A stängdes av automatiskt. MX och DKIM (`*._domainkey`) är one.coms
+  standardposter för mejlen: rör dem inte.
+- Custom domain `jbmsystems.se` och Enforce HTTPS sätts under repots Settings → Pages. Ingen CNAME-fil
+  behövs i repot, eftersom sidan publiceras med GitHub Actions.
 - Repot är publikt (krav för gratis GitHub Pages). Lägg aldrig in lösenord, tokens eller
   interna anteckningar här.
 
@@ -111,10 +119,7 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
-- Koppla jbmsystems.se. Kräver inloggning i one.coms kontrollpanel (kontot som köpte domänen,
-  inte mejlinloggningen). Under DNS-inställningar: A-poster för `jbmsystems.se` → `185.199.108.153`,
-  `185.199.109.153`, `185.199.110.153`, `185.199.111.153` och CNAME `www` → `jbmsystems.github.io`.
-  Ta bort eventuell gammal A-post mot one.coms webbhotell. Rör inte MX. Sätt sedan Custom domain `jbmsystems.se` och Enforce HTTPS under repots
-  Settings → Pages (inte förrän DNS pekar rätt, annars slutar github.io-adressen fungera).
+- Bocka i Enforce HTTPS under repots Settings → Pages när GitHubs DNS-kontroll och certifikat är klara
+  (domänen sattes 2026-12-01 och kontrollen pågick då).
 - LinkedIn-länkar och enhetliga porträtt.
 - Johans AI-102-badge (Credly) när den finns.
