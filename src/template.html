@@ -152,7 +152,9 @@ section{padding-block:clamp(72px,10vw,144px)}
 .done b{font-weight:500;color:var(--ink)}
 .stack{margin-top:12px}
 .stack h3{font-size:22px;letter-spacing:-.02em}
-.scols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:22px}
+.sthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+.sthead p{margin:0;font-size:14px;color:var(--mute)}
+.scols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px}
 .scols small{display:block;font:500 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .scols ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.75}
 
@@ -299,7 +301,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 @media(max-width:1000px){
   .tlogos{grid-template-columns:repeat(4,auto)}
   .fgrid4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .way,.way.first{grid-column:span 6}
   .way.first{grid-column:1 / -1}
@@ -370,7 +372,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 
   <section class="tband" aria-labelledby="tb">
     <div class="wrap tin">
-      <div class="thead"><p class="eb" id="tb" data-t="tb">Teknik vi arbetar med</p><a class="tall" href="#teknik" data-t="tall">Hela listan</a></div>
+      <div class="thead"><p class="eb" id="tb" data-t="tb">Teknik vi arbetar med</p><a class="tall" href="#teknik" data-t="tall">Mer teknik</a></div>
       <ul class="tlogos" id="band"></ul>
     </div>
   </section>
@@ -388,7 +390,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
     <div class="wrap">
       <div class="head"><p class="eb" data-t="e1">Tjänster</p><h2 data-t="s1">Fyra områden, en kedja.</h2></div>
       <div class="svc" id="svc"></div>
-      <div class="panel stack" id="teknik"><h3 data-t="st">Teknik vi har levererat med</h3><div class="scols" id="stack"></div></div>
+      <div class="panel stack" id="teknik"><div class="sthead"><h3 data-t="st">Teknik vi har levererat med</h3><p data-t="stn">Allt per person står i profilerna.</p></div><div class="scols" id="stack"></div></div>
     </div>
   </section>
 
@@ -511,12 +513,12 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 <script>
 {
 const P={malik:"{{P_MALIK}}",bari:"{{P_BARI}}",johan:"{{P_JOHAN}}",sylwester:"{{P_SYLWESTER}}"};
-const EN={n1:"Services",n2:"References",n3:"Team",n4:"Hire us",cta:"Get in touch",mn:"Menu",tb:"Technology we work with",tall:"Full list",
+const EN={n1:"Services",n2:"References",n3:"Team",n4:"Hire us",cta:"Get in touch",mn:"Menu",tb:"Technology we work with",tall:"More technology",
 h1:"AI, data and systems that run in production.",
 lead:"We are four engineers with backgrounds at Tietoevry, HiQ and Softronic. We have built AI, integrations and platforms for the public sector, banking and insurance, and take assignments as a subcontractor or directly.",
 hb1:"Book a call",hb2:"See our references",
 f1v:"Can be vetted",f1d:"All four are Swedish citizens and can be security vetted.",f2v:"Fixed price",f2d:"Scoped pre-studies and pilots that fit within a direct award.",f3d:"Two of us are Microsoft Certified: Azure AI Engineer Associate.",f4v:"Hybrid or on site",f4d:"In Stockholm, in Swedish and English.",
-e1:"Services",s1:"Four areas, one chain.",st:"Technology we have delivered with",
+e1:"Services",s1:"Four areas, one chain.",st:"Technology we have delivered with",stn:"Everything per person is in the profiles.",
 e2:"Consultant references",s2:"What we have built.",note:"We did this work as employees of our employers, not at JBM Systems. References with contact persons are available on request.",mt:"More assignments",
 e3:"Team",s3:"Four engineers. The same people all the way.",
 e4:"Approach",s4:"From workshop to production.",
@@ -543,11 +545,10 @@ const svc=[
  {t:["Plattform och drift","Platform and operations"],r:["Plattformsingenjör, DevOps","Platform engineer, DevOps"],d:["Containrar, CI/CD och drift på Kubernetes och OpenShift, i molnet eller i egen miljö.","Containers, CI/CD and operations on Kubernetes and OpenShift, in the cloud or on your own infrastructure."],g:["bank","bank"]}
 ];
 const STACK=[
- [["Moln","Cloud"],["Azure","AWS"]],
- [["AI","AI"],["Azure OpenAI","Azure AI Search","Document Intelligence","LangChain","LangGraph","Pydantic","RAG","MCP","PyTorch","scikit-learn","Copilot Studio"]],
- [["Data","Data"],["Data Factory","Kafka","Spring Batch","PySpark","Airflow","PostgreSQL","pgvector","Oracle","MSSQL","MongoDB","Snowflake","Power BI"]],
- [["Utveckling","Development"],["Python","TypeScript","Java","React","React Native","FastAPI","Django","Spring Boot"]],
- [["Plattform","Platform"],["Kubernetes","OpenShift","Docker","GitHub Actions","Azure DevOps","Azure Functions","Service Bus"]]
+ [["AI","AI"],["Azure OpenAI","Azure AI Search","Document Intelligence","LangChain","PyTorch"]],
+ [["Data","Data"],["Data Factory","Kafka","PySpark","PostgreSQL","SQL Server","Power BI"]],
+ [["Utveckling","Development"],["Python","Java","TypeScript","React","Spring Boot"]],
+ [["Moln och plattform","Cloud and platform"],["Azure","AWS","Google Cloud","Kubernetes","OpenShift","Azure DevOps"]]
 ];
 // Konsultreferenser: fyra utvalda uppdrag som referensblad. b = beställare (anonymiserad som i profilen), e = arbetsgivare,
 // per = period, res = resultat (bara där profilen säger något), s = profilens filnamn.

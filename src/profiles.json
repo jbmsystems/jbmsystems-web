@@ -196,7 +196,7 @@
         "sv": "Forefront: analys av nyckeltal och dokument med språkmodeller via OpenAI Assistants API och RAG, IT-bolag (2023–2024). Maskininlärning med scikit-learn som kategoriserar produkter utifrån namn och beskrivning, apotekskedja (2023).",
         "en": "Forefront: analysis of KPIs and documents with language models via the OpenAI Assistants API and RAG, IT company (2023–2024). Machine learning with scikit-learn that categorises products from name and description, pharmacy chain (2023)."
       },
-      "tech": ["Python", "SQL", "T-SQL", "Data Factory", "SQL Server", "Power BI", "Azure DevOps", "PySpark", "Airflow", "Hive", "scikit-learn", "LangChain", "FastAPI", "Docker", "RAG"],
+      "tech": ["Python", "SQL", "T-SQL", "Data Factory", "SQL Server", "Power BI", "Azure DevOps", "Google Cloud", "PySpark", "Airflow", "Hive", "scikit-learn", "LangChain", "FastAPI", "Docker", "RAG"],
       "edu": {
         "sv": "Master i datateknik, KTH (2017–2019), examensarbete om textgenerering med djupinlärning. Kandidat i datateknik, KTH (2014–2017)",
         "en": "MSc Computer Science and Engineering, KTH (2017–2019), thesis on text generation with deep learning. BSc Computer Engineering, KTH (2014–2017)"

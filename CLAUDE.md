@@ -47,10 +47,10 @@ både ljust och mörkt läge samt SV/EN.
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
-  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna), `BAND` (teknikbandet:
+  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna: fyra kolumner som tjänsterna, 5–6 namn var, bara det mäklare söker på; fullständiga listor står i profilerna. Beslut 2026-12-01: inga långa buzzword-listor), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord), i textfärg;
-  varumärkesfärgen visas vid hover. Länken "Hela listan" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
+  varumärkesfärgen visas vid hover. Länken "Mer teknik" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
   referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
