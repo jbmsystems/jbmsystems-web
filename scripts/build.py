@@ -18,6 +18,7 @@ PORTRAITS = {
     "P_MALIK": "malik.jpg",
     "P_BARI": "bari.jpg",
     "P_JOHAN": "johan.jpg",
+    "P_SYLWESTER": "sylwester.jpg",
     "L_AZURE": "azure.png",
 }
 

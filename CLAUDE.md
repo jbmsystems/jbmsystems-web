@@ -1,12 +1,15 @@
 # JBM Systems: hemsida (jbmsystems.se)
 
-Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre seniora utvecklare
-(Malik Musovic, Bari Hisham, Johan Marbinah) med 5–7 års erfarenhet från bland annat Tietoevry,
-HiQ och Softronic. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
+Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Fyra utvecklare
+(Malik Musovic, Bari Hisham, Johan Marbinah och sedan 2026-12-01 Sylwester Liljegren, AI-ingenjör / dataingenjör) med 4–7 års
+erfarenhet från bland annat Tietoevry, HiQ, Softronic och Forefront. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
-Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
+Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
+Malik, Bari och Johan, 2026-12-01 för Sylwester).
+Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
-Antal års erfarenhet står inte på sidan (beslut 2026-11-30).
+Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
+ersätter beslutet 2026-11-30 att inte visa det). Inga årstal i hero eller som stora tal.
 
 ## Struktur
 
@@ -25,12 +28,17 @@ både ljust och mörkt läge samt SV/EN.
 ## Hur sidan fungerar
 
 - **Design:** "Paneler" (2026-11-30, upplägget inspirerat av modulai.io, inte deras text, bilder eller utseende).
-  Mörk hero med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
+  Mörk hero i full bredd och full skärmhöjd (inga marginaler eller rundade hörn, 2026-12-01) med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
   med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
-- **Sektioner i ordning:** hero (med teknikbandet i botten), I korthet (säkerhetsprövbara, fast pris, AI-102,
-  hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fyra referensblad + Fler uppdrag),
+- **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk, halvgenomskinlig ruta centrerad
+  överst (`.pill`) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN: "Get in touch"; knapparna i hero säger fortfarande "Boka ett samtal").
+  Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
+  loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
+  den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
+  hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fem referensblad, ett eller två per person, + Fler uppdrag),
   Teamet, Arbetssätt, Anlita oss (underleverantör först, fast pris direkt, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
@@ -39,14 +47,15 @@ både ljust och mörkt läge samt SV/EN.
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
-  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna), `BAND` (teknikbandet:
-  svart band i botten av hero-panelen med bara loggor, namnet visas som tooltip och
-  aria-label. `ICONS` har SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor (Kafka, Django,
-  MCP, Java, OpenAI) visas vita, AWS i orange. Inga punkter mellan loggorna), `cases` (fyra konsultreferenser som
+  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna: fyra kolumner som tjänsterna, 5–6 namn var, bara det mäklare söker på; fullständiga listor står i profilerna. Beslut 2026-12-01: inga långa buzzword-listor), `BAND` (teknikbandet:
+  statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
+  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
+  varumärkesfärgen visas vid hover. Länken "Mer teknik" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
   referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
-  står i texten. `team` (`o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
+  står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
@@ -85,7 +94,8 @@ både ljust och mörkt läge samt SV/EN.
 - Skriv aldrig att bolaget är "litet".
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
-  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html). AWS, Power BI,
+  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
+  enfärgad via CSS-filter, i färg vid hover). AWS, Power BI,
   Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
@@ -94,7 +104,8 @@ både ljust och mörkt läge samt SV/EN.
   anlita egna underleverantörer).
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
-  tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30).
+  tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30),
+  den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01).
 
 ## Att göra
 
@@ -104,5 +115,4 @@ både ljust och mörkt läge samt SV/EN.
   Ta bort eventuell gammal A-post mot one.coms webbhotell. Rör inte MX. Sätt sedan Custom domain `jbmsystems.se` och Enforce HTTPS under repots
   Settings → Pages (inte förrän DNS pekar rätt, annars slutar github.io-adressen fungera).
 - LinkedIn-länkar och enhetliga porträtt.
-- Eventuellt en fjärde konsult (CV + bild).
 - Johans AI-102-badge (Credly) när den finns.
