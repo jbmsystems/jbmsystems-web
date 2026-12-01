@@ -29,7 +29,12 @@ både ljust och mörkt läge samt SV/EN.
   med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
-- **Sektioner i ordning:** hero (med teknikbandet i botten), I korthet (säkerhetsprövbara, fast pris, AI-102,
+- **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk, halvgenomskinlig ruta centrerad
+  överst (`.pill`) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Boka ett samtal".
+  Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
+  loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
+  den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band med åtta loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
   hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fyra referensblad + Fler uppdrag),
   Teamet, Arbetssätt, Anlita oss (underleverantör först, fast pris direkt, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
@@ -40,9 +45,9 @@ både ljust och mörkt läge samt SV/EN.
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
   `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna), `BAND` (teknikbandet:
-  svart band i botten av hero-panelen med bara loggor, namnet visas som tooltip och
-  aria-label. `ICONS` har SVG-banorna och `COL` varumärkesfärgerna; nästan svarta loggor (Kafka, Django,
-  MCP, Java, OpenAI) visas vita, AWS i orange. Inga punkter mellan loggorna), `cases` (fyra konsultreferenser som
+  statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Åtta
+  loggor med namnet bredvid, i textfärg; varumärkesfärgen visas vid hover. Ingen karusell (beslut 2026-12-01).
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser som
   referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
@@ -85,7 +90,8 @@ både ljust och mörkt läge samt SV/EN.
 - Skriv aldrig att bolaget är "litet".
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
-  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html). AWS, Power BI,
+  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
+  enfärgad via CSS-filter, i färg vid hover). AWS, Power BI,
   Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
@@ -94,7 +100,8 @@ både ljust och mörkt läge samt SV/EN.
   anlita egna underleverantörer).
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
-  tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30).
+  tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30),
+  den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01).
 
 ## Att göra
 
