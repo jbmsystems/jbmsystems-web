@@ -30,7 +30,7 @@ både ljust och mörkt läge samt SV/EN.
   Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
 - **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk, halvgenomskinlig ruta centrerad
-  överst (`.pill`) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Boka ett samtal".
+  överst (`.pill`) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN: "Get in touch"; knapparna i hero säger fortfarande "Boka ett samtal").
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
