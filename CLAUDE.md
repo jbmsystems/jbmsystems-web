@@ -9,7 +9,8 @@ Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
-ersätter beslutet 2026-11-30 att inte visa det). Inga årstal i hero eller som stora tal.
+ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
+(`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
 
 ## Struktur
 
@@ -31,6 +32,7 @@ både ljust och mörkt läge samt SV/EN.
   Mörk hero i full bredd och full skärmhöjd (inga marginaler eller rundade hörn, 2026-12-01) med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
   med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
+  Innehållet ligger i `.wrap` med maxbredd 1440 px och 4vw marginal (bredare sedan 2026-12-01). Sektionerna har `padding-block:clamp(56px,6vw,96px)`.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
 - **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk, halvgenomskinlig ruta centrerad
   överst (`.pill`) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN: "Get in touch"; knapparna i hero säger fortfarande "Boka ett samtal").

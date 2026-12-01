@@ -30,14 +30,14 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--dot);outline-offset:3px;border-radius:4px}
 h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
 p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .eb{display:flex;align-items:center;gap:10px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
 .eb::before{content:"";width:8px;height:8px;background:var(--dot);flex:none}
 h2{font-size:clamp(38px,5.4vw,76px);line-height:1;max-width:18ch}
 .sub{margin-top:18px;color:var(--mute);max-width:60ch}
 .head{margin-bottom:clamp(36px,4.4vw,64px)}
-section{padding-block:clamp(72px,10vw,144px)}
+section{padding-block:clamp(56px,6vw,96px)}
 .panel{background:var(--panel);border-radius:var(--r);padding:clamp(22px,2.4vw,32px)}
 .dark{background:var(--dk);color:var(--dkink);border:1px solid var(--edge)}
 
@@ -194,6 +194,7 @@ section{padding-block:clamp(72px,10vw,144px)}
 .person h3{font-size:clamp(24px,2.1vw,28px);line-height:1.1;margin-top:24px}
 .prole{font-weight:500;margin-top:6px}
 .yrs{margin-top:8px;font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--dot)}
+.yrs span{display:block;margin-top:2px;color:var(--mute)}
 .edu{color:var(--mute);font-size:15px;margin-top:8px}
 .one{color:var(--mute);font-size:15px;line-height:1.55;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .bg{font-size:14px;color:var(--grey);margin-top:10px}
@@ -575,10 +576,10 @@ const COL={"amazonaws":"#FF9900","python":"#3776AB","typescript":"#3178C6","reac
 const IMG={"microsoftazure":"{{L_AZURE}}"};
 const lrow=r=>r.map(x=>`<li>${IMG[x[1]]?`<img src="${IMG[x[1]]}" alt="" width="64" height="64">`:`<svg viewBox="0 0 24 24" aria-hidden="true" style="--c:${COL[x[1]]||'currentColor'}"><path d="${ICONS[x[1]]}"/></svg>`}<span>${x[0]}</span></li>`).join('');
 const team=[
- {p:"johan",s:"johan-marbinah",y:["5+ år som utvecklare","5+ years as a developer"],n:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:["Civilingenjör datateknik, KTH","MSc Computer Science, KTH"],o:["Agentiska flöden, RAG och AI-utvärdering i Azure. Leder workshops och AI-roadmaps.","Agentic pipelines, RAG and AI evaluation on Azure. Leads workshops and AI roadmaps."],b:"Softronic, Tietoevry, HiQ"},
- {p:"malik",s:"malik-musovic",y:["7+ år som utvecklare","7+ years as a developer"],n:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],e:["Datateknik, Mittuniversitetet","Computer Engineering, Mid Sweden University"],o:["Plattformar i Django och React, Kubernetes, OpenShift och anonymisering av data.","Platforms in Django and React, Kubernetes, OpenShift and data anonymisation."],b:"Tieto Banktech, HiQ, Pagero"},
- {p:"bari",s:"bari-hisham",y:["5+ år som utvecklare","5+ years as a developer"],n:"Bari Hisham",r:["Systemutvecklare","Software engineer"],e:["Datateknik, KTH","Computer Engineering, KTH"],o:["Fullstack, mikrotjänster och integrationer med Kafka. Bygger just nu en intern AI-chatt.","Full-stack, microservices and integrations with Kafka. Currently building an internal AI chat."],b:"Länsförsäkringar, Tietoevry, HiQ"},
- {p:"sylwester",s:"sylwester-liljegren",y:["5+ år inom data och AI","5+ years in data and AI"],n:"Sylwester Liljegren",r:["AI-ingenjör / dataingenjör","AI engineer / Data engineer"],e:["Master i datateknik, KTH","MSc Computer Science and Engineering, KTH"],o:["ETL och dataplattformar i Azure Data Factory och SQL, rapporter i Power BI, maskininlärning och generativ AI.","ETL and data platforms in Azure Data Factory and SQL, Power BI reporting, machine learning and generative AI."],b:"Softronic, Odevo, Forefront"}
+ {p:"johan",s:"johan-marbinah",y:["5+ års erfarenhet","5+ years of experience"],c:["AI / Azure / fullstack","AI / Azure / full-stack"],n:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:["Civilingenjör datateknik, KTH","MSc Computer Science, KTH"],o:["Agentiska flöden, RAG och AI-utvärdering i Azure. Leder workshops och AI-roadmaps.","Agentic pipelines, RAG and AI evaluation on Azure. Leads workshops and AI roadmaps."],b:"Softronic, Tietoevry, HiQ"},
+ {p:"malik",s:"malik-musovic",y:["7+ års erfarenhet","7+ years of experience"],c:["Plattform / fullstack","Platform / full-stack"],n:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],e:["Datateknik, Mittuniversitetet","Computer Engineering, Mid Sweden University"],o:["Plattformar i Django och React, Kubernetes, OpenShift och anonymisering av data.","Platforms in Django and React, Kubernetes, OpenShift and data anonymisation."],b:"Tieto Banktech, HiQ, Pagero"},
+ {p:"bari",s:"bari-hisham",y:["5+ års erfarenhet","5+ years of experience"],c:["Fullstack / plattform / AI","Full-stack / platform / AI"],n:"Bari Hisham",r:["Systemutvecklare","Software engineer"],e:["Datateknik, KTH","Computer Engineering, KTH"],o:["Fullstack, mikrotjänster och integrationer med Kafka. Jobbar nu med plattform och Kubernetes.","Full-stack, microservices and integrations with Kafka. Now works on platform and Kubernetes."],b:"Länsförsäkringar, Tietoevry, HiQ"},
+ {p:"sylwester",s:"sylwester-liljegren",y:["5+ års erfarenhet","5+ years of experience"],c:["Data / AI / fullstack","Data / AI / full-stack"],n:"Sylwester Liljegren",r:["AI-ingenjör / dataingenjör","AI engineer / Data engineer"],e:["Master i datateknik, KTH","MSc Computer Science and Engineering, KTH"],o:["ETL och dataplattformar i Azure Data Factory och SQL, rapporter i Power BI, maskininlärning och generativ AI.","ETL and data platforms in Azure Data Factory and SQL, Power BI reporting, machine learning and generative AI."],b:"Softronic, Odevo, Forefront"}
 ];
 const tags=k=>`<ul class="tags">${k.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
@@ -594,10 +595,10 @@ const render=()=>{
   document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="body"><h3>${s.t[L]}</h3><div class="role">${L?'Offered as':'Offereras som'}: ${s.r[L]}</div><p>${s.d[L]}</p><div class="done">${L?'Done for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');
   document.getElementById('stack').innerHTML=STACK.map(r=>`<div><small>${r[0][L]}</small><ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   const lab=L?['Client','Consultant','Employer','Period','Outcome','Technology']:['Beställare','Konsult','Arbetsgivare','Period','Resultat','Teknik'];
-  document.getElementById('cases').innerHTML=cases.map((c,i)=>`<article class="case"><div class="ctext"><span class="num">${L?'Reference':'Referens'} ${String(i+1).padStart(2,'0')}</span><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${c.e}</dd></div><div><dt>${lab[3]}</dt><dd>${c.per}${L?' (ongoing)':' (pågår)'}</dd></div>${c.res?`<div><dt>${lab[4]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[5]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
+  document.getElementById('cases').innerHTML=cases.map((c,i)=>`<article class="case"><div class="ctext"><span class="num">${L?'Reference':'Referens'} ${String(i+1).padStart(2,'0')}</span><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${c.e}</dd></div><div><dt>${lab[3]}</dt><dd>${c.per}${/–$/.test(c.per)?(L?' (ongoing)':' (pågår)'):''}</dd></div>${c.res?`<div><dt>${lab[4]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[5]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
   document.getElementById('more').innerHTML=more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="wm">${c.w} · ${c.m}</span></li>`).join('');
   const bg=L?'Background':'Bakgrund';
-  document.getElementById('team').innerHTML=team.map(m=>`<article class="panel person"><img src="${P[m.p]}" alt="${m.n}"><h3>${m.n}</h3><div class="prole">${m.r[L]}</div><div class="yrs">${m.y[L]}</div><div class="edu">${m.e[L]}</div><p class="one">${m.o[L]}</p><div class="bg">${bg}: ${m.b}</div><div class="cvs"><a class="btn sm" href="${pdf(m.s)}" download target="_blank" rel="noopener">${DL}${L?'Profile (PDF)':'Profil (PDF)'}</a><a class="cvl" href="mailto:kontakt@jbmsystems.se?subject=${encodeURIComponent((L?'Full CV: ':'Fullständigt CV: ')+m.n)}">${L?'Request full CV':'Begär fullständigt CV'} →</a></div></article>`).join('');
+  document.getElementById('team').innerHTML=team.map(m=>`<article class="panel person"><img src="${P[m.p]}" alt="${m.n}"><h3>${m.n}</h3><div class="prole">${m.r[L]}</div><div class="yrs">${m.y[L]}<span>${m.c[L]}</span></div><div class="edu">${m.e[L]}</div><p class="one">${m.o[L]}</p><div class="bg">${bg}: ${m.b}</div><div class="cvs"><a class="btn sm" href="${pdf(m.s)}" download target="_blank" rel="noopener">${DL}${L?'Profile (PDF)':'Profil (PDF)'}</a><a class="cvl" href="mailto:kontakt@jbmsystems.se?subject=${encodeURIComponent((L?'Full CV: ':'Fullständigt CV: ')+m.n)}">${L?'Request full CV':'Begär fullständigt CV'} →</a></div></article>`).join('');
 };
 
 // Fakta för avrop: kopiera som ren text (för mäklare som klistrar in i anbud).

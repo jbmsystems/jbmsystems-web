@@ -29,7 +29,8 @@
       "photo": "johan.jpg",
       "name": "Johan Marbinah",
       "role": {"sv": "AI-ingenjör", "en": "AI engineer"},
-      "years": {"sv": "5+ år som utvecklare", "en": "5+ years as a developer"},
+      "years": {"sv": "5+ års erfarenhet", "en": "5+ years of experience"},
+      "focus": {"sv": "AI / Azure / fullstack", "en": "AI / Azure / full-stack"},
       "summary": {
         "sv": "AI-ingenjör med fokus på AI-lösningar i Azure. Jobbar genom hela uppdraget, från pre-sales-workshops och AI-roadmap till arkitektur, leverans och skalning. Har arbetat mot myndigheter, tillverkande industri och större företag.",
         "en": "AI engineer focused on AI solutions in Azure. Works across the whole engagement, from pre-sales workshops and AI roadmaps to architecture, delivery and scaling. Has worked with government agencies, manufacturing and larger enterprises."
@@ -74,7 +75,8 @@
       "photo": "malik.jpg",
       "name": "Malik Musovic",
       "role": {"sv": "Plattformsingenjör", "en": "Platform engineer"},
-      "years": {"sv": "7+ år som utvecklare", "en": "7+ years as a developer"},
+      "years": {"sv": "7+ års erfarenhet", "en": "7+ years of experience"},
+      "focus": {"sv": "Plattform / fullstack", "en": "Platform / full-stack"},
       "summary": {
         "sv": "Plattformsingenjör med erfarenhet av backend, frontend och infrastruktur. Bygger och moderniserar interna utvecklarplattformar i Django, driftar kritiska tjänster och har levererat i hela stacken inom bank, tillverkning och logistik.",
         "en": "Platform engineer with experience across backend, frontend and infrastructure. Builds and modernises internal developer platforms in Django, runs critical services and has delivered across the full stack in banking, manufacturing and logistics."
@@ -119,18 +121,19 @@
       "photo": "bari.jpg",
       "name": "Bari Hisham",
       "role": {"sv": "Systemutvecklare", "en": "Software engineer"},
-      "years": {"sv": "5+ år som utvecklare", "en": "5+ years as a developer"},
+      "years": {"sv": "5+ års erfarenhet", "en": "5+ years of experience"},
+      "focus": {"sv": "Fullstack / plattform / AI", "en": "Full-stack / platform / AI"},
       "summary": {
-        "sv": "Systemutvecklare inom fullstack, mikrotjänster och integrationer. Arbetar just nu med en intern AI-chatt med RAG i försäkringsbranschen och har tidigare byggt integrationer mellan system med Kafka.",
-        "en": "Software engineer working across full-stack, microservices and integrations. Currently builds an internal AI chat with RAG in insurance, and has previously built system integrations with Kafka."
+        "sv": "Systemutvecklare inom fullstack, mikrotjänster och integrationer. Har byggt en intern AI-chatt med RAG i försäkringsbranschen och integrationer mellan system med Kafka. Arbetar nu med plattform och Kubernetes på Tietoevry.",
+        "en": "Software engineer working across full-stack, microservices and integrations. Has built an internal AI chat with RAG in insurance and system integrations with Kafka. Now works on platform engineering and Kubernetes at Tietoevry."
       },
       "assignments": [
         {
           "title": {"sv": "Intern AI-chatt, försäkring", "en": "Internal AI chat, insurance"},
           "meta": {"sv": "Länsförsäkringar, 2025–", "en": "Länsförsäkringar, 2025–"},
           "text": {
-            "sv": "En AI-chatt som ger säker åtkomst till språkmodeller inom organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg. Bygger frontend, backendtjänster mot flera externa LLM:er, RAG för svar med rätt sammanhang och integrationer mot verktyg och API:er. Tar fram krav tillsammans med beställarna.",
-            "en": "An AI chat that gives secure access to language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools. Builds the frontend, backend services for several external LLMs, RAG for context-aware answers and integrations with tools and APIs. Refines requirements with stakeholders."
+            "sv": "En AI-chatt som ger säker åtkomst till språkmodeller inom organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg. Byggde frontend, backendtjänster mot flera externa LLM:er, RAG för svar med rätt sammanhang och integrationer mot verktyg och API:er. Tog fram krav tillsammans med beställarna.",
+            "en": "An AI chat that gives secure access to language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools. Built the frontend, backend services for several external LLMs, RAG for context-aware answers and integrations with tools and APIs. Refined requirements with stakeholders."
           }
         },
         {
@@ -161,7 +164,8 @@
       "photo": "sylwester.jpg",
       "name": "Sylwester Liljegren",
       "role": {"sv": "AI-ingenjör / dataingenjör", "en": "AI engineer / Data engineer"},
-      "years": {"sv": "5+ år inom data och AI", "en": "5+ years in data and AI"},
+      "years": {"sv": "5+ års erfarenhet", "en": "5+ years of experience"},
+      "focus": {"sv": "Data / AI / fullstack", "en": "Data / AI / full-stack"},
       "summary": {
         "sv": "AI-ingenjör och dataingenjör med bakgrund inom ETL, dataplattformar, maskininlärning och generativ AI. Bygger dataflöden och analysplattformar i Azure, från inläsning och modellering till rapporter i Power BI. Har varit med och tagit fram riktlinjer för hur utvecklare använder AI-verktyg i det dagliga arbetet.",
         "en": "AI engineer and data engineer with a background in ETL, data platforms, machine learning and generative AI. Builds data pipelines and analytics platforms in Azure, from ingestion and modelling to Power BI reports. Has helped draft guidelines for how developers use AI tools in their daily work."
