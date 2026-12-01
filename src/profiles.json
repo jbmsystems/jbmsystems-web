@@ -122,18 +122,18 @@
       "name": "Bari Hisham",
       "role": {"sv": "Systemutvecklare", "en": "Software engineer"},
       "years": {"sv": "5+ års erfarenhet", "en": "5+ years of experience"},
-      "focus": {"sv": "Fullstack / AI / integration", "en": "Full-stack / AI / integration"},
+      "focus": {"sv": "Fullstack / plattform / AI", "en": "Full-stack / platform / AI"},
       "summary": {
-        "sv": "Systemutvecklare inom fullstack, mikrotjänster och integrationer. Arbetar just nu med en intern AI-chatt med RAG i försäkringsbranschen och har tidigare byggt integrationer mellan system med Kafka.",
-        "en": "Software engineer working across full-stack, microservices and integrations. Currently builds an internal AI chat with RAG in insurance, and has previously built system integrations with Kafka."
+        "sv": "Systemutvecklare inom fullstack, mikrotjänster och integrationer. Har byggt en intern AI-chatt med RAG i försäkringsbranschen och integrationer mellan system med Kafka. Arbetar nu med plattform och Kubernetes på Tietoevry.",
+        "en": "Software engineer working across full-stack, microservices and integrations. Has built an internal AI chat with RAG in insurance and system integrations with Kafka. Now works on platform engineering and Kubernetes at Tietoevry."
       },
       "assignments": [
         {
           "title": {"sv": "Intern AI-chatt, försäkring", "en": "Internal AI chat, insurance"},
           "meta": {"sv": "Länsförsäkringar, 2025–", "en": "Länsförsäkringar, 2025–"},
           "text": {
-            "sv": "En AI-chatt som ger säker åtkomst till språkmodeller inom organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg. Bygger frontend, backendtjänster mot flera externa LLM:er, RAG för svar med rätt sammanhang och integrationer mot verktyg och API:er. Tar fram krav tillsammans med beställarna.",
-            "en": "An AI chat that gives secure access to language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools. Builds the frontend, backend services for several external LLMs, RAG for context-aware answers and integrations with tools and APIs. Refines requirements with stakeholders."
+            "sv": "En AI-chatt som ger säker åtkomst till språkmodeller inom organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg. Byggde frontend, backendtjänster mot flera externa LLM:er, RAG för svar med rätt sammanhang och integrationer mot verktyg och API:er. Tog fram krav tillsammans med beställarna.",
+            "en": "An AI chat that gives secure access to language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools. Built the frontend, backend services for several external LLMs, RAG for context-aware answers and integrations with tools and APIs. Refined requirements with stakeholders."
           }
         },
         {
