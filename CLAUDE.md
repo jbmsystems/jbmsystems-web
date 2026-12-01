@@ -8,7 +8,8 @@ Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller 
 Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
-Antal års erfarenhet står inte på sidan (beslut 2026-11-30).
+Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
+ersätter beslutet 2026-11-30 att inte visa det). Inga årstal i hero eller som stora tal.
 
 ## Struktur
 
@@ -53,7 +54,7 @@ både ljust och mörkt läge samt SV/EN.
   referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
-  står i texten. `team` (`o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
+  står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
