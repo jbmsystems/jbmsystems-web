@@ -110,7 +110,7 @@ def render(p: dict, lang: str) -> str:
 <div class="top"><div class="logo">jbm<i>.</i></div><div class="doc mono">{lab['doc']} · JBM Systems AB</div></div>
 <div class="hero"><img src="data:image/jpeg;base64,{photo}" alt="">
 <div><h1>{esc(p['name'])}</h1><div class="role">{esc(p['role'][lang])}<span>.</span></div>
-<div class="years mono">{esc(p['years'][lang])}</div></div></div>
+<div class="years mono">{esc(p['years'][lang])}{' · ' + esc(p['focus'][lang]) if p.get('focus') else ''}</div></div></div>
 <div class="grid"><div class="main">
 <h2>{lab['summary']}</h2><p class="sum">{esc(p['summary'][lang])}</p>
 <h2>{lab['assignments']}</h2>{assignments}{earlier}

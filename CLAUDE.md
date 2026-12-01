@@ -9,7 +9,8 @@ Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
-ersätter beslutet 2026-11-30 att inte visa det). Inga årstal i hero eller som stora tal.
+ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
+(`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
 
 ## Struktur
 
