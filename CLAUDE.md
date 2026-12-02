@@ -93,8 +93,8 @@ både ljust och mörkt läge samt SV/EN.
   verifierad under organisationens Settings → Pages, så ingen annan kan använda den på GitHub).
   one.coms standardposter för A stängdes av automatiskt. MX och DKIM (`*._domainkey`) är one.coms
   standardposter för mejlen: rör dem inte.
-- Custom domain `jbmsystems.se` och Enforce HTTPS sätts under repots Settings → Pages. Ingen CNAME-fil
-  behövs i repot, eftersom sidan publiceras med GitHub Actions.
+- Custom domain `jbmsystems.se` och Enforce HTTPS (påslaget 2026-12-02, http skickas till https) är satta
+  under repots Settings → Pages. Ingen CNAME-fil behövs i repot, eftersom sidan publiceras med GitHub Actions.
 - Repot är publikt (krav för gratis GitHub Pages). Lägg aldrig in lösenord, tokens eller
   interna anteckningar här.
 
@@ -119,7 +119,5 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
-- Bocka i Enforce HTTPS under repots Settings → Pages när GitHubs DNS-kontroll och certifikat är klara
-  (domänen sattes 2026-12-01 och kontrollen pågick då).
 - LinkedIn-länkar och enhetliga porträtt.
 - Johans AI-102-badge (Credly) när den finns.
