@@ -54,7 +54,7 @@ både ljust och mörkt läge samt SV/EN.
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
   varumärkesfärgen visas vid hover. Länken "Mer teknik" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
-  referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
+  referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
@@ -103,6 +103,9 @@ både ljust och mörkt läge samt SV/EN.
 
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
+- Kunder anonymiseras på sidan (beslut 2026-12-03): beställare som bransch eller typ ("Statlig myndighet", "Bank"),
+  inga detaljer som pekar ut vem det är, och ingen arbetsgivare på referensbladen eller i "Fler uppdrag" (bara år).
+  Arbetsgivarna står kvar som bakgrund i hero och på teamkorten, och i profil-PDF:erna som i ett vanligt CV.
 - Priser: inga priser och inget "gratis" eller "rabatterat" på sidan (beslut 2026-12-03). Förstudien säger
   "Fast pris, offert efter ett första samtal" och introsamtalet kallas kostnadsfritt. Rabatt på en första pilot ges i offerten.
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
