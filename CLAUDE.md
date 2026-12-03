@@ -7,7 +7,7 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
 Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
-Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
+Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
 ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
 (`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
@@ -31,30 +31,31 @@ både ljust och mörkt läge samt SV/EN.
 - **Design:** "Paneler" (2026-11-30, upplägget inspirerat av modulai.io, inte deras text, bilder eller utseende).
   Mörk hero i full bredd och full skärmhöjd (inga marginaler eller rundade hörn, 2026-12-01) med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
   med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
-  Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
+  Mörka ytor (hero, referensbladen, bokningen, sidfoten) är svarta i båda lägena.
   Innehållet ligger i `.wrap` med maxbredd 1440 px och 4vw marginal (bredare sedan 2026-12-01). Sektionerna har `padding-block:clamp(56px,6vw,96px)`.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
-- **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk, halvgenomskinlig ruta centrerad
-  överst (`.pill`) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN: "Get in touch"; knapparna i hero säger fortfarande "Boka ett samtal").
+- **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk ruta centrerad
+  överst (`.pill`, 90 % täckning så att den ser likadan ut över ljusa och mörka ytor) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN: "Get in touch"; knapparna i hero säger fortfarande "Boka ett samtal").
+  Alla kontroller i menyn har samma höjd (42 px) och radie (6 px) och inga egna ramar. "Kontakta oss" är en ljus, fylld knapp utan röd ruta (beslut 2026-12-03).
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
-- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
-  hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fem referensblad, ett eller två per person, + Fler uppdrag),
-  Teamet, Arbetssätt, Anlita oss (underleverantör först, fast pris direkt, team + panelen "Fakta för avrop" med
-  Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+  ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
+  underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + panelen "Fakta för avrop" (`#fakta`) med
+  Kopiera-knapp som kopierar faktan som text; säte "Stockholm", inte Haninge), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
-  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna: fyra kolumner som tjänsterna, 5–6 namn var, bara det mäklare söker på; fullständiga listor står i profilerna. Beslut 2026-12-01: inga långa buzzword-listor), `BAND` (teknikbandet:
+  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
-  varumärkesfärgen visas vid hover. Länken "Mer teknik" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
-  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
-  referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
+  varumärkesfärgen visas vid hover (`COL`; Java har Javas orange, och Kafka, vars logga är svart, får sidans röda). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
+  referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
@@ -103,6 +104,11 @@ både ljust och mörkt läge samt SV/EN.
 
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
+- Kunder anonymiseras på sidan (beslut 2026-12-03): beställare som bransch eller typ ("Statlig myndighet", "Bank"),
+  inga detaljer som pekar ut vem det är, och ingen arbetsgivare på referensbladen eller i "Fler uppdrag" (bara år).
+  Arbetsgivarna står kvar som bakgrund i hero och på teamkorten, och i profil-PDF:erna som i ett vanligt CV.
+- Priser: inga priser och inget "gratis" eller "rabatterat" på sidan (beslut 2026-12-03). Förstudien säger
+  "Fast pris, offert efter ett första samtal" och introsamtalet kallas kostnadsfritt. Rabatt på en första pilot ges i offerten.
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
   färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
@@ -116,7 +122,9 @@ både ljust och mörkt läge samt SV/EN.
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
   tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30),
-  den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01).
+  den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01), sektionen Arbetssätt och
+  teknikpanelen under Tjänster (båda borttagna 2026-12-03: de upprepade AI-förstudien och teknikbandet), panelen
+  "I korthet" under bandet (borttagen 2026-12-03: allt står i Fakta för avrop och i AI-förstudien).
 
 ## Att göra
 
