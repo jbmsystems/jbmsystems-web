@@ -51,10 +51,13 @@ både ljust och mörkt läge samt SV/EN.
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
-  underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + panelen "Fakta för avrop" (`#fakta`) med
-  Kopiera-knapp som kopierar faktan som text; säte "Stockholm", inte Haninge. Rollerna visas som taggar överst i panelen
-  (`.roles`, i DOM:en efter Säte så att kopian börjar med Bolag) och kopieras som en mening; de åtta övriga fakta ligger i ett
-  rutnät med etiketten ovanför, fyra kolumner, två under 1100 px och en under 600 px; beslut 2026-12-03), Kontakt med bokning.
+  underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
+- **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik,
+  en rad och den fyllda knappen "Kopiera som text" (kopieringsikon, bock och "Kopierat" i 2,4 s, meddelas via `aria-live`).
+  Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Samma ordning på skärmen och i
+  kopian: Roller (konturtaggar `.roles`, kopieras som en mening), Bolag (namn, org.nr och "Stockholm", inte Haninge),
+  Säkerhet, Certifiering, Plats och språk, Profiler och CV, Kontakt. Säte och Avtal är inte egna rader längre (avtalen står
+  under "Som underleverantör").
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
