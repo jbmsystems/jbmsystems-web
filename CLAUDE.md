@@ -16,9 +16,18 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
 - `src/assets/*.jpg`: porträtt (600 px, kvadratiska). `src/assets/azure.png`: Azure-loggan i färg (128 px).
-- `scripts/build.py`: bäddar in porträtten och `azure.png` som base64 och skriver `index.html`.
+  `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
+- `scripts/build.py`: bäddar in porträtten, `azure.png` och ikonerna som base64, loggan som SVG-kod (`{{LOGO}}`, färg via
+  currentColor), och skriver `index.html`.
+- `scripts/logo.py`: bygger loggan av glyferna i `src/fonts` (kräver `pip install fonttools brotli playwright`) och skriver
+  filerna i `src/assets` och `brand/`. Kör den om loggan ändras; rita inte om loggan för hand.
 - `index.html`: byggd, fristående fil (byggs om vid deploy). Redigera aldrig för hand.
-- `brand/`: profilbild/logga (`jbm.` med röd punkt på #151515).
+- `brand/`: loggfiler att använda utanför sidan: `jbm-logo-svart.svg`/`-vit.svg` (ljus/mörk bakgrund), `jbm-systems-*.svg`
+  (med SYSTEMS, för anbud, CV-mallar och mejlsignatur), `jbm-ikon.svg`/`-512.png` och `jbm-profilbild.png`/`jbm-avatar-200.png`
+  (LinkedIn).
+- **Loggan** (beslut 2026-12-03, förslag B, ersätter `jbm.` med röd punkt): "jbm" i Hanken Grotesk 600 där pricken över j:et
+  är en röd kvadrat (#e5352b), ingen punkt efter. Ikonen/favicon är j:et med röd prick på en mörk ruta (#151515). Loggan
+  står i menyn, sidfoten (liten och stor) och i profil-PDF:erna.
 - `profiler/*.pdf`: ensidiga konsultprofiler per person, på svenska och engelska. Genereras från
   `src/profiles.json` med `python3 scripts/profiles.py` (kräver Playwright) och checkas in.
   `src/fonts/` har typsnitten (OFL) som bäddas in i PDF:erna.

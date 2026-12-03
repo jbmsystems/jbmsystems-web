@@ -18,6 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "src" / "profiles.json").read_text(encoding="utf-8"))
 OUT = ROOT / "profiler"
 FONTS = ROOT / "src" / "fonts"
+# Loggan från scripts/logo.py (currentColor + röd kvadrat som prick över j:et)
+LOGO = (ROOT / "src" / "assets" / "logo.svg").read_text(encoding="utf-8").strip()
 
 
 def b64(path: pathlib.Path) -> str:
@@ -49,9 +51,10 @@ body{font-family:'Hanken Grotesk',sans-serif;color:#151515;background:#fff;font-
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{position:relative;width:210mm;height:297mm;padding:15mm 16mm 0;display:flex;flex-direction:column}
 .mono{font-family:'JetBrains Mono',monospace}
-.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #151515;padding-bottom:3mm}
-.logo{font-weight:600;font-size:15pt;letter-spacing:-.02em}
-.logo i{color:#e5352b;font-style:normal}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #151515;padding-bottom:3mm}
+.logo{line-height:0;color:#151515}
+.logo svg{display:block;height:14pt;width:auto;margin-bottom:-3.2pt}
+.top .doc{line-height:1}
 .doc{font-size:7.6pt;letter-spacing:.08em;text-transform:uppercase;color:#6b6b66}
 .hero{display:flex;gap:7mm;align-items:center;margin:8mm 0 6mm}
 .hero img{width:30mm;height:30mm;border-radius:50%;object-fit:cover}
@@ -107,7 +110,7 @@ def render(p: dict, lang: str) -> str:
     return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
 <title>{esc(p['name'])}, {lab['doc']}, JBM Systems</title>
 <style>{FONT_CSS}{CSS}</style></head><body><div class="page">
-<div class="top"><div class="logo">jbm<i>.</i></div><div class="doc mono">{lab['doc']} · JBM Systems AB</div></div>
+<div class="top"><div class="logo">{LOGO}</div><div class="doc mono">{lab['doc']} · JBM Systems AB</div></div>
 <div class="hero"><img src="data:image/jpeg;base64,{photo}" alt="">
 <div><h1>{esc(p['name'])}</h1><div class="role">{esc(p['role'][lang])}<span>.</span></div>
 <div class="years mono">{esc(p['years'][lang])}{' · ' + esc(p['focus'][lang]) if p.get('focus') else ''}</div></div></div>
