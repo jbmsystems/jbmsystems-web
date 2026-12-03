@@ -123,9 +123,6 @@ section{padding-block:clamp(56px,6vw,96px)}
 .tin{display:flex;flex-direction:column;gap:clamp(22px,2.4vw,30px)}
 .tband .eb{margin:0;white-space:nowrap}
 .thead{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.tall{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;white-space:nowrap;padding:10px 0}
-.tall::after{content:" →"}
-.tall:hover{color:var(--dot)}
 .tlogos{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:26px 28px;margin:0;padding:0;list-style:none}
 .tlogos li{display:flex;align-items:center;gap:11px;font-weight:500;font-size:16px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .tlogos svg,.tlogos img{width:28px;height:28px;fill:var(--ink);flex:none;transition:fill .3s ease,filter .3s ease}
@@ -150,13 +147,6 @@ section{padding-block:clamp(56px,6vw,96px)}
 .svc p{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.55;max-width:52ch}
 .done{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:500 12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--grey)}
 .done b{font-weight:500;color:var(--ink)}
-.stack{margin-top:12px}
-.stack h3{font-size:22px;letter-spacing:-.02em}
-.sthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
-.sthead p{margin:0;font-size:14px;color:var(--mute)}
-.scols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px}
-.scols small{display:block;font:500 11px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.scols ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.75}
 
 /* referensuppdrag */
 .note{margin-top:18px;font-size:15px;color:var(--grey);max-width:62ch}
@@ -207,10 +197,6 @@ section{padding-block:clamp(56px,6vw,96px)}
 .btn.out.li:hover{color:#0a66c2;border-color:#0a66c2}
 
 /* arbetssätt */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.steps>div{display:flex;flex-direction:column;gap:clamp(40px,5vw,80px)}
-.steps b{display:block;font-weight:400;font-size:clamp(24px,2vw,28px);letter-spacing:-.03em;line-height:1.1}
-.steps p{color:var(--mute);font-size:15px;line-height:1.55;margin-top:10px}
 
 /* anlita oss */
 .ways{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
@@ -312,8 +298,6 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 @media(max-width:1000px){
   .tlogos{grid-template-columns:repeat(4,auto)}
   .fgrid4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .way,.way.first{grid-column:span 6}
   .way.first{grid-column:1 / -1}
   .fakta dl{grid-template-columns:minmax(0,1fr)}
@@ -329,12 +313,11 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
   .more li{grid-template-columns:minmax(0,1fr);gap:4px}
   .more .wm{white-space:normal}
   .svc article,.way{grid-column:1 / -1}
-    .scols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fakta dl div{grid-template-columns:minmax(0,1fr);gap:4px}
   .bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:520px){.fgrid4,.steps{grid-template-columns:minmax(0,1fr)}.fact{min-height:0}.fields{grid-template-columns:minmax(0,1fr)}.tlogos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}.tlogos li{font-size:14px;gap:8px;white-space:normal;line-height:1.15}.tlogos svg,.tlogos img{width:22px;height:22px}}
+@media(max-width:520px){.fgrid4{grid-template-columns:minmax(0,1fr)}.fact{min-height:0}.fields{grid-template-columns:minmax(0,1fr)}.tlogos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}.tlogos li{font-size:14px;gap:8px;white-space:normal;line-height:1.15}.tlogos svg,.tlogos img{width:22px;height:22px}}
 @media(max-width:350px){.tlogos{grid-template-columns:repeat(2,minmax(0,1fr))}.thead{flex-direction:column;align-items:flex-start;gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hglow i{animation:none}.pfold,.mtog i::before,.mtog i::after{transition:none!important}}
 </style>
@@ -348,8 +331,8 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
         <div class="pmenu">
           <ul class="links">
             <li><a href="#tjanster" data-t="n1">Tjänster</a></li>
-            <li><a href="#referenser" data-t="n2">Referenser</a></li>
             <li><a href="#teamet" data-t="n3">Teamet</a></li>
+            <li><a href="#referenser" data-t="n2">Referenser</a></li>
             <li><a href="#anlita" data-t="n4">Anlita oss</a></li>
           </ul>
           <div class="ptools">
@@ -384,7 +367,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 
   <section class="tband" aria-labelledby="tb">
     <div class="wrap tin">
-      <div class="thead"><p class="eb" id="tb" data-t="tb">Teknik vi arbetar med</p><a class="tall" href="#teknik" data-t="tall">Mer teknik</a></div>
+      <div class="thead"><p class="eb" id="tb" data-t="tb">Teknik vi arbetar med</p></div>
       <ul class="tlogos" id="band"></ul>
     </div>
   </section>
@@ -402,15 +385,6 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
     <div class="wrap">
       <div class="head"><p class="eb" data-t="e1">Tjänster</p><h2 data-t="s1">Fyra områden, en kedja.</h2></div>
       <div class="svc" id="svc"></div>
-      <div class="panel stack" id="teknik"><div class="sthead"><h3 data-t="st">Teknik vi har levererat med</h3><p data-t="stn">Allt per person står i profilerna.</p></div><div class="scols" id="stack"></div></div>
-    </div>
-  </section>
-
-  <section id="referenser">
-    <div class="wrap">
-      <div class="head"><p class="eb" data-t="e2">Konsultreferenser</p><h2 data-t="s2">Det här har vi byggt.</h2><p class="note" data-t="note">Uppdragen gjorde vi som anställda hos våra arbetsgivare, inte i JBM Systems, och beställarna är anonymiserade. Referenser med kontaktpersoner lämnas på begäran.</p></div>
-      <div class="cases" id="cases"></div>
-      <div class="panel more"><h3 data-t="mt">Fler uppdrag</h3><ol id="more"></ol></div>
     </div>
   </section>
 
@@ -421,15 +395,11 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
     </div>
   </section>
 
-  <section id="arbetssatt">
+  <section id="referenser">
     <div class="wrap">
-      <div class="head"><p class="eb" data-t="e4">Arbetssätt</p><h2 data-t="s4">Från workshop till drift.</h2></div>
-      <div class="steps">
-        <div class="panel"><span class="num">01</span><div><b data-t="st1">Förstå</b><p data-t="st1d">Workshop med verksamhet och IT. Behov, data och krav på säkerhet och dataskydd blir en plan.</p></div></div>
-        <div class="panel"><span class="num">02</span><div><b data-t="st2">Bevisa</b><p data-t="st2d">En avgränsad pilot på riktiga data, så att ni ser vad lösningen klarar innan ni satsar mer.</p></div></div>
-        <div class="panel"><span class="num">03</span><div><b data-t="st3">Bygga</b><p data-t="st3d">Produktionsklart från start: tester, CI/CD, loggning och behörigheter.</p></div></div>
-        <div class="panel"><span class="num">04</span><div><b data-t="st4">Lämna över</b><p data-t="st4d">Dokumentation, driftkostnad och överlämning, så att ni inte är låsta till oss. Eller så förvaltar vi vidare.</p></div></div>
-      </div>
+      <div class="head"><p class="eb" data-t="e2">Konsultreferenser</p><h2 data-t="s2">Det här har vi byggt.</h2><p class="note" data-t="note">Uppdragen gjorde vi som anställda hos våra arbetsgivare, inte i JBM Systems, och beställarna är anonymiserade. Referenser med kontaktpersoner lämnas på begäran.</p></div>
+      <div class="cases" id="cases"></div>
+      <div class="panel more"><h3 data-t="mt">Fler uppdrag</h3><ol id="more"></ol></div>
     </div>
   </section>
 
@@ -516,7 +486,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
     <div class="fgrid">
       <div><a class="logo" href="#top">jbm<span>.</span></a><p data-t="fd">AI, data och system från fyra utvecklare i Stockholm.</p></div>
       <div><h4 data-t="f1">Tjänster</h4><a href="#tjanster" data-t="fs1">AI och språkmodeller</a><a href="#tjanster" data-t="fs2">Data och integration</a><a href="#tjanster" data-t="fs3">Systemutveckling</a><a href="#tjanster" data-t="fs4">Plattform och drift</a></div>
-      <div><h4 data-t="f2">Bolaget</h4><a href="#referenser" data-t="n2">Referenser</a><a href="#teamet" data-t="n3">Teamet</a><a href="#arbetssatt" data-t="e4">Arbetssätt</a><a href="#anlita" data-t="n4">Anlita oss</a></div>
+      <div><h4 data-t="f2">Bolaget</h4><a href="#teamet" data-t="n3">Teamet</a><a href="#referenser" data-t="n2">Referenser</a><a href="#anlita" data-t="n4">Anlita oss</a></div>
       <div><h4 data-t="f3">Kontakt</h4><a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a><a href="#kontakt" data-t="fb">Boka ett samtal</a></div>
     </div>
     <div class="mark" aria-hidden="true">jbm<span>.</span></div>
@@ -527,19 +497,19 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 <script>
 {
 const P={malik:"{{P_MALIK}}",bari:"{{P_BARI}}",johan:"{{P_JOHAN}}",sylwester:"{{P_SYLWESTER}}"};
-const EN={n1:"Services",n2:"References",n3:"Team",n4:"Hire us",cta:"Get in touch",mn:"Menu",tb:"Technology we work with",tall:"More technology",
+const EN={n1:"Services",n2:"References",n3:"Team",n4:"Hire us",cta:"Get in touch",mn:"Menu",tb:"Technology we work with",
 h1:"AI, data and systems that run in production.",
 lead:"We are four engineers with backgrounds at Tietoevry, HiQ and Softronic. We have built AI, integrations and platforms for the public sector, banking and insurance, and take assignments as a subcontractor or directly.",
 hb1:"Book a call",hb2:"See our references",
 f1v:"Can be vetted",f1d:"All four are Swedish citizens and can be security vetted.",f2v:"Fixed price",f2d:"Scoped pre-studies and pilots that fit within a direct award.",f3d:"Two of us are Microsoft Certified: Azure AI Engineer Associate.",f4v:"Hybrid or on site",f4d:"In Stockholm, in Swedish and English.",
-e1:"Services",s1:"Four areas, one chain.",st:"Technology we have delivered with",stn:"Everything per person is in the profiles.",
+e1:"Services",s1:"Four areas, one chain.",
 e2:"Consultant references",s2:"What we have built.",note:"We did this work as employees of our employers, not at JBM Systems, and the clients are anonymised. References with contact persons are available on request.",mt:"More assignments",
 e3:"Team",s3:"Four engineers. The same people all the way.",
-e4:"Approach",s4:"From workshop to production.",
-st1:"Understand",st1d:"A workshop with the business and IT. Needs, data, security and data protection requirements become a plan.",
-st2:"Prove",st2d:"A scoped pilot on real data, so you see what the solution can do before investing more.",
-st3:"Build",st3d:"Production-ready from the start: tests, CI/CD, logging and access control.",
-st4:"Hand over",st4d:"Documentation, running costs and a proper handover, so you are never locked in to us. Or we stay on to maintain it.",
+
+
+
+
+
 e5:"Hire us",s5:"Through your framework agreement or directly.",
 w2:"As a subcontractor",w2d:"For framework suppliers and consultancy brokers. We sign a cooperation agreement on your terms, a security protection agreement and a data processing agreement, and send CVs in your template. You own the client relationship.",
 w1:"AI pre-study, fixed price",w1d:"For municipalities and agencies, sized to fit within a direct award.",w1i1:"Workshop with the business and IT",w1i2:"Current-state analysis of data and systems",w1i3:"AI roadmap with prioritised steps",w1i4:"Pilot proposal with scope and price",w1p:"Fixed price, quote after a first call.",w1l:"Book a free call →",
@@ -558,23 +528,17 @@ const svc=[
  {t:["Systemutveckling","Software development"],r:["Systemutvecklare, fullstack","Software engineer, full-stack"],d:["Webbapplikationer och interna verktyg, från API till gränssnitt.","Web applications and internal tools, from API to interface."],g:["bank, försäkringsbolag","bank, insurer"]},
  {t:["Plattform och drift","Platform and operations"],r:["Plattformsingenjör, DevOps","Platform engineer, DevOps"],d:["Containrar, CI/CD och drift på Kubernetes och OpenShift, i molnet eller i egen miljö.","Containers, CI/CD and operations on Kubernetes and OpenShift, in the cloud or on your own infrastructure."],g:["bank","bank"]}
 ];
-const STACK=[
- [["AI","AI"],["Azure OpenAI","Azure AI Search","Document Intelligence","LangChain","PyTorch"]],
- [["Data","Data"],["Data Factory","Kafka","PySpark","PostgreSQL","SQL Server","Power BI"]],
- [["Utveckling","Development"],["Python","Java","TypeScript","React","Spring Boot"]],
- [["Moln och plattform","Cloud and platform"],["Azure","AWS","Google Cloud","Kubernetes","OpenShift","Azure DevOps"]]
-];
 // Konsultreferenser: fyra utvalda uppdrag som referensblad. b = beställare (anonymiserad som i profilen), e = arbetsgivare,
 // per = period, res = resultat (bara där profilen säger något), s = profilens filnamn.
 const cases=[
  {s:"johan-marbinah",w:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],per:"2024–",b:["Statlig myndighet","Government agency"],t:["AI som läser tillståndsbeslut","AI that reads permit decisions"],d:["Ett AI-flöde gör om 100+ tillståndsbeslut i PDF till strukturerad data, och en AI-granskare kontrollerar varje fält.","An AI pipeline turns 100+ permit decisions in PDF into structured data, and an AI reviewer checks every field."],res:["Workshops och en teknisk roadmap ledde till förlängt avtal.","Workshops and a technical roadmap led to a contract extension."],k:["LangGraph","Pydantic","Azure Functions"]},
- {s:"johan-marbinah",w:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],per:"2024–",b:["A-kassa och idrottsförbund","Unemployment fund and sports federations"],t:["AI-sök i egna dokument","AI search over internal documents"],d:["En AI-chatt som svarar utifrån organisationens egna dokument i SharePoint och Sitevision.","An AI chat that answers from the organisation's own documents in SharePoint and Sitevision."],k:["Azure AI Search","Data Factory","Azure OpenAI"]},
  {s:"bari-hisham",w:"Bari Hisham",r:["Systemutvecklare","Software engineer"],per:"2025–",b:["Försäkringsbolag","Insurer"],t:["Säker intern AI-chatt","Secure internal AI chat"],d:["Medarbetare använder språkmodeller i organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg.","Staff use language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools."],k:["RAG","LLM"]},
  {s:"malik-musovic",w:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],per:"2023–",b:["Bank","Bank"],t:["Anonymisering av stora datamängder","Anonymising large datasets"],d:["Batchflöden maskar känsliga data i flera system, med reglerna samlade i en egen app.","Batch pipelines mask sensitive data across several systems, with the rules managed in one app."],k:["Spring Batch","Oracle","Django"]},
  {s:"sylwester-liljegren",w:"Sylwester Liljegren",r:["AI-ingenjör / dataingenjör","AI engineer / Data engineer"],per:"2025–",b:["Idrottsförbund","Sports federation"],t:["Analysplattform med Power BI","Analytics platform with Power BI"],d:["En ny analysplattform ersätter ett äldre system och gör data från bland annat Dynamics CRM till rapporter i Power BI.","A new analytics platform replaces a legacy system and turns data from sources such as Dynamics CRM into Power BI reports."],k:["Data Factory","SQL Server","Azure DevOps","Power BI"]}
 ];
 // Fler uppdrag, en rad var.
 const more=[
+ {b:["A-kassa och idrottsförbund","Unemployment fund and sports federations"],t:["AI-sök och AI-chatt i egna dokument","AI search and chat over internal documents"],w:"Johan",m:"2024–"},
  {b:["Grossist","Wholesaler"],t:["Datakvalitet med AI, från PoC på 10 000 till 300 000+ artiklar","Data quality with AI, from a 10,000-item PoC to 300,000+ items"],w:"Johan",m:"2024–"},
  {b:["Försäkringsbolag","Insurer"],t:["Integration av kunddata från fem system","Customer data integration from five systems"],w:"Bari",m:"2023–2024"},
  {b:["Bank","Bank"],t:["Ny CMDB-plattform i Django och React","New CMDB platform in Django and React"],w:"Malik",m:"2023–"},
@@ -607,7 +571,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const render=()=>{
   document.getElementById('band').innerHTML=lrow(BAND);
   document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="body"><h3>${s.t[L]}</h3><div class="role">${L?'Offered as':'Offereras som'}: ${s.r[L]}</div><p>${s.d[L]}</p><div class="done">${L?'Done for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');
-  document.getElementById('stack').innerHTML=STACK.map(r=>`<div><small>${r[0][L]}</small><ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   const lab=L?['Client','Consultant','Period','Outcome','Technology']:['Beställare','Konsult','Period','Resultat','Teknik'];
   document.getElementById('cases').innerHTML=cases.map((c,i)=>`<article class="case"><div class="ctext"><span class="num">${L?'Reference':'Referens'} ${String(i+1).padStart(2,'0')}</span><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${c.per}${/–$/.test(c.per)?(L?' (ongoing)':' (pågår)'):''}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
   document.getElementById('more').innerHTML=more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="wm">${c.w} · ${c.m}</span></li>`).join('');

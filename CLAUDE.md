@@ -40,8 +40,8 @@ både ljust och mörkt läge samt SV/EN.
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
-  hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fem referensblad, ett eller två per person, + Fler uppdrag),
-  Teamet, Arbetssätt, Anlita oss (underleverantör först, AI-förstudie med fast pris och en lista över vad som ingår, team + panelen "Fakta för avrop" med
+  hybrid eller på plats), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+  ett per person, + Fler uppdrag), Anlita oss (underleverantör först, AI-förstudie med fast pris och en lista över vad som ingår, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
@@ -49,11 +49,11 @@ både ljust och mörkt läge samt SV/EN.
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
   lägg till nyckeln i `EN`.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
-  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `STACK` (teknikpanelen under tjänsterna: fyra kolumner som tjänsterna, 5–6 namn var, bara det mäklare söker på; fullständiga listor står i profilerna. Beslut 2026-12-01: inga långa buzzword-listor), `BAND` (teknikbandet:
+  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
-  varumärkesfärgen visas vid hover. Länken "Mer teknik" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
-  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
+  varumärkesfärgen visas vid hover. Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
   referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
@@ -121,7 +121,8 @@ både ljust och mörkt läge samt SV/EN.
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
   tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30),
-  den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01).
+  den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01), sektionen Arbetssätt och
+  teknikpanelen under Tjänster (båda borttagna 2026-12-03: de upprepade AI-förstudien och teknikbandet).
 
 ## Att göra
 
