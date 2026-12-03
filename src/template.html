@@ -145,10 +145,11 @@ footer.dark{border:0}
 /* hero */
 .hero{position:relative;margin:0;border-radius:0;border:0;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;padding:0}
 .hglow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.hglow i{position:absolute;border-radius:50%;animation:drift 38s ease-in-out infinite alternate}
+.hglow i{position:absolute;border-radius:50%;animation:glowIn 2.4s cubic-bezier(.16,1,.3,1) .1s backwards,drift 38s ease-in-out infinite alternate}
 .hglow i:nth-child(1){width:min(92vmax,1200px);aspect-ratio:1;right:-34%;top:-10%;background:radial-gradient(closest-side,rgba(229,53,43,.62),rgba(229,53,43,.18) 55%,rgba(229,53,43,0))}
-.hglow i:nth-child(2){width:min(60vmax,780px);aspect-ratio:1;right:-6%;top:22%;background:radial-gradient(closest-side,rgba(255,170,90,.42),rgba(255,170,90,0));animation-duration:50s;animation-direction:alternate-reverse}
+.hglow i:nth-child(2){width:min(60vmax,780px);aspect-ratio:1;right:-6%;top:22%;background:radial-gradient(closest-side,rgba(255,170,90,.42),rgba(255,170,90,0));animation-duration:2.6s,50s;animation-delay:.45s,0s;animation-direction:normal,alternate-reverse}
 @keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.08)}}
+@keyframes glowIn{from{opacity:0;scale:.35}}
 .hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding-top:clamp(92px,8vw,116px);padding-bottom:clamp(32px,4vw,56px);width:100%}
 .hero .eb{color:var(--dkred)}
 .hero h1{font-size:clamp(46px,8vw,128px);line-height:.96;letter-spacing:-.045em;max-width:11.5em}
