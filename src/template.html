@@ -77,7 +77,7 @@ footer.dark{border:0}
 .logo{font-weight:600;font-size:clamp(26px,2.6vw,32px);line-height:1;letter-spacing:-.04em;text-decoration:none}
 .logo svg,.mark svg{display:block;height:.92em;width:auto}
 .top{position:fixed;top:clamp(10px,1.4vw,16px);left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
-.pill{pointer-events:auto;position:relative;display:flex;align-items:center;padding:4px;border-radius:10px;background:rgba(22,22,20,.66);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);color:#f0efeb;box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.pill{pointer-events:auto;position:relative;display:flex;align-items:center;padding:4px;border-radius:10px;background:rgba(22,22,20,.5);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);color:#f0efeb;box-shadow:0 8px 28px rgba(0,0,0,.1)}
 .pill .logo{display:inline-flex;align-items:center;min-height:42px;padding:0 14px 2px;font-size:25px;color:#f0efeb;flex:none}
 .pfold{display:grid;grid-template-columns:1fr;transition:grid-template-columns .5s cubic-bezier(.85,0,.15,1),opacity .4s ease}
 .pfold>div{overflow:hidden}
@@ -86,14 +86,15 @@ footer.dark{border:0}
 .pill a,.pill button{-webkit-tap-highlight-color:transparent}
 /* Fokusringen ritas innanför kontrollerna, annars klipps den av .pfold>div{overflow:hidden} */
 .pill :focus-visible{outline:2px solid var(--dot);outline-offset:-2px;border-radius:6px}
-.links a,.mtog{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#f0efeb}
+.pill .logo,.links a,.mtog,.lang button,.theme{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.links a,.mtog{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff}
 .links a{display:inline-flex;align-items:center;min-height:42px;padding:0 2px;transition:color .2s}
-.links a{color:#f0efeb;text-underline-offset:6px;text-decoration-thickness:1px}
+.links a{color:#fff;text-underline-offset:6px;text-decoration-thickness:1px}
 .links a:hover{color:#fff;text-decoration-line:underline}
 .ptools{display:flex;align-items:center;gap:4px}
 /* Kontrollerna i menyn: samma höjd (42 px) och samma radie (6 px = rutans 10 px minus 4 px luft), inga egna ramar */
 .lang{display:flex;gap:2px}
-.lang button{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;border:0;background:transparent;color:#f0efeb;border-radius:6px;padding:0 12px;min-height:42px;cursor:pointer;transition:background-color .2s,color .2s}
+.lang button{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;border:0;background:transparent;color:#fff;border-radius:6px;padding:0 12px;min-height:42px;cursor:pointer;transition:background-color .2s,color .2s}
 .lang button:hover{background:rgba(255,255,255,.1)}
 .lang button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff}
 .theme{width:42px;height:42px;border-radius:6px;border:0;background:transparent;transition:background-color .2s;color:#f0efeb;display:grid;place-items:center;cursor:pointer;flex:none}
@@ -354,7 +355,19 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 }
 @media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}.tlogos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}.tlogos li{font-size:14px;gap:8px;white-space:normal;line-height:1.15}.tlogos svg,.tlogos img{width:22px;height:22px}}
 @media(max-width:350px){.cref dl div{grid-template-columns:minmax(0,1fr);gap:2px}.tlogos{grid-template-columns:repeat(2,minmax(0,1fr))}.thead{flex-direction:column;align-items:flex-start;gap:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hglow i{animation:none}.pfold,.pill,.mtog i::before,.mtog i::after{transition:none!important}}
+/* Scrollanimering (beteendet från modulai.io): rubriker glider upp ord för ord bakom en mask, små rubriker i mono tonas
+   fram tecken för tecken, och stycken och kort glider upp. Animationerna står pausade tills elementet syns (.rv får .in). */
+@keyframes rvUp{from{opacity:0;transform:translate3d(0,var(--ty,100%),0)}}
+@keyframes rvFade{from{opacity:0}}
+.rw{display:inline-block;overflow:hidden;padding:.12em 0 .18em;margin:-.12em 0 -.18em;vertical-align:bottom}
+.rw>span{display:inline-block;animation:rvUp .85s cubic-bezier(.075,.82,.165,1) backwards;animation-delay:calc(var(--d,.2s) + var(--i)*50ms)}
+.rc{animation:rvFade .1s ease backwards;animation-delay:calc(var(--d,0s) + var(--i)*10ms)}
+.rb{animation:rvUp .8s cubic-bezier(.075,.82,.165,1) backwards;animation-delay:calc(var(--d,0s) + var(--i,0)*80ms)}
+.rv,.rv *{animation-play-state:paused}
+.rv.in,.rv.in *{animation-play-state:running}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media print{.rw>span,.rc,.rb{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hglow i{animation:none}.rw>span,.rc,.rb{animation:none}.pfold,.pill,.mtog i::before,.mtog i::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -631,6 +644,38 @@ const paintTheme=()=>{
   tb.setAttribute('aria-label',dark?(L?'Switch to light mode':'Byt till ljust läge'):(L?'Switch to dark mode':'Byt till mörkt läge'));
 };
 
+/* Scrollanimering (se CSS). Körs efter varje språkbyte, eftersom setLang och render skriver om texterna.
+   Ord: rubrikerna (h1, h2). Tecken: små rubriker i mono (.eb) och raderna i hero; den riktiga texten ligger kvar för
+   skärmläsare i .sr och de animerade tecknen är aria-hidden. Block: ingress, knappar, kort och paneler. */
+const rvIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
+const rvWatch=(el,d)=>{if(d!=null)el.style.setProperty('--d',d+'s');if(el.classList.contains('rv'))return;el.classList.add('rv');rvIO.observe(el)};
+function reveal(){
+  if(!rvIO||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('h1,main h2').forEach(el=>{
+    if(el.querySelector('.rw'))return;
+    const t=el.textContent;let n=0;el.textContent='';
+    t.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){el.append(' ');return}
+      const m=document.createElement('span'),s=document.createElement('span');m.className='rw';s.textContent=w;s.style.setProperty('--i',n++);m.append(s);el.append(m)});
+    rvWatch(el,el.id==='h1'?.45:null);
+  });
+  let hc=0;
+  document.querySelectorAll('main .eb,.hfacts li[data-t],.hfacts a').forEach(el=>{
+    if(el.querySelector('.rc'))return;
+    const t=el.textContent,sr=document.createElement('span'),v=document.createElement('span');
+    sr.className='sr';sr.textContent=t;v.setAttribute('aria-hidden','true');
+    [...t].forEach((c,i)=>{if(c===' '){v.append(' ');return}const s=document.createElement('span');s.className='rc';s.textContent=c;s.style.setProperty('--i',i);v.append(s)});
+    el.textContent='';el.append(sr,v);
+    const hero=el.closest('.hero');
+    if(hero&&!el.classList.contains('eb')){rvWatch(el,+(1.1+hc*.01).toFixed(2));hc+=t.length}else rvWatch(el,hero?.25:null);
+  });
+  document.querySelectorAll('.lead,.hbtns,.note,.sub,#band li,.svc>article,.team>article,.cases>article,.more,.ways>.way,.fakta').forEach(el=>{
+    if(el.classList.contains('rb'))return;
+    el.classList.add('rb');
+    if(!el.matches('.lead,.note,.sub,.hbtns'))el.style.setProperty('--ty','30%');
+    if(el.matches('#band li,.svc>article,.team>article,.ways>.way'))el.style.setProperty('--i',[...el.parentElement.children].indexOf(el));
+    rvWatch(el,el.matches('.lead')?.7:el.matches('.hbtns')?.85:el.matches('.note,.sub')?.15:null);
+  });
+}
 const T0=document.title,T1='JBM Systems | AI, data and platform consultants in Stockholm';
 const setLang=(lang,save)=>{
   L=lang==='en'?1:0;
@@ -644,6 +689,7 @@ const setLang=(lang,save)=>{
   render();
   paintTheme();
   if(booted)renderBook();
+  reveal();
   if(save)try{localStorage.setItem('jbm-lang',L?'en':'sv')}catch(e){}
 };
 document.getElementById('l-sv').addEventListener('click',()=>setLang('sv',true));

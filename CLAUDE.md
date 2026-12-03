@@ -53,8 +53,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   Rubriker h2 `clamp(34px,4.2vw,60px)`, max 22ch. En taggstil överallt (`.tags`, mono versaler med 1 px ram och 4 px radie).
   Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
 - **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande halvgenomskinlig ruta centrerad
-  överst (`.pill`, mörk med 66 % täckning, blur och mättnad, som frostat glas; beslut 2026-12-03 kväll, ersätter 90 %. Lägre täckning
-  gör att den ljusa texten inte klarar AA över vita ytor. All text i menyn är #f0efeb, valt språk har ljusare bakgrund) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN "Contact us"). Alla andra knappar och länkar till bokningen säger "Boka introsamtal"
+  överst (`.pill`, mörk med 50 % täckning, blur och mättnad, som frostat glas; beslut 2026-12-03 kväll, variant A, ersätter 90 %
+  och 66 %. Texten i menyn är vit med en svag skugga (`text-shadow`) så att den klarar AA även över vita ytor; gå inte under 50 %.
+  Valt språk har ljusare bakgrund) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN "Contact us"). Alla andra knappar och länkar till bokningen säger "Boka introsamtal"
   (EN "Book an intro call"), en och samma text (beslut 2026-12-03).
   Alla kontroller i menyn har samma höjd (42 px) och radie (6 px) och inga egna ramar. "Kontakta oss" är en ljus, fylld knapp utan röd ruta (beslut 2026-12-03).
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
@@ -74,6 +75,12 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   Roller (konturtaggar `.roles`), Bolag (namn, org.nr och "Stockholm", inte Haninge),
   Säkerhet, Certifiering, Plats och språk, Profiler och CV, Kontakt. Säte och Avtal är inte egna rader längre (avtalen står
   under "Som underleverantör").
+- **Scrollanimering** (2026-12-03, beteendet hämtat från modulai.io på Johans begäran, egen kod): rubrikerna (h1, h2)
+  glider upp ord för ord bakom en mask (`.rw`, 0,85 s, easeOutCirc `cubic-bezier(.075,.82,.165,1)`, 50 ms mellan orden),
+  små rubriker i mono (`.eb`) och raderna i hero tonas fram tecken för tecken (`.rc`, 0,1 s, 10 ms mellan tecknen; den riktiga
+  texten ligger kvar i `.sr` för skärmläsare), och ingress, knappar, kort och paneler glider upp (`.rb`, 0,8 s, korten 80 ms
+  efter varandra). Allt står pausat tills elementet syns (`.rv` får `.in` av en IntersectionObserver). `reveal()` körs efter
+  varje `setLang`, eftersom språkbytet skriver om texterna. Ingen animering med `prefers-reduced-motion`, vid utskrift eller utan JS.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
