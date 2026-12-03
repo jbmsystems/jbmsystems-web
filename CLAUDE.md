@@ -62,7 +62,8 @@ både ljust och mörkt läge samt SV/EN.
 - **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
 - **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
-  (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se.
+  (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se. Bredvid PDF-knappen finns en ikonknapp till
+  personens LinkedIn (`team.li`, öppnas i ny flik). LinkedIn-länkarna står bara på sidan, inte i profil-PDF:erna.
   Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
   står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`.
@@ -106,7 +107,7 @@ både ljust och mörkt läge samt SV/EN.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
   färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
   enfärgad via CSS-filter, i färg vid hover). AWS, Power BI,
-  Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
+  Azure DevOps, OpenAI (för Azure OpenAI) och LinkedIn (teamkorten) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
 - Sidan riktar sig främst till mäklare och ramavtalsleverantörer: "Som underleverantör" står först under
@@ -119,5 +120,5 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
-- LinkedIn-länkar och enhetliga porträtt.
+- Enhetliga porträtt.
 - Johans AI-102-badge (Credly) när den finns.
