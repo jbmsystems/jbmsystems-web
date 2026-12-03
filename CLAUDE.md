@@ -7,7 +7,7 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
 Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
-Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
+Det står i hero, i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
 ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
 (`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
@@ -15,13 +15,17 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 ## Struktur
 
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
-- `src/assets/*.jpg`: porträtt (600 px, kvadratiska). `src/assets/azure.png`: Azure-loggan i färg (128 px).
+- `src/404.html`: sidan som GitHub Pages visar för adresser som saknas (absoluta sökvägar). `src/static/`: `robots.txt` och
+  `sitemap.xml`, kopieras som de är.
+- `src/assets/*.jpg`: porträtt (600 px, kvadratiska), källa för profil-PDF:erna. `src/assets/*.webp`: samma porträtt i 520 px
+  för sidan (genereras av `scripts/portraits.py`). `src/assets/azure.png`: Azure-loggan i färg (128 px).
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
-- `scripts/build.py`: bäddar in porträtten, `azure.png` och ikonerna som base64, loggan som SVG-kod (`{{LOGO}}`, färg via
-  currentColor), och skriver `index.html`.
+  `src/assets/og.png`: delningsbilden 1200 × 630 (genereras av `scripts/og.py`; kör den om rubriken i hero eller loggan ändras).
+- `scripts/build.py`: bygger hela sajten till `dist/` (ignoreras av git): `index.html` med loggan som SVG-kod (`{{LOGO}}`,
+  färg via currentColor) och `azure.png` som base64, `404.html`, `img/*.webp`, `fonts/`, ikonerna, `og.png`, `robots.txt`,
+  `sitemap.xml` och `profiler/`. Porträtten och typsnitten är egna filer sedan 2026-12-03 (sidan gick från 660 till 110 kB).
 - `scripts/logo.py`: bygger loggan av glyferna i `src/fonts` (kräver `pip install fonttools brotli playwright`) och skriver
   filerna i `src/assets` och `brand/`. Kör den om loggan ändras; rita inte om loggan för hand.
-- `index.html`: byggd, fristående fil (byggs om vid deploy). Redigera aldrig för hand.
 - `brand/`: loggfiler att använda utanför sidan: `jbm-logo-svart.svg`/`-vit.svg` (ljus/mörk bakgrund), `jbm-systems-*.svg`
   (med SYSTEMS, för anbud, CV-mallar och mejlsignatur), `jbm-ikon.svg`/`-512.png` och `jbm-profilbild.png`/`jbm-avatar-200.png`
   (LinkedIn).
@@ -32,8 +36,8 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
   `src/profiles.json` med `python3 scripts/profiles.py` (kräver Playwright) och checkas in.
   `src/fonts/` har typsnitten (OFL) som bäddas in i PDF:erna.
 
-Efter varje ändring: `python3 scripts/build.py`, öppna `index.html` i webbläsaren och kontrollera
-både ljust och mörkt läge samt SV/EN.
+Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server -d dist 8000` och öppna http://localhost:8000
+(direkt från fil laddar webbläsaren inte typsnitten). Kontrollera både ljust och mörkt läge samt SV/EN, och mobil.
 
 ## Hur sidan fungerar
 
@@ -42,14 +46,23 @@ både ljust och mörkt läge samt SV/EN.
   (utan röd ruta och utan nummer på korten, beslut 2026-12-03: den röda kvadraten hör till loggan; bara referensbladen är numrerade, som i ett anbud), sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, bokningen, sidfoten) är svarta i båda lägena.
   Innehållet ligger i `.wrap` med maxbredd 1440 px och 4vw marginal (bredare sedan 2026-12-01). Sektionerna har `padding-block:clamp(56px,6vw,96px)`.
-  Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
+  Accentfärg röd `#e5352b`, bara för interaktion (hover, fokus, bokningen) och i loggan, inte för text eller etiketter
+  (beslut 2026-12-03). Grå text (`--grey` #66665f ljust, #8e8e88 mörkt) klarar WCAG AA; axe-core ger 0 fel i ljust, mörkt och mobil.
+  Rubriker h2 `clamp(34px,4.2vw,60px)`, max 22ch. En taggstil överallt (`.tags`, mono versaler med 1 px ram och 4 px radie).
+  Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
 - **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk ruta centrerad
-  överst (`.pill`, 90 % täckning så att den ser likadan ut över ljusa och mörka ytor) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN: "Get in touch"; knapparna i hero säger fortfarande "Boka ett samtal").
+  överst (`.pill`, 90 % täckning så att den ser likadan ut över ljusa och mörka ytor) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN "Contact us"). Alla andra knappar och länkar till bokningen säger "Boka introsamtal"
+  (EN "Book an intro call"), en och samma text (beslut 2026-12-03).
   Alla kontroller i menyn har samma höjd (42 px) och radie (6 px) och inga egna ramar. "Kontakta oss" är en ljus, fylld knapp utan röd ruta (beslut 2026-12-03).
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
-  den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
-- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+  den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna; scrollar man nedåt glider hela
+  rutan undan och kommer tillbaka när man scrollar uppåt. "Meny" ligger före länkarna i DOM:en så att tabbordningen blir
+  rätt. Fokusringen i menyn ritas innanför kontrollerna (annars klipps den). Första tabbstoppet är "Hoppa till innehållet".
+- **Hero:** rubrik, ingress och direkt under den knapparna "Boka introsamtal" och "Se referenser". Till höger (under på
+  mobil) fyra rader i mono: svenska medborgare som kan säkerhetsprövas, två certifierade Azure AI-ingenjörer (AI-102),
+  hybrid eller på plats i Stockholm och länken "Fakta för avrop ↓" (`hf1`–`hf4`, beslut 2026-12-03). Inga årstal här.
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
 - **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik,
@@ -62,26 +75,34 @@ både ljust och mörkt läge samt SV/EN.
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
   Svenska texter läses från DOM:en till `SV`. Ny text: lägg `data-t="nyckel"` på elementet och
-  lägg till nyckeln i `EN`.
+  lägg till nyckeln i `EN`. Språkbytet byter också sidans titel och menyns etikett. Språkvalet sparas bara när någon
+  klickar på SV/EN (inte vid sidladdning), så sidan behöver ingen kakbanner.
+- **Typsnitt:** Hanken Grotesk och JetBrains Mono från `src/fonts` (ligger i `dist/fonts`), inte från Google Fonts, så att
+  besökarnas IP-adresser inte skickas till Google.
+- **Sökning och delning:** titel "JBM Systems | Konsulter inom AI, data och plattform i Stockholm", beskrivning,
+  canonical, Open Graph och Twitter-kort med `og.png`, JSON-LD (Organization med org.nr), favicon som filer,
+  `robots.txt`, `sitemap.xml` och en egen 404-sida.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
-  `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `BAND` (teknikbandet:
+  EN "Roles", `g` = vilka beställare vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
   varumärkesfärgen visas vid hover (`COL`; Java har Javas orange, och Kafka, vars logga är svart, får sidans röda). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
   referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
-  `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
+  `per` = period ("2024–" visas som "Sedan 2024"), `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
-- **Porträtt:** visas mindre (max 260 px, kvadratiska) och i gråskala, med färg vid hover. Gråskalan
+- **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
+  kvadratiska; under 600 px liggande teamkort med 88 px porträtt) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
-- **CV:** varje person i teamet har två knappar: "Profil (PDF)" laddar ner den publika profilen
+- **CV:** varje person i teamet har två knappar: "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar) laddar ner den publika profilen
   (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se. Bredvid PDF-knappen finns en ikonknapp till
   personens LinkedIn (`team.li`, öppnas i ny flik). LinkedIn-länkarna står bara på sidan, inte i profil-PDF:erna.
   Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
   står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
-- **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`.
+- **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`. Cal.com laddas först när
+  besökaren närmar sig Kontakt (900 px före), klickar på en bokningslänk eller kommer till `#kontakt` direkt.
   Om Cal.com inte laddat efter 8 s visas ett eget reservkort (kalender + tider) som skickar
   förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, tider enligt `WIN`
   (samma veckoschema som i Cal.com) och `OVR` (samma date overrides; dagar utan tider går inte att välja), 90 dagar framåt, tidszon Europe/Stockholm.
@@ -100,7 +121,7 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Deploy
 
-- GitHub Pages via `.github/workflows/deploy.yml`: bygger `index.html` och publicerar bara `dist/`.
+- GitHub Pages via `.github/workflows/deploy.yml`: kör `scripts/build.py` och publicerar `dist/`.
 - Varje push till `main` går live på https://jbmsystems.se/ (kopplad 2026-12-01).
   `www.jbmsystems.se` och https://jbmsystems.github.io/ skickar vidare dit.
 - Domänen: DNS ligger hos one.com (DNS-inställningar → DNS-post). Egna poster: fyra A-poster för
@@ -143,5 +164,7 @@ både ljust och mörkt läge samt SV/EN.
 
 ## Att göra
 
+- Byt den gamla loggan (`jbm.` med röd punkt) där den finns kvar utanför sidan, t.ex. profilbilder i Cal.com, GitHub och
+  LinkedIn. Använd `brand/jbm-profilbild.png`.
 - Enhetliga porträtt.
 - Johans AI-102-badge (Credly) när den finns.
