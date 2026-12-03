@@ -114,7 +114,8 @@ både ljust och mörkt läge samt SV/EN.
   färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
   enfärgad via CSS-filter, i färg vid hover). AWS, Power BI,
   Azure DevOps, OpenAI (för Azure OpenAI) och LinkedIn (teamkorten) är hämtade från `simple-icons@10.0.0`, eftersom de är
-  borttagna i senare versioner. Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
+  borttagna i senare versioner. Javas kaffekopp är hämtad från `simple-icons@6.23.0` av samma skäl
+  (inte Duke-maskoten från `openjdk`, beslut 2026-12-03). Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
 - Sidan riktar sig främst till mäklare och ramavtalsleverantörer: "Som underleverantör" står först under
   Anlita oss. Skriv inte "Inga mellanhänder" och länka inte till frilansare (underleverantörer får ofta inte
