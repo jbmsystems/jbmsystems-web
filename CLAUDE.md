@@ -7,7 +7,7 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
 Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
-Det står i hero, i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
+Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
 ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
 (`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
@@ -63,9 +63,17 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna; scrollar man nedåt glider hela
   rutan undan och kommer tillbaka när man scrollar uppåt. "Meny" ligger före länkarna i DOM:en så att tabbordningen blir
   rätt. Fokusringen i menyn ritas innanför kontrollerna (annars klipps den). Första tabbstoppet är "Hoppa till innehållet".
-- **Hero:** rubrik, ingress och direkt under den knapparna "Boka introsamtal" och "Se referenser". Till höger (under på
-  mobil) fyra rader i mono: svenska medborgare som kan säkerhetsprövas, två certifierade Azure AI-ingenjörer (AI-102),
-  hybrid eller på plats i Stockholm och länken "Fakta för avrop ↓" (`hf1`–`hf4`, beslut 2026-12-03). Raderna har ljus text (`--dkink`), eftersom grått inte går att läsa på glöden. Inga årstal här.
+- **Hero** (omgjord 2026-12-04 på Johans begäran, mindre text, upplägget inspirerat av modulai.io men egen bakgrund):
+  bara rubriken, en rad i mono under (`hline`, "Fyra utvecklare i Stockholm. Uppdrag som underkonsult eller direkt.")
+  och till höger på samma rad knapparna "Boka introsamtal" och "Se referenser". Ingen etikett ovanför rubriken
+  ("JBM Systems AB · Stockholm" togs bort), ingen ingress och inga faktarader (säkerhetsprövning, AI-102, plats och
+  "Fakta för avrop ↓" togs bort; det står i Fakta för avrop). Inga årstal här.
+  Bakgrunden är ett **datalandskap** i `<canvas class="hgrid">`: ett rutnät av små kvadrater (som pricken i loggan) på ett
+  plan i perspektiv, lutat så att det stiger åt höger, där höjden kommer från brus som rullar mot betraktaren. Topparna och
+  rutorna nära glöden blir bärnstensfärgade, enstaka rutor röda, och var tolfte sekund sveper en ljusare våg genom fältet.
+  Landskapet reser sig ur mörkret när sidan laddas, följer musen lite och är svagare nere till vänster där texten står.
+  Ritas bara när hero syns och fliken är aktiv (högst 30 bilder/s, glesare rutnät om enheten inte klarar 16 bilder/s).
+  Med `prefers-reduced-motion` ritas en stillbild; utan JS syns bara glöden.
   Glöden (`.hglow`, röd och bärnsten) tonas och växer fram när sidan laddas (`glowIn`: från 0 till full täckning och från 35 % storlek,
   2,4 s easeOutExpo, bärnstenen 0,35 s efter den röda; beslut 2026-12-03, Johan) och driver sedan långsamt (`drift`). Ingen animering med `prefers-reduced-motion`.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort: AI och språkmodeller, Data och integration, Systemutveckling, Plattform och DevOps.
@@ -81,9 +89,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   under "Som underleverantör").
 - **Scrollanimering** (2026-12-03, beteendet hämtat från modulai.io på Johans begäran, egen kod): rubrikerna (h1, h2)
   glider upp ord för ord bakom en mask (`.rw`, 0,85 s, easeOutCirc `cubic-bezier(.075,.82,.165,1)`, 50 ms mellan orden),
-  små rubriker i mono (`.eb`) och raderna i hero tonas fram tecken för tecken (`.rc`, 0,1 s, 10 ms mellan tecknen; den riktiga
-  texten ligger kvar i `.sr` för skärmläsare), och ingress, knappar, kort och paneler glider upp (`.rb`, 0,8 s, korten 80 ms
-  efter varandra). Allt står pausat tills elementet syns (`.rv` får `.in` av en IntersectionObserver). `reveal()` körs efter
+  små rubriker i mono (`.eb`) och raden under rubriken i hero (`.hline`) tonas fram tecken för tecken (`.rc`, 0,1 s, 10 ms mellan tecknen; den riktiga
+  texten ligger kvar i `.sr` för skärmläsare), och knappar, kort och paneler glider upp (`.rb`, 0,8 s, korten 80 ms
+  efter varandra). Allt står pausat tills elementet syns (`.rv` får `.in` av en IntersectionObserver; i hero direkt). `reveal()` körs efter
   varje `setLang`, eftersom språkbytet skriver om texterna. Ingen animering med `prefers-reduced-motion`, vid utskrift eller utan JS.
 - **Omladdning** (beslut 2026-12-03, Johan): sidan börjar alltid överst när den laddas om. `history.scrollRestoration` är
   `manual`, och vid omladdning tas ankaret i adressen bort (utom `#en`), så att webbläsaren inte hoppar ned till där man var
@@ -179,7 +187,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30),
   den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01), sektionen Arbetssätt och
   teknikpanelen under Tjänster (båda borttagna 2026-12-03: de upprepade AI-förstudien och teknikbandet), panelen
-  "I korthet" under bandet (borttagen 2026-12-03: allt står i Fakta för avrop och i AI-förstudien).
+  "I korthet" under bandet (borttagen 2026-12-03: allt står i Fakta för avrop och i AI-förstudien), etiketten
+  "JBM Systems AB · Stockholm", ingressen och faktaraderna i hero (borttagna 2026-12-04).
 
 ## Att göra
 
