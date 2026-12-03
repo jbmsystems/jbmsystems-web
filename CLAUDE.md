@@ -66,12 +66,12 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   mobil) fyra rader i mono: svenska medborgare som kan säkerhetsprövas, två certifierade Azure AI-ingenjörer (AI-102),
   hybrid eller på plats i Stockholm och länken "Fakta för avrop ↓" (`hf1`–`hf4`, beslut 2026-12-03). Raderna har ljus text (`--dkink`), eftersom grått inte går att läsa på glöden. Inga årstal här.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
-  ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
+  ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
-- **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik,
-  en rad och den fyllda knappen "Kopiera som text" (kopieringsikon, bock och "Kopierat" i 2,4 s, meddelas via `aria-live`).
-  Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Samma ordning på skärmen och i
-  kopian: Roller (konturtaggar `.roles`, kopieras som en mening), Bolag (namn, org.nr och "Stockholm", inte Haninge),
+- **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik
+  och en rad (knappen "Kopiera som text" togs bort 2026-12-03 kväll, beslut av Johan).
+  Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Ordning:
+  Roller (konturtaggar `.roles`), Bolag (namn, org.nr och "Stockholm", inte Haninge),
   Säkerhet, Certifiering, Plats och språk, Profiler och CV, Kontakt. Säte och Avtal är inte egna rader längre (avtalen står
   under "Som underleverantör").
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
