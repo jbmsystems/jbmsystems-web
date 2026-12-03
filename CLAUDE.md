@@ -85,6 +85,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   texten ligger kvar i `.sr` för skärmläsare), och ingress, knappar, kort och paneler glider upp (`.rb`, 0,8 s, korten 80 ms
   efter varandra). Allt står pausat tills elementet syns (`.rv` får `.in` av en IntersectionObserver). `reveal()` körs efter
   varje `setLang`, eftersom språkbytet skriver om texterna. Ingen animering med `prefers-reduced-motion`, vid utskrift eller utan JS.
+- **Omladdning** (beslut 2026-12-03, Johan): sidan börjar alltid överst när den laddas om. `history.scrollRestoration` är
+  `manual`, och vid omladdning tas ankaret i adressen bort (utom `#en`), så att webbläsaren inte hoppar ned till där man var
+  eller till `#teamet`. En ny länk med ankare (t.ex. `/#fakta`) hoppar som vanligt.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
