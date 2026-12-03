@@ -43,7 +43,9 @@ både ljust och mörkt läge samt SV/EN.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + panelen "Fakta för avrop" (`#fakta`) med
-  Kopiera-knapp som kopierar faktan som text; säte "Stockholm", inte Haninge), Kontakt med bokning.
+  Kopiera-knapp som kopierar faktan som text; säte "Stockholm", inte Haninge. Rollerna visas som taggar överst i panelen
+  (`.roles`, i DOM:en efter Säte så att kopian börjar med Bolag) och kopieras som en mening; de åtta övriga fakta ligger i ett
+  rutnät med etiketten ovanför, fyra kolumner, två under 1100 px och en under 600 px; beslut 2026-12-03), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).

@@ -210,11 +210,16 @@ section{padding-block:clamp(56px,6vw,96px)}
 .fakta{margin-top:12px}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .fhead h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
-.fakta dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:22px 0 0}
-.fakta dl div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.fakta dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px;margin:24px 0 -10px}
+.fakta dl>div{display:flex;flex-direction:column;gap:8px;padding:16px 0 22px;border-top:1px solid var(--line)}
+.fakta dl>.frole{grid-column:1 / -1;order:-1}
 .fakta dt{font:500 11.5px/1.6 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
 .fakta dd{margin:0;font-size:15px;line-height:1.55}
 .fakta dd a{text-underline-offset:3px}
+.fakta .nw{white-space:nowrap}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.roles li{font-size:14px;line-height:1;padding:9px 12px;border:1px solid var(--chip);border-radius:6px;white-space:nowrap}
+.roles li::first-letter{text-transform:uppercase}
 
 /* kontakt och bokning */
 .contact h2{max-width:20ch}
@@ -291,12 +296,11 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 
 @media(max-width:1000px){
   .tlogos{grid-template-columns:repeat(4,auto)}
-  .fakta dl{grid-template-columns:minmax(0,1fr)}
   .book{grid-template-columns:minmax(0,1fr)}.bside{border-right:0;border-bottom:1px solid #2c2c29}.bpick{margin-top:6px}
   .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1 / -1}
 }
-@media(max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}.person img{max-width:220px}}
+@media(max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}.person img{max-width:220px}.fakta dl{grid-template-columns:minmax(0,1fr)}.fakta dl>div{gap:4px;padding:14px 0 16px}.roles li{white-space:normal;line-height:1.3;padding:7px 10px}}
 @media(max-width:760px){
   .hfoot{grid-template-columns:minmax(0,1fr)}
   .case{grid-template-columns:minmax(0,1fr)}
@@ -305,7 +309,6 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
   .more .wm{white-space:normal}
   .svc article{grid-column:1 / -1}
   .ways{grid-template-columns:minmax(0,1fr)}
-  .fakta dl div{grid-template-columns:minmax(0,1fr);gap:4px}
   .bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -403,9 +406,10 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
       <div class="panel fakta" id="fakta">
         <div class="fhead"><h3 data-t="fk">Fakta för avrop</h3><button type="button" class="btn sm out" id="fcopy" data-t="fkc">Kopiera</button></div>
         <dl id="fdl">
-          <div><dt data-t="d1">Bolag</dt><dd data-t="d1v">JBM Systems AB, org.nr 559394-4274</dd></div>
+          <div><dt data-t="d1">Bolag</dt><dd><span data-t="d1v">JBM Systems AB, org.nr</span> <span class="nw">559394-4274</span></dd></div>
           <div><dt data-t="d2">Säte</dt><dd>Stockholm</dd></div>
-          <div><dt data-t="d3">Konsulter och roller</dt><dd data-t="d3v">Fyra, som kan offereras som AI-ingenjör, dataingenjör/ETL-utvecklare, BI-utvecklare, plattformsingenjör/DevOps, systemutvecklare (fullstack) eller integrationsutvecklare</dd></div>
+          <div class="frole"><dt data-t="d3">Konsulter och roller</dt><dd><span data-t="d3a">Fyra konsulter som kan offereras som</span>
+            <ul class="roles"><li data-t="ro1">AI-ingenjör</li><li data-t="ro2">dataingenjör/ETL-utvecklare</li><li data-t="ro3">BI-utvecklare</li><li data-t="ro4">plattformsingenjör/DevOps</li><li data-t="ro5">systemutvecklare (fullstack)</li><li data-t="ro6">integrationsutvecklare</li></ul></dd></div>
           <div><dt data-t="d5">Säkerhet</dt><dd data-t="d5v">Svenska medborgare, kan säkerhetsprövas</dd></div>
           <div><dt data-t="d10">Certifiering</dt><dd data-t="d10v">Två konsulter med AI-102 (Microsoft Certified: Azure AI Engineer Associate)</dd></div>
           <div><dt data-t="d6">Plats och språk</dt><dd data-t="d6v">Hybrid eller på plats i Stockholm, svenska och engelska</dd></div>
@@ -501,7 +505,7 @@ e5:"Hire us",s5:"Through your framework agreement or directly.",
 w2:"As a subcontractor",w2d:"For framework suppliers and consultancy brokers.",w2i1:"Cooperation agreement on your terms",w2i2:"Security protection agreement",w2i3:"Data processing agreement",w2i4:"CVs in your template",w2p:"You own the client relationship.",w2l:"Facts for call-offs ↓",
 w1:"AI pre-study, fixed price",w1d:"For municipalities and agencies, sized to fit within a direct award.",w1i1:"Workshop with the business and IT",w1i2:"Current-state analysis of data and systems",w1i3:"AI roadmap with prioritised steps",w1i4:"Pilot proposal with scope and price",w1p:"Fixed price, quote after a first call.",w1l:"Book a free call →",
 w3:"As a team",w3d:"Two to four consultants on the same assignment.",w3i1:"AI and language models",w3i2:"Data and integration",w3i3:"Software development",w3i4:"Platform and operations",w3p:"The same people all the way.",w3l:"Meet the team →",
-fk:"Facts for call-offs",fkc:"Copy",d1:"Company",d1v:"JBM Systems AB, reg. no. 559394-4274",d2:"Based in",d3:"Consultants and roles",d3v:"Four, available as AI engineer, data engineer/ETL developer, BI developer, platform engineer/DevOps, software engineer (full-stack) or integration developer",d5:"Security",d5v:"Swedish citizens, can be security vetted",d10:"Certification",d10v:"Two consultants with AI-102 (Microsoft Certified: Azure AI Engineer Associate)",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Documents",d7v:"Consultant profiles as PDF on this page, full CVs in your template on request",d8:"Agreements",d8v:"We sign a cooperation agreement, security protection agreement and data processing agreement as needed",d9:"Contact",
+fk:"Facts for call-offs",fkc:"Copy",d1:"Company",d1v:"JBM Systems AB, reg. no.",d2:"Based in",d3:"Consultants and roles",d3a:"Four consultants, available as",ro1:"AI engineer",ro2:"data engineer/ETL developer",ro3:"BI developer",ro4:"platform engineer/DevOps",ro5:"software engineer (full-stack)",ro6:"integration developer",d5:"Security",d5v:"Swedish citizens, can be security vetted",d10:"Certification",d10v:"Two consultants with AI-102 (Microsoft Certified: Azure AI Engineer Associate)",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Documents",d7v:"Consultant profiles as PDF on this page, full CVs in your template on request",d8:"Agreements",d8v:"We sign a cooperation agreement, security protection agreement and data processing agreement as needed",d9:"Contact",
 e6:"Contact",s6:"Got a call-off or assignment coming up?",s6b:"Book a free 30-minute call below, or email",
 copy:"Copy the text",bt:"Intro call",bm1:"30 minutes",bm2:"Video call, link in the confirmation",bm3:"Swedish time (Stockholm)",bp:"Selected time",bb:"← Change time",bf1:"Name",bf2:"Email",bf3:"Organisation",bf4:"What is it about? (optional)",bsend:"Send request",bd0:"Almost done",bd1:"Your email app opens with the request. Send it and we will get back to you to confirm the time. Nothing opened? Copy the text and email it to kontakt@jbmsystems.se.",bd2:"Open the email",bd3:"Change",
 fd:"AI, data and systems from four engineers in Stockholm.",f1:"Services",f2:"Company",f3:"Contact",fs1:"AI and language models",fs2:"Data and integration",fs3:"Software development",fs4:"Platform and operations",fb:"Book a call"};
@@ -567,9 +571,15 @@ const render=()=>{
 };
 
 // Fakta för avrop: kopiera som ren text (för mäklare som klistrar in i anbud).
+// Rollerna visas som taggar men kopieras som en mening: "… som AI-ingenjör, … eller integrationsutvecklare".
 const fc=document.getElementById('fcopy');
+const fval=dd=>{
+  const r=[...dd.querySelectorAll('.roles li')].map(li=>li.textContent);
+  if(!r.length)return dd.textContent.trim();
+  return dd.querySelector('span').textContent+' '+r.slice(0,-1).join(', ')+(L?' or ':' eller ')+r[r.length-1];
+};
 fc.addEventListener('click',async()=>{
-  const txt=[...document.querySelectorAll('#fdl div')].map(d=>d.querySelector('dt').textContent+': '+d.querySelector('dd').textContent).join('\n');
+  const txt=[...document.querySelectorAll('#fdl>div')].map(d=>d.querySelector('dt').textContent+': '+fval(d.querySelector('dd'))).join('\n');
   try{await navigator.clipboard.writeText(txt);fc.textContent=L?'Copied':'Kopierat'}
   catch(x){fc.textContent=L?'Copy failed':'Kunde inte kopiera'}
   setTimeout(()=>{fc.textContent=(L?EN:SV).fkc},2400);
