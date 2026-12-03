@@ -150,18 +150,13 @@ footer.dark{border:0}
 .hglow i:nth-child(2){width:min(60vmax,780px);aspect-ratio:1;right:-6%;top:22%;background:radial-gradient(closest-side,rgba(255,170,90,.42),rgba(255,170,90,0));animation-duration:2.6s,50s;animation-delay:.45s,0s;animation-direction:normal,alternate-reverse}
 @keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.08)}}
 @keyframes glowIn{from{opacity:0;scale:.35}}
-.hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding-top:clamp(92px,8vw,116px);padding-bottom:clamp(32px,4vw,56px);width:100%}
-.hero .eb{color:var(--dkred)}
+.hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(92px,8vw,116px);padding-bottom:clamp(32px,4vw,56px);width:100%}
 .hero h1{font-size:clamp(46px,8vw,128px);line-height:.96;letter-spacing:-.045em;max-width:11.5em}
-.hfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:36px 48px;align-items:end;margin-top:clamp(28px,3vw,44px)}
-.hmain{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.lead{color:var(--dkmute);max-width:46ch;font-size:18px}
+.hfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;margin-top:clamp(32px,3.6vw,56px)}
+.hline{margin:0;font:500 13px/1.6 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--dkink);max-width:56ch}
+/* Rutnätet i hero: små kvadrater (som pricken i loggan) som lyser upp i långsamma vågor, ritas i JS */
+.hgrid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .hbtns{display:flex;flex-wrap:wrap;gap:10px}
-/* Det första mäklare och avropare filtrerar på, direkt i hero */
-.hfacts{list-style:none;margin:0;padding:0;font:500 12px/1.45 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dkink)}
-.hfacts li{padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
-.hfacts a{color:var(--dkink);text-decoration:none}
-.hfacts a:hover{color:var(--dot)}
 
 /* teknikbandet: statiskt vitt band under hero, loggor med namn (ingen karusell) */
 .tband{background:var(--band);border-bottom:1px solid var(--edge);padding-block:clamp(32px,3.6vw,52px)}
@@ -344,7 +339,6 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
   .person{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-items:start}
   .person img{max-width:88px}.pid{margin-top:0}.person .one,.person .bg,.person .cvs{grid-column:1 / -1}.fakta dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.roles li{white-space:normal;line-height:1.3}}
 @media(max-width:760px){
-  .hfoot{grid-template-columns:minmax(0,1fr)}
   .case{grid-template-columns:minmax(0,1fr)}
   .cref dl div{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0}
   .more li{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -403,21 +397,13 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 <main id="top" tabindex="-1">
   <section class="hero dark" aria-labelledby="h1">
     <div class="hglow" aria-hidden="true"><i></i><i></i></div>
+    <canvas class="hgrid" aria-hidden="true"></canvas>
     <div class="wrap hin">
-      <p class="eb">JBM Systems AB · Stockholm</p>
       <div>
         <h1 id="h1" data-t="h1">AI, data och system som går i drift.</h1>
         <div class="hfoot">
-          <div class="hmain">
-            <p class="lead" data-t="lead">Vi är fyra utvecklare med bakgrund från Tietoevry, HiQ och Softronic. Vi har byggt AI, integrationer och plattformar åt offentlig sektor, bank och försäkring, och tar uppdrag som underkonsult eller direkt.</p>
-            <div class="hbtns"><a class="btn light" href="#kontakt" data-t="hb1">Boka introsamtal</a><a class="btn ghost" href="#referenser" data-t="hb2">Se referenser</a></div>
-          </div>
-          <ul class="hfacts">
-            <li data-t="hf1">Svenska medborgare, kan säkerhetsprövas</li>
-            <li data-t="hf2">Två certifierade Azure AI-ingenjörer (AI-102)</li>
-            <li data-t="hf3">Hybrid eller på plats i Stockholm</li>
-            <li><a href="#fakta" data-t="hf4">Fakta för avrop ↓</a></li>
-          </ul>
+          <p class="hline" data-t="hline">Fyra utvecklare i Stockholm. Uppdrag som underkonsult eller direkt.</p>
+          <div class="hbtns"><a class="btn light" href="#kontakt" data-t="hb1">Boka introsamtal</a><a class="btn ghost" href="#referenser" data-t="hb2">Se referenser</a></div>
         </div>
       </div>
     </div>
@@ -565,8 +551,8 @@ try{
 const P={malik:"img/malik.webp",bari:"img/bari.webp",johan:"img/johan.webp",sylwester:"img/sylwester.webp"};
 const EN={n1:"Services",n2:"References",n3:"Team",n4:"Work with us",cta:"Contact us",mn:"Menu",skip:"Skip to content",tb:"Technology we work with",
 h1:"AI, data and systems that run in production.",
-lead:"We are four engineers with backgrounds at Tietoevry, HiQ and Softronic. We have built AI, integrations and platforms for the public sector, banking and insurance, and take assignments as a subcontractor or directly.",
-hb1:"Book an intro call",hb2:"See our references",hf1:"Swedish citizens, eligible for security vetting",hf2:"Two certified Azure AI Engineers (AI-102)",hf3:"Hybrid or on site in Stockholm",hf4:"Key facts for call-offs ↓",
+hline:"Four engineers in Stockholm. Available as subcontractors or directly.",
+hb1:"Book an intro call",hb2:"See our references",
 
 e1:"Services",s1:"From data to production.",
 e2:"Consultant references",s2:"What we have built.",note:"We did this work as employees elsewhere, not at JBM Systems. Clients are anonymised, and named references are available on request.",mt:"More assignments",
@@ -663,7 +649,8 @@ const paintTheme=()=>{
    Ord: rubrikerna (h1, h2). Tecken: små rubriker i mono (.eb) och raderna i hero; den riktiga texten ligger kvar för
    skärmläsare i .sr och de animerade tecknen är aria-hidden. Block: ingress, knappar, kort och paneler. */
 const rvIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
-const rvWatch=(el,d)=>{if(d!=null)el.style.setProperty('--d',d+'s');if(el.classList.contains('rv'))return;el.classList.add('rv');rvIO.observe(el)};
+const rvWatch=(el,d)=>{if(d!=null)el.style.setProperty('--d',d+'s');if(el.classList.contains('rv'))return;el.classList.add('rv');
+  if(!rvIO||el.closest('.hero'))requestAnimationFrame(()=>el.classList.add('in'));else rvIO.observe(el)};
 function reveal(){
   if(!rvIO||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   document.querySelectorAll('h1,main h2').forEach(el=>{
@@ -673,22 +660,20 @@ function reveal(){
       const m=document.createElement('span'),s=document.createElement('span');m.className='rw';s.textContent=w;s.style.setProperty('--i',n++);m.append(s);el.append(m)});
     rvWatch(el,el.id==='h1'?.45:null);
   });
-  let hc=0;
-  document.querySelectorAll('main .eb,.hfacts li[data-t],.hfacts a').forEach(el=>{
+  document.querySelectorAll('main .eb,.hline').forEach(el=>{
     if(el.querySelector('.rc'))return;
     const t=el.textContent,sr=document.createElement('span'),v=document.createElement('span');
     sr.className='sr';sr.textContent=t;v.setAttribute('aria-hidden','true');
     [...t].forEach((c,i)=>{if(c===' '){v.append(' ');return}const s=document.createElement('span');s.className='rc';s.textContent=c;s.style.setProperty('--i',i);v.append(s)});
     el.textContent='';el.append(sr,v);
-    const hero=el.closest('.hero');
-    if(hero&&!el.classList.contains('eb')){rvWatch(el,+(1.1+hc*.01).toFixed(2));hc+=t.length}else rvWatch(el,hero?.25:null);
+    rvWatch(el,el.matches('.hline')?1.05:null);
   });
-  document.querySelectorAll('.lead,.hbtns,.note,.sub,#band li,.svc>article,.team>article,.cases>article,.more,.ways>.way,.fakta').forEach(el=>{
+  document.querySelectorAll('.hbtns,.note,.sub,#band li,.svc>article,.team>article,.cases>article,.more,.ways>.way,.fakta').forEach(el=>{
     if(el.classList.contains('rb'))return;
     el.classList.add('rb');
-    if(!el.matches('.lead,.note,.sub,.hbtns'))el.style.setProperty('--ty','30%');
+    if(!el.matches('.note,.sub,.hbtns'))el.style.setProperty('--ty','30%');
     if(el.matches('#band li,.svc>article,.team>article,.ways>.way'))el.style.setProperty('--i',[...el.parentElement.children].indexOf(el));
-    rvWatch(el,el.matches('.lead')?.7:el.matches('.hbtns')?.85:el.matches('.note,.sub')?.15:null);
+    rvWatch(el,el.matches('.hbtns')?1.25:el.matches('.note,.sub')?.15:null);
   });
 }
 const T0=document.title,T1='JBM Systems | AI, data and platform consultants in Stockholm';
@@ -810,6 +795,63 @@ cb.addEventListener('click',async()=>{
   catch(x){cb.textContent=L?'Copy failed':'Kunde inte kopiera'}
   setTimeout(()=>{cb.textContent=(L?EN:SV).copy},2400);
 });
+/* Hero-bakgrund: ett datalandskap. Ett rutnät av små kvadrater (som pricken i loggan) på ett plan i perspektiv, där
+   höjden kommer från brus som rör sig mot betraktaren, så att vågor rullar fram genom fältet. Topparna blir varma och
+   enstaka rutor röda. Landskapet reser sig ur mörkret när sidan laddas och följer musen lite. Svagare nere till vänster där
+   texten står. Körs bara när hero syns och fliken är aktiv, i högst 30 bilder/s. Med reducerad rörelse ritas en stillbild. */
+(()=>{
+  const cv=document.querySelector('.hgrid');if(!cv||!cv.getContext)return;
+  const cx=cv.getContext('2d'),hero=cv.parentElement;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
+  const GX=[1,-1,1,-1,1,-1,0,0],GY=[1,1,-1,-1,0,0,1,-1],fd=t=>t*t*t*(t*(t*6-15)+10);
+  const gr=(h,x,y)=>GX[h&7]*x+GY[h&7]*y;
+  const noise=(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),xf=x-X,yf=y-Y,xi=X&255,yi=Y&255,u=fd(xf),v=fd(yf);
+    const a=gr(P[P[xi]+yi],xf,yf),b=gr(P[P[xi+1]+yi],xf-1,yf),c=gr(P[P[xi]+yi+1],xf,yf-1),d=gr(P[P[xi+1]+yi+1],xf-1,yf-1);
+    const l=a+(b-a)*u,r=c+(d-c)*u;return l+(r-l)*v};
+  const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+  const Z0=1.25,Z1=11;
+  let W=0,H=0,G=new Float32Array(0),t0=0,raf=0,last=0,shown=true,mx=0,tx=0,ema=33,lite=false;
+  const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/Math.max(1,r.width*r.height)));
+    if(Math.round(r.width)===W&&Math.abs(r.height-H)<2&&G.length)return;
+    W=r.width;H=r.height;cv.width=W*dpr|0;cv.height=H*dpr|0;cx.setTransform(dpr,0,0,dpr,0,0);
+    const q=lite?.75:1,nx=(W<700?66:136)*q|0,nz=(W<700?52:78)*q|0;G=new Float32Array(nx*nz*3);let k=0;
+    for(let j=nz-1;j>=0;j--)for(let i=0;i<nx;i++){G[k++]=(i/(nx-1)-.5)*7;G[k++]=Z0+(Z1-Z0)*j/(nz-1);G[k++]=Math.random()}};
+  const W1=[],W2=[],W3=[];
+  const draw=now=>{const t=still?6:(now-t0)/1000;cx.clearRect(0,0,W,H);
+    mx+=(tx-mx)*.05;
+    const rise=still?1:1-Math.pow(1-Math.min(1,Math.max(0,(t-.15)/2.4)),3);
+    const mob=W<700,f=Math.max(W*.62,H*.6),hz=H*(mob?.3:.38),vx=W*(mob?.55:.64)+mx*W*.035,cam=mob?1.3:1.25,fl=t*.3;
+    const zs=Z1+1-((t*1.7)%(Z1+9)),ro=(mob?-.12:-.3)+Math.sin(t*.21)*.025,rc=Math.cos(ro),rs=Math.sin(ro),gx=W*(mob?.55:.78),gy=H*(mob?.28:.42);
+    W1.length=W2.length=W3.length=0;
+    for(let k=0;k<G.length;k+=3){const x=G[k],z=G[k+1];
+      const zr=z-(1-rise)*6;if(zr<Z0*.9)continue;
+      const n=noise(x*.38,(z+fl)*.38)*.8+noise(x*1.05+t*.04,(z+fl)*1.05)*.26;
+      const y=n*(mob?1.6:1.45)*rise;
+      const py=(cam-y)*f/z,px=x*f/z,sx=vx+px*rc-py*rs,sy=hz+px*rs+py*rc;
+      if(sx<-4||sx>W+4||sy<-4||sy>H+4)continue;
+      const fog=sm(Z1,Z1*.5,z)*sm(Z0,Z0+.9,z)*sm(H,H*.84,sy);
+      const m=Math.min(1,Math.max(.06,mob?(1-sy/H)*1.9-.6+sx/W*.3:sx/W*1.5+(1-sy/H)*.6-.5));
+      const q=(z-zs)/.5,sc=Math.exp(-q*q);
+      const h=Math.min(1,Math.max(0,y*.95+.42+sc*.4));
+      const a=fog*m*(.22+h*.9)*(1.25+sc*.9)*rise*(lite?1.35:1);if(a<.02)continue;
+      const z2=Math.min(3.6,Math.max(.9,(6/z)*(.7+h*.6)*(lite?1.2:1)));
+      const L0=sx-z2/2,L1=sy-z2/2,L3=Math.min(1,a);
+      const wm=1-Math.hypot(sx-gx,(sy-gy)*1.3)/(mob?W*.9:W*.45);
+      if((G[k+2]>.993&&h>.62)||(sc>.8&&G[k+2]>.82)||(wm>.55&&h>.88))W3.push(L0,L1,z2,L3);else if(h>.8||wm>.3||sc>.5)W2.push(L0,L1,z2,L3);else W1.push(L0,L1,z2,L3)}
+    const paint=(L,c,g)=>{cx.fillStyle=c;for(let i=0;i<L.length;i+=4){cx.globalAlpha=Math.min(1,L[i+3]*g);cx.fillRect(L[i],L[i+1],L[i+2],L[i+2])}};
+    paint(W1,'#f0efeb',.9);paint(W2,'#ffb37a',1);paint(W3,'#e5352b',1.6);cx.globalAlpha=1};
+  // Klarar enheten inte 20 bilder/s ritas ett glesare rutnät.
+  const loop=now=>{raf=0;if(!shown||document.hidden)return;raf=requestAnimationFrame(loop);const dt=now-last;if(dt<33)return;
+    if(last&&now-t0>3e3&&dt<200){ema=ema*.9+dt*.1;if(ema>60&&!lite){lite=true;W=0;size()}}last=now;draw(now)};
+  const go=()=>{if(!raf&&!still&&shown&&!document.hidden)raf=requestAnimationFrame(loop)};
+  size();t0=performance.now();
+  if(still)draw(t0);else go();
+  addEventListener('resize',()=>{size();if(still)draw(performance.now())},{passive:true});
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tx=e.clientX/innerWidth*2-1},{passive:true});
+  document.addEventListener('visibilitychange',go);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{shown=es[0].isIntersecting;go()}).observe(hero);
+})();
 renderBook();
 let start='sv';
 try{start=localStorage.getItem('jbm-lang')||'sv'}catch(e){}
