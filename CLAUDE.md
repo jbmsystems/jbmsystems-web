@@ -31,7 +31,7 @@ både ljust och mörkt läge samt SV/EN.
 - **Design:** "Paneler" (2026-11-30, upplägget inspirerat av modulai.io, inte deras text, bilder eller utseende).
   Mörk hero i full bredd och full skärmhöjd (inga marginaler eller rundade hörn, 2026-12-01) med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
   med en röd ruta, sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
-  Mörka ytor (hero, referensbladen, "Som underleverantör", bokningen, sidfoten) är svarta i båda lägena.
+  Mörka ytor (hero, referensbladen, bokningen, sidfoten) är svarta i båda lägena.
   Innehållet ligger i `.wrap` med maxbredd 1440 px och 4vw marginal (bredare sedan 2026-12-01). Sektionerna har `padding-block:clamp(56px,6vw,96px)`.
   Accentfärg röd `#e5352b`. Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
 - **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk, halvgenomskinlig ruta centrerad
@@ -41,8 +41,9 @@ både ljust och mörkt läge samt SV/EN.
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
   hybrid eller på plats; en panel med fyra kolumner och små rubriker, inte stora rutor, beslut 2026-12-03), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
-  ett per person, + Fler uppdrag), Anlita oss (underleverantör först, AI-förstudie med fast pris och en lista över vad som ingår, team + panelen "Fakta för avrop" med
-  Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
+  ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
+  underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + panelen "Fakta för avrop" (`#fakta`) med
+  Kopiera-knapp som kopierar faktan som text; säte "Stockholm", inte Haninge), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
 - **Språk:** svenska är standard. Engelska ligger i objektet `EN` (nycklar = `data-t`-attribut).
@@ -52,7 +53,7 @@ både ljust och mörkt läge samt SV/EN.
   `g` = vilka beställare vi gjort det för, hämtat ur referenserna), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
-  varumärkesfärgen visas vid hover. Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
+  varumärkesfärgen visas vid hover (`COL`; Java har Javas orange, och Kafka, vars logga är svart, får sidans röda). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
   referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
