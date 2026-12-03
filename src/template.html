@@ -36,7 +36,6 @@ p{margin:0}
 .wrap{max-width:1440px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 .eb{display:flex;align-items:center;gap:10px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
-.eb::before{content:"";width:8px;height:8px;background:var(--dot);flex:none}
 h2{font-size:clamp(38px,5.4vw,76px);line-height:1;max-width:18ch}
 .sub{margin-top:18px;color:var(--mute);max-width:60ch}
 .head{margin-bottom:clamp(36px,4.4vw,64px)}
@@ -200,9 +199,8 @@ section{padding-block:clamp(56px,6vw,96px)}
 /* Anlita oss: tre lika kort med samma upplägg (vem, vad som ingår, länk längst ned) */
 .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .way{display:flex;flex-direction:column;gap:14px}
-.way h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1;margin-top:clamp(10px,1.2vw,18px)}
+.way h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
 .way p{color:var(--mute);font-size:15px;line-height:1.55}
-.way .num{color:var(--grey)}
 .way .incl{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.4}
 .way .incl li{display:flex;gap:10px;align-items:baseline}
 .way .incl li::before{content:"";width:6px;height:6px;background:var(--dot);flex:none;transform:translateY(-2px)}
@@ -396,13 +394,13 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
     <div class="wrap">
       <div class="head"><p class="eb" data-t="e5">Anlita oss</p><h2 data-t="s5">Genom ert ramavtal eller direkt.</h2></div>
       <div class="ways">
-        <div class="panel way"><span class="num">01</span><h3 data-t="w2">Som underleverantör</h3><p data-t="w2d">Till ramavtalsleverantörer och konsultmäklare.</p>
+        <div class="panel way"><h3 data-t="w2">Som underleverantör</h3><p data-t="w2d">Till ramavtalsleverantörer och konsultmäklare.</p>
           <ul class="incl"><li data-t="w2i1">Samarbetsavtal på era villkor</li><li data-t="w2i2">Säkerhetsskyddsavtal</li><li data-t="w2i3">Personuppgiftsbiträdesavtal</li><li data-t="w2i4">CV i er mall</li></ul>
           <p class="wfoot"><span data-t="w2p">Ni äger kundrelationen.</span><a class="cvl" href="#fakta" data-t="w2l">Fakta för avrop ↓</a></p></div>
-        <div class="panel way"><span class="num">02</span><h3 data-t="w1">AI-förstudie, fast pris</h3><p data-t="w1d">För kommuner och myndigheter, i en storlek som ryms i en direktupphandling.</p>
+        <div class="panel way"><h3 data-t="w1">AI-förstudie, fast pris</h3><p data-t="w1d">För kommuner och myndigheter, i en storlek som ryms i en direktupphandling.</p>
           <ul class="incl"><li data-t="w1i1">Workshop med verksamhet och IT</li><li data-t="w1i2">Nulägesanalys av data och system</li><li data-t="w1i3">AI-roadmap med prioriterade steg</li><li data-t="w1i4">Förslag på pilot med scope och pris</li></ul>
           <p class="wfoot"><span data-t="w1p">Fast pris, offert efter ett första samtal.</span><a class="cvl" href="#kontakt" data-t="w1l">Boka ett kostnadsfritt samtal →</a></p></div>
-        <div class="panel way"><span class="num">03</span><h3 data-t="w3">Som team</h3><p data-t="w3d">Två till fyra konsulter i samma uppdrag.</p>
+        <div class="panel way"><h3 data-t="w3">Som team</h3><p data-t="w3d">Två till fyra konsulter i samma uppdrag.</p>
           <ul class="incl"><li data-t="w3i1">AI och språkmodeller</li><li data-t="w3i2">Data och integration</li><li data-t="w3i3">Systemutveckling</li><li data-t="w3i4">Plattform och drift</li></ul>
           <p class="wfoot"><span data-t="w3p">Samma personer hela vägen.</span><a class="cvl" href="#teamet" data-t="w3l">Se teamet →</a></p></div>
       </div>
@@ -565,7 +563,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const render=()=>{
   document.getElementById('band').innerHTML=lrow(BAND);
-  document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="body"><h3>${s.t[L]}</h3><div class="role">${L?'Offered as':'Offereras som'}: ${s.r[L]}</div><p>${s.d[L]}</p><div class="done">${L?'Done for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');
+  document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><div class="body"><h3>${s.t[L]}</h3><div class="role">${L?'Offered as':'Offereras som'}: ${s.r[L]}</div><p>${s.d[L]}</p><div class="done">${L?'Done for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');
   const lab=L?['Client','Consultant','Period','Outcome','Technology']:['Beställare','Konsult','Period','Resultat','Teknik'];
   document.getElementById('cases').innerHTML=cases.map((c,i)=>`<article class="case"><div class="ctext"><span class="num">${L?'Reference':'Referens'} ${String(i+1).padStart(2,'0')}</span><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${c.per}${/–$/.test(c.per)?(L?' (ongoing)':' (pågår)'):''}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
   document.getElementById('more').innerHTML=more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="wm">${c.w} · ${c.m}</span></li>`).join('');
