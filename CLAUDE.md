@@ -96,9 +96,10 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 - **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
   kvadratiska; under 600 px liggande teamkort med 88 px porträtt) och i gråskala, med färg vid hover. Gråskalan
   döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
-- **CV:** varje person i teamet har två knappar: "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar) laddar ner den publika profilen
-  (språk följer SV/EN), "Begär fullständigt CV" öppnar ett mejl till kontakt@jbmsystems.se. Bredvid PDF-knappen finns en ikonknapp till
-  personens LinkedIn (`team.li`, öppnas i ny flik). LinkedIn-länkarna står bara på sidan, inte i profil-PDF:erna.
+- **CV:** varje person i teamet har knappen "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar), som
+  laddar ner den publika profilen (språk följer SV/EN), och bredvid den en ikonknapp till personens LinkedIn (`team.li`,
+  öppnas i ny flik). Länken "Begär fullständigt CV" är borttagen (beslut 2026-12-03); att fullständiga CV lämnas på
+  begäran står i Fakta för avrop. LinkedIn-länkarna står bara på sidan, inte i profil-PDF:erna.
   Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
   står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`. Cal.com laddas först när
@@ -165,7 +166,7 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 
 ## Att göra
 
-- Byt den gamla loggan (`jbm.` med röd punkt) där den finns kvar utanför sidan, t.ex. profilbilder i Cal.com, GitHub och
-  LinkedIn. Använd `brand/jbm-profilbild.png`.
+- Byt den gamla loggan (`jbm.` med röd punkt) där den finns kvar utanför sidan, t.ex. profilbilderna på GitHub och
+  LinkedIn. Använd `brand/jbm-profilbild.png`. (Cal.com är bytt 2026-12-03.)
 - Enhetliga porträtt.
 - Johans AI-102-badge (Credly) när den finns.
