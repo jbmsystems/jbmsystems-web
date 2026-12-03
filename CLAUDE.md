@@ -128,8 +128,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   `jbmsystems.se` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
   CNAME `www` → `jbmsystems.github.io` och TXT `_github-pages-challenge-jbmsystems` (domänen är
   verifierad under organisationens Settings → Pages, så ingen annan kan använda den på GitHub).
-  one.coms standardposter för A stängdes av automatiskt. MX och DKIM (`*._domainkey`) är one.coms
-  standardposter för mejlen: rör dem inte.
+  one.coms standardposter för A stängdes av automatiskt. MX, DKIM (`*._domainkey`), SPF (TXT `jbmsystems.se`) och
+  DMARC (TXT `_dmarc.jbmsystems.se`) är one.coms standardposter för mejlen: rör dem inte. SPF och DMARC slogs på
+  2026-12-03 så att mejlen inte hamnar i skräpposten.
 - Custom domain `jbmsystems.se` och Enforce HTTPS (påslaget 2026-12-02, http skickas till https) är satta
   under repots Settings → Pages. Ingen CNAME-fil behövs i repot, eftersom sidan publiceras med GitHub Actions.
 - Repot är publikt (krav för gratis GitHub Pages). Lägg aldrig in lösenord, tokens eller
