@@ -95,8 +95,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
   EN "Roles", `g` = vilka beställare vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
-  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv; Docker ersatte AWS 2026-12-03, eftersom AWS inte står i någon profil och allt i bandet ska gå att hitta i profilerna), alltid i
-  varumärkesfärg (färgvariant 1, 2026-12-03; tidigare i textfärg med färg vid hover) (`COL`; Java har Javas orange, och Kafka, vars logga är svart, får sidans röda). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
+  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv; Docker ersatte Kafka 2026-12-03, beslut av Johan; AWS står kvar på hans begäran, fast AWS ännu inte står i någon profil), alltid i
+  varumärkesfärg (färgvariant 1, 2026-12-03; tidigare i textfärg med färg vid hover) (`COL`; Java har Javas orange). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
   referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period ("2024–" visas som "Sedan 2024"), `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
@@ -159,10 +159,10 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
   färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i färg även
-  i bandet). Power BI,
+  i bandet). AWS, Power BI,
   Azure DevOps, OpenAI (för Azure OpenAI) och LinkedIn (teamkorten) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Javas kaffekopp är hämtad från `simple-icons@6.23.0` av samma skäl
-  (inte Duke-maskoten från `openjdk`, beslut 2026-12-03). Docker är hämtad från `simple-icons@10.0.0` (färg #2496ED). Klartecken för Microsoft-loggorna finns enligt ägarna.
+  (inte Duke-maskoten från `openjdk`, beslut 2026-12-03). Docker är hämtad från `simple-icons@10.0.0` (färg #2496ED). Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
 - Sidan riktar sig främst till mäklare och ramavtalsleverantörer: "Som underleverantör" står först under
   Anlita oss. Skriv inte "Inga mellanhänder" och länka inte till frilansare (underleverantörer får ofta inte
