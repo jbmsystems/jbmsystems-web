@@ -548,6 +548,20 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 
 <script>
 {
+/* Omladdning börjar alltid överst: annars återställer webbläsaren scrollpositionen eller hoppar till #ankaret i adressen.
+   En delad länk med ankare (t.ex. /#fakta) fungerar som vanligt. */
+const toTop=()=>{const h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=b};
+try{
+  history.scrollRestoration='manual';
+  const nav=performance.getEntriesByType('navigation')[0];
+  if(nav&&nav.type==='reload'){
+    if(location.hash&&location.hash!=='#en')history.replaceState(null,'',location.pathname+location.search);
+    toTop();
+    let moved=false;const mv=()=>{moved=true};
+    ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,mv,{once:true,passive:true}));
+    addEventListener('load',()=>{if(!moved)toTop()},{once:true});
+  }
+}catch(e){}
 const P={malik:"img/malik.webp",bari:"img/bari.webp",johan:"img/johan.webp",sylwester:"img/sylwester.webp"};
 const EN={n1:"Services",n2:"References",n3:"Team",n4:"Work with us",cta:"Contact us",mn:"Menu",skip:"Skip to content",tb:"Technology we work with",
 h1:"AI, data and systems that run in production.",
