@@ -66,7 +66,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 - **Hero:** rubrik, ingress och direkt under den knapparna "Boka introsamtal" och "Se referenser". Till höger (under på
   mobil) fyra rader i mono: svenska medborgare som kan säkerhetsprövas, två certifierade Azure AI-ingenjörer (AI-102),
   hybrid eller på plats i Stockholm och länken "Fakta för avrop ↓" (`hf1`–`hf4`, beslut 2026-12-03). Raderna har ljus text (`--dkink`), eftersom grått inte går att läsa på glöden. Inga årstal här.
-- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort: AI och språkmodeller, Data och integration, Systemutveckling, Plattform och DevOps.
+  Tjänsten heter "Plattform och DevOps", inte "Plattform och drift" (beslut 2026-12-03): vi driftar som konsulter i kundens team,
+  men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
 - **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik
