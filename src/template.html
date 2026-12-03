@@ -178,7 +178,6 @@ footer.dark{border:0}
 .svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .svc article{grid-column:span 3;display:flex;flex-direction:column;gap:clamp(24px,2.6vw,40px);transition:background-color .3s ease}
 .svc article:hover{background:var(--panel2)}
-.num{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
 .svc h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
 .role{margin-top:10px;font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .svc p{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.55;max-width:52ch}
@@ -190,7 +189,6 @@ footer.dark{border:0}
 .cases{display:flex;flex-direction:column;gap:clamp(40px,5vw,72px)}
 .case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:stretch}
 .ctext{display:flex;flex-direction:column;gap:16px;padding-block:6px}
-.ctext .num{margin-bottom:4px}
 .case h3{font-size:clamp(28px,2.8vw,40px);line-height:1.08}
 .case p{color:var(--mute);max-width:52ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -216,8 +214,7 @@ footer.dark{border:0}
 /* teamet */
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .person{display:flex;flex-direction:column}
-.person img{display:block;width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:8px;filter:grayscale(1) contrast(1.05);transition:filter .4s ease}
-.person:hover img,.person:focus-within img{filter:none}
+.person img{display:block;width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
 .pid{margin-top:24px}
 .person h3{font-size:clamp(24px,2.1vw,28px);line-height:1.1}
 .prole{font-weight:500;margin-top:6px}
@@ -626,7 +623,7 @@ const render=()=>{
   document.getElementById('band').innerHTML=lrow(BAND);
   document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><div class="body"><h3>${s.t[L]}</h3><div class="role">${L?'Roles':'Offereras som'}: ${s.r[L]}</div><p>${s.d[L]}</p><div class="done">${L?'Delivered for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');
   const lab=L?['Client','Consultant','Period','Outcome','Technology']:['Beställare','Konsult','Period','Resultat','Teknik'];
-  document.getElementById('cases').innerHTML=cases.map((c,i)=>`<article class="case"><div class="ctext"><span class="num">${L?'Reference':'Referens'} ${String(i+1).padStart(2,'0')}</span><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm out" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${cap(since(c.per))}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
+  document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="ctext"><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm out" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${cap(since(c.per))}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
   document.getElementById('more').innerHTML=more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="wm">${c.w} · ${since(c.m)}</span></li>`).join('');
   const bg=L?'Background':'Bakgrund';
   document.getElementById('team').innerHTML=team.map(m=>`<article class="panel person"><img src="${P[m.p]}" alt="${m.n}" width="520" height="520" loading="lazy" decoding="async"><div class="pid"><h3>${m.n}</h3><div class="prole">${m.r[L]}</div><div class="yrs">${m.y[L]}<span>${m.c[L]}</span></div><div class="edu">${m.e[L]}</div></div><p class="one">${m.o[L]}</p><div class="bg">${bg}: ${m.b}</div><div class="cvs"><span class="cvb"><a class="btn sm out" href="${pdf(m.s)}" download target="_blank" rel="noopener">${DL}${L?'Profile (PDF)':'Profil (PDF)'}</a>${m.li?`<a class="btn sm out li" href="${m.li}" target="_blank" rel="noopener" title="LinkedIn" aria-label="${m.n} ${L?'on LinkedIn':'på LinkedIn'}">${LI}</a>`:''}</span></div></article>`).join('');

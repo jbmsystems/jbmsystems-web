@@ -43,7 +43,7 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 
 - **Design:** "Paneler" (2026-11-30, upplägget inspirerat av modulai.io, inte deras text, bilder eller utseende).
   Mörk hero i full bredd och full skärmhöjd (inga marginaler eller rundade hörn, 2026-12-01; sidfoten likadant, kant i kant, 2026-12-03) med röd/bärnstensglöd, stora rubriker i Hanken Grotesk 400 med tät spärr, etiketter i JetBrains Mono
-  (utan röd ruta och utan nummer på korten, beslut 2026-12-03: den röda kvadraten hör till loggan; bara referensbladen är numrerade, som i ett anbud), sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
+  (utan röd ruta och utan nummer, beslut 2026-12-03: den röda kvadraten hör till loggan; referensbladen är inte heller numrerade längre), sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, bokningen, sidfoten) är svarta i båda lägena.
   Innehållet ligger i `.wrap` med maxbredd 1440 px och 4vw marginal (bredare sedan 2026-12-01). Sektionerna har `padding-block:clamp(56px,6vw,96px)`.
   Accentfärg röd `#e5352b`, bara för interaktion (hover, fokus, bokningen) och i loggan, inte för text eller etiketter
@@ -94,8 +94,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
 - **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
-  kvadratiska; under 600 px liggande teamkort med 88 px porträtt) och i gråskala, med färg vid hover. Gråskalan
-  döljer att bilderna har olika bakgrund och ljus. Byt till färg när ni har enhetliga porträtt.
+  kvadratiska; under 600 px liggande teamkort med 88 px porträtt) och i färg (beslut 2026-12-03, ersätter gråskalan med
+  färg vid hover).
 - **CV:** varje person i teamet har knappen "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar), som
   laddar ner den publika profilen (språk följer SV/EN), och bredvid den en ikonknapp till personens LinkedIn (`team.li`,
   öppnas i ny flik). Länken "Begär fullständigt CV" är borttagen (beslut 2026-12-03); att fullständiga CV lämnas på
