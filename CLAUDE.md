@@ -64,7 +64,7 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   rutan undan och kommer tillbaka när man scrollar uppåt. "Meny" ligger före länkarna i DOM:en så att tabbordningen blir
   rätt. Fokusringen i menyn ritas innanför kontrollerna (annars klipps den). Första tabbstoppet är "Hoppa till innehållet".
 - **Hero** (omgjord 2026-12-04 på Johans begäran, mindre text, upplägget inspirerat av modulai.io men egen bakgrund):
-  bara rubriken, en rad i mono under (`hline`, "Fyra utvecklare i Stockholm. Uppdrag som underkonsult eller direkt.")
+  bara rubriken (stor som hos modulai: `clamp(48px,10.4vw,176px)`, beslut 2026-12-04), en rad i mono under (`hline`, "Fyra utvecklare i Stockholm. Uppdrag som underkonsult eller direkt.")
   och till höger på samma rad knapparna "Boka introsamtal" och "Se referenser". Ingen etikett ovanför rubriken
   ("JBM Systems AB · Stockholm" togs bort), ingen ingress och inga faktarader (säkerhetsprövning, AI-102, plats och
   "Fakta för avrop ↓" togs bort; det står i Fakta för avrop). Inga årstal här.
@@ -72,6 +72,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   plan i perspektiv, lutat så att det stiger åt höger, där höjden kommer från brus som rullar mot betraktaren. Topparna och
   rutorna nära glöden blir bärnstensfärgade, enstaka rutor röda, och var tolfte sekund sveper en ljusare våg genom fältet.
   Landskapet reser sig ur mörkret när sidan laddas, följer musen lite och är svagare nere till vänster där texten står.
+  Bakom landskapet svävar **datastoft** (beslut 2026-12-04, i stilen med stjärnorna hos modulai men inte en kopia): små
+  kvadratiska ljuspunkter som tänds en i taget, glimmar och stiger sakta i olika djup, och några få starkare punkter med ett
+  mjukt sken. Svagare nära glöden och nedåt.
   Ritas bara när hero syns och fliken är aktiv (högst 30 bilder/s, glesare rutnät om enheten inte klarar 16 bilder/s).
   Med `prefers-reduced-motion` ritas en stillbild; utan JS syns bara glöden.
   Glöden (`.hglow`, röd och bärnsten) tonas och växer fram när sidan laddas (`glowIn`: från 0 till full täckning och från 35 % storlek,
