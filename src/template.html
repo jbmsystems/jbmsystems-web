@@ -220,6 +220,12 @@ section{padding-block:clamp(56px,6vw,96px)}
 .way p{color:var(--mute);font-size:15px;line-height:1.55}
 .way.dark p{color:var(--dkmute)}
 .way .num{color:var(--grey)}
+.way .incl{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.4}
+.way .incl li{display:flex;gap:10px;align-items:baseline}
+.way .incl li::before{content:"";width:6px;height:6px;background:var(--dot);flex:none;transform:translateY(-2px)}
+.way .wfoot{margin-top:auto;padding-top:4px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.way .wfoot .cvl{color:var(--ink)}
+.way .wfoot .cvl:hover{color:var(--dot)}
 .way.dark .num{color:var(--dkmute)}
 .fakta{margin-top:12px}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -432,7 +438,9 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
       <div class="head"><p class="eb" data-t="e5">Anlita oss</p><h2 data-t="s5">Genom ert ramavtal eller direkt.</h2></div>
       <div class="ways">
         <div class="panel way first dark"><span class="num">01</span><h3 data-t="w2">Som underleverantör</h3><p data-t="w2d">Till ramavtalsleverantörer och konsultmäklare. Vi tecknar samarbetsavtal på era villkor, säkerhetsskyddsavtal och personuppgiftsbiträdesavtal, och skickar CV i er mall. Ni äger kundrelationen.</p></div>
-        <div class="panel way"><span class="num">02</span><h3 data-t="w1">Fast pris, direkt</h3><p data-t="w1d">För kommuner och myndigheter: en förstudie eller pilot med tydligt scope och fast pris, som ryms i en direktupphandling.</p></div>
+        <div class="panel way"><span class="num">02</span><h3 data-t="w1">AI-förstudie, fast pris</h3><p data-t="w1d">För kommuner och myndigheter, i en storlek som ryms i en direktupphandling.</p>
+          <ul class="incl"><li data-t="w1i1">Workshop med verksamhet och IT</li><li data-t="w1i2">Nulägesanalys av data och system</li><li data-t="w1i3">AI-roadmap med prioriterade steg</li><li data-t="w1i4">Förslag på pilot med scope och pris</li></ul>
+          <p class="wfoot"><span data-t="w1p">Fast pris, offert efter ett första samtal.</span><a class="cvl" href="#kontakt" data-t="w1l">Boka ett kostnadsfritt samtal →</a></p></div>
         <div class="panel way"><span class="num">03</span><h3 data-t="w3">Som team</h3><p data-t="w3d">Två till fyra konsulter i samma uppdrag: AI, data, plattform och systemutveckling.</p></div>
       </div>
       <div class="panel fakta">
@@ -456,7 +464,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
     <div class="wrap">
       <p class="eb" data-t="e6">Kontakt</p>
       <h2 data-t="s6">Har ni ett avrop eller uppdrag på gång?</h2>
-      <p class="sub"><span data-t="s6b">Boka 30 minuter här nedan, eller mejla</span> <a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a>.</p>
+      <p class="sub"><span data-t="s6b">Boka ett kostnadsfritt samtal på 30 minuter här nedan, eller mejla</span> <a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a>.</p>
       <form class="book" id="book" novalidate>
         <aside class="bside">
           <div class="bav"><img src="{{P_JOHAN}}" alt=""><img src="{{P_MALIK}}" alt=""><img src="{{P_BARI}}" alt=""><img src="{{P_SYLWESTER}}" alt=""></div>
@@ -534,10 +542,10 @@ st3:"Build",st3d:"Production-ready from the start: tests, CI/CD, logging and acc
 st4:"Hand over",st4d:"Documentation, running costs and a proper handover, so you are never locked in to us. Or we stay on to maintain it.",
 e5:"Hire us",s5:"Through your framework agreement or directly.",
 w2:"As a subcontractor",w2d:"For framework suppliers and consultancy brokers. We sign a cooperation agreement on your terms, a security protection agreement and a data processing agreement, and send CVs in your template. You own the client relationship.",
-w1:"Fixed price, direct",w1d:"For municipalities and agencies: a pre-study or pilot with a clear scope and a fixed price that fits within a direct award.",
+w1:"AI pre-study, fixed price",w1d:"For municipalities and agencies, sized to fit within a direct award.",w1i1:"Workshop with the business and IT",w1i2:"Current-state analysis of data and systems",w1i3:"AI roadmap with prioritised steps",w1i4:"Pilot proposal with scope and price",w1p:"Fixed price, quote after a first call.",w1l:"Book a free call →",
 w3:"As a team",w3d:"Two to four consultants on the same assignment: AI, data, platform and software development.",
 fk:"Facts for call-offs",fkc:"Copy",d1:"Company",d1v:"JBM Systems AB, reg. no. 559394-4274",d2:"Based in",d3:"Consultants",d3v:"Four (AI engineer, AI engineer/data engineer, platform engineer and software engineer)",d4:"Roles",d4v:"AI engineer, data engineer/ETL developer, BI developer, platform engineer/DevOps, software engineer (full-stack), integration developer",d5:"Security",d5v:"Swedish citizens, can be security vetted",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Documents",d7v:"Consultant profiles as PDF on this page, full CVs in your template on request",d8:"Agreements",d8v:"Cooperation agreement, security protection agreement, data processing agreement",d9:"Contact",
-e6:"Contact",s6:"Got a call-off or assignment coming up?",s6b:"Book 30 minutes below, or email",
+e6:"Contact",s6:"Got a call-off or assignment coming up?",s6b:"Book a free 30-minute call below, or email",
 copy:"Copy the text",bt:"Intro call",bm1:"30 minutes",bm2:"Video call, link in the confirmation",bm3:"Swedish time (Stockholm)",bp:"Selected time",bb:"← Change time",bf1:"Name",bf2:"Email",bf3:"Organisation",bf4:"What is it about? (optional)",bsend:"Send request",bd0:"Almost done",bd1:"Your email app opens with the request. Send it and we will get back to you to confirm the time. Nothing opened? Copy the text and email it to kontakt@jbmsystems.se.",bd2:"Open the email",bd3:"Change",
 fd:"AI, data and systems from four engineers in Stockholm.",f1:"Services",f2:"Company",f3:"Contact",fs1:"AI and language models",fs2:"Data and integration",fs3:"Software development",fs4:"Platform and operations",fb:"Book a call"};
 const SV={};
@@ -559,11 +567,11 @@ const STACK=[
 // Konsultreferenser: fyra utvalda uppdrag som referensblad. b = beställare (anonymiserad som i profilen), e = arbetsgivare,
 // per = period, res = resultat (bara där profilen säger något), s = profilens filnamn.
 const cases=[
- {s:"johan-marbinah",w:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:"Softronic",per:"2024–",b:["Statlig myndighet, miljöområdet","Government agency, environment"],t:["AI som läser tillståndsbeslut","AI that reads permit decisions"],d:["Ett AI-flöde läser 100+ tillståndsbeslut i PDF och gör om dem till strukturerad data enligt 15+ versionerade scheman. En AI-granskare poängsätter varje fält och styr rättningen.","An AI pipeline reads 100+ permit decisions in PDF and turns them into structured data following 15+ versioned schemas. An AI reviewer scores every field and drives the corrections."],res:["Workshops och en teknisk roadmap ledde till förlängt avtal.","Workshops and a technical roadmap led to a contract extension."],k:["LangGraph","Pydantic","Azure Functions"]},
- {s:"johan-marbinah",w:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:"Softronic",per:"2024–",b:["A-kassa och idrottsförbund","Unemployment fund and sports federations"],t:["AI-sök i egna dokument","AI search over internal documents"],d:["Sökindex i Azure AI Search byggt från grunden, med inläsning från SharePoint och Sitevision, och en AI-chatt som svarar utifrån organisationens egna dokument.","A search index in Azure AI Search built from scratch, with ingestion from SharePoint and Sitevision, and an AI chat that answers from the organisation's own documents."],k:["Azure AI Search","Data Factory","Azure OpenAI"]},
- {s:"bari-hisham",w:"Bari Hisham",r:["Systemutvecklare","Software engineer"],e:"Länsförsäkringar",per:"2025–",b:["Försäkringsbolag","Insurer"],t:["Säker intern AI-chatt","Secure internal AI chat"],d:["Medarbetare använder språkmodeller inom organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg. Gränssnitt, backend mot flera modeller och sök i egna dokument.","Staff use language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools. Interface, backend services for several models and search over internal documents."],k:["RAG","LLM"]},
- {s:"malik-musovic",w:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],e:"Tieto Banktech",per:"2023–",b:["Bank","Bank"],t:["Anonymisering av stora datamängder","Anonymising large datasets"],d:["Batchflöden maskar känsliga data i databaser och filer i flera system. En egen app gör att reglerna hanteras på ett ställe i stället för i varje system.","Batch pipelines mask sensitive data in databases and files across several systems. A dedicated app lets the rules be managed in one place instead of in each system."],k:["Spring Batch","Oracle","Django"]},
- {s:"sylwester-liljegren",w:"Sylwester Liljegren",r:["AI-ingenjör / dataingenjör","AI engineer / Data engineer"],e:"Softronic",per:"2025–",b:["Idrottsförbund","Sports federation"],t:["Analysplattform med Power BI","Analytics platform with Power BI"],d:["En ny analysplattform ersätter rapporteringen från ett äldre system. Data från bland annat Dynamics CRM förädlas i tre lager (brons, silver och guld) och blir rapporter i Power BI om verksamheten.","A new analytics platform replaces reporting from a legacy system. Data from sources such as Dynamics CRM is refined in three layers (bronze, silver and gold) and becomes Power BI reports on the organisation's operations."],k:["Data Factory","SQL Server","Azure DevOps","Power BI"]}
+ {s:"johan-marbinah",w:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:"Softronic",per:"2024–",b:["Statlig myndighet, miljöområdet","Government agency, environment"],t:["AI som läser tillståndsbeslut","AI that reads permit decisions"],d:["Ett AI-flöde gör om 100+ tillståndsbeslut i PDF till strukturerad data, och en AI-granskare kontrollerar varje fält.","An AI pipeline turns 100+ permit decisions in PDF into structured data, and an AI reviewer checks every field."],res:["Workshops och en teknisk roadmap ledde till förlängt avtal.","Workshops and a technical roadmap led to a contract extension."],k:["LangGraph","Pydantic","Azure Functions"]},
+ {s:"johan-marbinah",w:"Johan Marbinah",r:["AI-ingenjör","AI engineer"],e:"Softronic",per:"2024–",b:["A-kassa och idrottsförbund","Unemployment fund and sports federations"],t:["AI-sök i egna dokument","AI search over internal documents"],d:["En AI-chatt som svarar utifrån organisationens egna dokument i SharePoint och Sitevision.","An AI chat that answers from the organisation's own documents in SharePoint and Sitevision."],k:["Azure AI Search","Data Factory","Azure OpenAI"]},
+ {s:"bari-hisham",w:"Bari Hisham",r:["Systemutvecklare","Software engineer"],e:"Länsförsäkringar",per:"2025–",b:["Försäkringsbolag","Insurer"],t:["Säker intern AI-chatt","Secure internal AI chat"],d:["Medarbetare använder språkmodeller i organisationens egen infrastruktur, så att känslig information inte hamnar i externa AI-verktyg.","Staff use language models inside the organisation's own infrastructure, so sensitive information stays out of external AI tools."],k:["RAG","LLM"]},
+ {s:"malik-musovic",w:"Malik Musovic",r:["Plattformsingenjör","Platform engineer"],e:"Tieto Banktech",per:"2023–",b:["Bank","Bank"],t:["Anonymisering av stora datamängder","Anonymising large datasets"],d:["Batchflöden maskar känsliga data i flera system, med reglerna samlade i en egen app.","Batch pipelines mask sensitive data across several systems, with the rules managed in one app."],k:["Spring Batch","Oracle","Django"]},
+ {s:"sylwester-liljegren",w:"Sylwester Liljegren",r:["AI-ingenjör / dataingenjör","AI engineer / Data engineer"],e:"Softronic",per:"2025–",b:["Idrottsförbund","Sports federation"],t:["Analysplattform med Power BI","Analytics platform with Power BI"],d:["En ny analysplattform ersätter ett äldre system och gör data från bland annat Dynamics CRM till rapporter i Power BI.","A new analytics platform replaces a legacy system and turns data from sources such as Dynamics CRM into Power BI reports."],k:["Data Factory","SQL Server","Azure DevOps","Power BI"]}
 ];
 // Fler uppdrag, en rad var.
 const more=[

@@ -41,7 +41,7 @@ både ljust och mörkt läge samt SV/EN.
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
   hybrid eller på plats), Tjänster (fyra kort + teknikpanel), Konsultreferenser (fem referensblad, ett eller två per person, + Fler uppdrag),
-  Teamet, Arbetssätt, Anlita oss (underleverantör först, fast pris direkt, team + panelen "Fakta för avrop" med
+  Teamet, Arbetssätt, Anlita oss (underleverantör först, AI-förstudie med fast pris och en lista över vad som ingår, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara
   `prefers-color-scheme`). Valet sparas i localStorage inom try/catch.
@@ -54,7 +54,7 @@ både ljust och mörkt läge samt SV/EN.
   loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
   varumärkesfärgen visas vid hover. Länken "Mer teknik" går till teknikpanelen `#teknik` under Tjänster. Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fem konsultreferenser som
-  referensblad, som i ett anbud: `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
+  referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, `e` = arbetsgivare,
   `per` = period, `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (övriga uppdrag, en rad var). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
@@ -103,6 +103,8 @@ både ljust och mörkt läge samt SV/EN.
 
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
+- Priser: inga priser och inget "gratis" eller "rabatterat" på sidan (beslut 2026-12-03). Förstudien säger
+  "Fast pris, offert efter ett första samtal" och introsamtalet kallas kostnadsfritt. Rabatt på en första pilot ges i offerten.
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
   färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
