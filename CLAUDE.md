@@ -7,7 +7,7 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
 Malik, Bari och Johan, 2026-12-01 för Sylwester).
 Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
-Det står i rutorna "I korthet", i "Fakta för avrop" och i profilerna (rutan "Säkerhet och plats").
+Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
 ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
 (`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
@@ -40,8 +40,7 @@ både ljust och mörkt läge samt SV/EN.
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
-- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
-  hybrid eller på plats; en panel med fyra kolumner och små rubriker, inte stora rutor, beslut 2026-12-03), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+- **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + panelen "Fakta för avrop" (`#fakta`) med
   Kopiera-knapp som kopierar faktan som text; säte "Stockholm", inte Haninge), Kontakt med bokning.
@@ -124,7 +123,8 @@ både ljust och mörkt läge samt SV/EN.
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
   tjänsten "AI i utvecklingsteamet" och eldriftsanalysen för lastbilsflottor (båda borttagna 2026-11-30),
   den rullande logokarusellen i hero (ersatt av det statiska bandet 2026-12-01), sektionen Arbetssätt och
-  teknikpanelen under Tjänster (båda borttagna 2026-12-03: de upprepade AI-förstudien och teknikbandet).
+  teknikpanelen under Tjänster (båda borttagna 2026-12-03: de upprepade AI-förstudien och teknikbandet), panelen
+  "I korthet" under bandet (borttagen 2026-12-03: allt står i Fakta för avrop och i AI-förstudien).
 
 ## Att göra
 
