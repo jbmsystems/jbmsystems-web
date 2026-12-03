@@ -42,13 +42,13 @@
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-:root{--dot:#e5352b;--dk:#000;--dkpanel:#141413;--dkline:#2a2a27;--dkink:#f0efeb;--dkmute:#a3a29c;--r:12px;
-  color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--mono:grayscale(1) brightness(0)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--mono:grayscale(1) brightness(0) invert(.92)}}
-:root[data-theme=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--mono:grayscale(1) brightness(0)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--mono:grayscale(1) brightness(0) invert(.92)}
-body[data-mode=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--mono:grayscale(1) brightness(0)}
-body[data-mode=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--mono:grayscale(1) brightness(0) invert(.92)}
+:root{--dot:#e5352b;--dkred:#f25a4f;--dk:#000;--dkpanel:#141413;--dkline:#2a2a27;--dkink:#f0efeb;--dkmute:#a3a29c;--r:12px;
+  color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f}}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f}
+body[data-mode=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22}
+body[data-mode=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media(max-width:900px){html{scroll-padding-top:72px}}
@@ -63,7 +63,7 @@ h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
 p{margin:0}
 .wrap{max-width:1440px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.eb{display:flex;align-items:center;gap:10px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.eb{display:flex;align-items:center;gap:10px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
 h2{font-size:clamp(34px,4.2vw,60px);line-height:1.02;max-width:22ch}
 .sub{margin-top:18px;color:var(--mute);max-width:60ch}
 .head{margin-bottom:clamp(36px,4.4vw,64px)}
@@ -149,14 +149,14 @@ footer.dark{border:0}
 .hglow i:nth-child(2){width:min(60vmax,780px);aspect-ratio:1;right:-6%;top:22%;background:radial-gradient(closest-side,rgba(255,170,90,.42),rgba(255,170,90,0));animation-duration:50s;animation-direction:alternate-reverse}
 @keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.08)}}
 .hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:56px;padding-top:clamp(92px,8vw,116px);padding-bottom:clamp(32px,4vw,56px);width:100%}
-.hero .eb{color:var(--dkmute)}
+.hero .eb{color:var(--dkred)}
 .hero h1{font-size:clamp(46px,8vw,128px);line-height:.96;letter-spacing:-.045em;max-width:11.5em}
 .hfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:36px 48px;align-items:end;margin-top:clamp(28px,3vw,44px)}
 .hmain{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 .lead{color:var(--dkmute);max-width:46ch;font-size:18px}
 .hbtns{display:flex;flex-wrap:wrap;gap:10px}
 /* Det första mäklare och avropare filtrerar på, direkt i hero */
-.hfacts{list-style:none;margin:0;padding:0;font:500 12px/1.45 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dkmute)}
+.hfacts{list-style:none;margin:0;padding:0;font:500 12px/1.45 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dkink)}
 .hfacts li{padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
 .hfacts a{color:var(--dkink);text-decoration:none}
 .hfacts a:hover{color:var(--dot)}
@@ -168,10 +168,7 @@ footer.dark{border:0}
 .thead{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .tlogos{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:26px 28px;margin:0;padding:0;list-style:none}
 .tlogos li{display:flex;align-items:center;gap:11px;font-weight:500;font-size:16px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.tlogos svg,.tlogos img{width:28px;height:28px;fill:var(--ink);flex:none;transition:fill .3s ease,filter .3s ease}
-.tlogos img{filter:var(--mono)}
-.tlogos li:hover svg{fill:var(--c)}
-.tlogos li:hover img{filter:none}
+.tlogos svg,.tlogos img{width:28px;height:28px;fill:var(--c);flex:none}
 
 
 /* tjänster */
@@ -182,7 +179,7 @@ footer.dark{border:0}
 .role{margin-top:10px;font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .svc p{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.55;max-width:52ch}
 .done{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:500 12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--grey)}
-.done b{font-weight:500;color:var(--ink)}
+.done b{font-weight:500;color:var(--red)}
 
 /* referensuppdrag */
 .note{margin-top:18px;font-size:15px;color:var(--grey);max-width:62ch}
@@ -224,7 +221,7 @@ footer.dark{border:0}
 .one{color:var(--mute);font-size:15px;line-height:1.55;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .bg{font-size:14px;color:var(--grey);margin-top:10px}
 .cvs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:auto;padding-top:22px}
-.cvl{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.cvl{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--dot);padding-bottom:1px}
 .cvl:hover{color:var(--dot)}
 .cvb{display:flex;gap:8px}
 .btn.li{width:38px;padding:0}
@@ -241,7 +238,7 @@ footer.dark{border:0}
 .way p{color:var(--mute);font-size:15px;line-height:1.55}
 .way .incl{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.4}
 .way .incl li{display:flex;gap:10px;align-items:baseline}
-.way .incl li::before{content:"";width:5px;height:5px;background:var(--grey);flex:none;transform:translateY(-2px)}
+.way .incl li::before{content:"";width:5px;height:5px;background:var(--dot);flex:none;transform:translateY(-2px)}
 .way .incl{margin-top:4px}
 .way .wfoot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .way .wfoot .cvl{color:var(--ink)}
@@ -331,7 +328,7 @@ footer.dark{border:0}
 /* sidfot */
 footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
-.fgrid h4{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dkmute);margin-bottom:16px}
+.fgrid h3{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dkmute);margin-bottom:16px}
 .fgrid a{display:block;text-decoration:none;padding:5px 0;font-size:16px}
 .fgrid a:hover{color:var(--dot)}
 .fgrid a.logo{font-size:28px;padding:0}.fgrid a.logo:hover{color:inherit}
@@ -533,9 +530,9 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="#top" aria-label="JBM Systems">{{LOGO}}</a><p data-t="fd">AI, data och system från fyra utvecklare i Stockholm.</p></div>
-      <div><h4 data-t="f1">Tjänster</h4><a href="#tjanster" data-t="fs1">AI och språkmodeller</a><a href="#tjanster" data-t="fs2">Data och integration</a><a href="#tjanster" data-t="fs3">Systemutveckling</a><a href="#tjanster" data-t="fs4">Plattform och drift</a></div>
-      <div><h4 data-t="f2">Bolaget</h4><a href="#teamet" data-t="n3">Teamet</a><a href="#referenser" data-t="n2">Referenser</a><a href="#anlita" data-t="n4">Anlita oss</a></div>
-      <div><h4 data-t="f3">Kontakt</h4><a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a><a href="#kontakt" data-t="fb">Boka introsamtal</a></div>
+      <div><h3 data-t="f1">Tjänster</h3><a href="#tjanster" data-t="fs1">AI och språkmodeller</a><a href="#tjanster" data-t="fs2">Data och integration</a><a href="#tjanster" data-t="fs3">Systemutveckling</a><a href="#tjanster" data-t="fs4">Plattform och drift</a></div>
+      <div><h3 data-t="f2">Bolaget</h3><a href="#teamet" data-t="n3">Teamet</a><a href="#referenser" data-t="n2">Referenser</a><a href="#anlita" data-t="n4">Anlita oss</a></div>
+      <div><h3 data-t="f3">Kontakt</h3><a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a><a href="#kontakt" data-t="fb">Boka introsamtal</a></div>
     </div>
     <div class="mark" aria-hidden="true">{{LOGO}}</div>
     <div class="legal"><span data-t="lg">JBM Systems AB · Org.nr 559394-4274 · Stockholm</span><span>© 2026</span></div>

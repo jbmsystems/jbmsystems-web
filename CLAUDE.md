@@ -46,8 +46,10 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   (utan röd ruta och utan nummer, beslut 2026-12-03: den röda kvadraten hör till loggan; referensbladen är inte heller numrerade längre), sektioner byggda av rundade paneler (12 px radie och mellanrum), knappar med 8 px radie.
   Mörka ytor (hero, referensbladen, bokningen, sidfoten) är svarta i båda lägena.
   Innehållet ligger i `.wrap` med maxbredd 1440 px och 4vw marginal (bredare sedan 2026-12-01). Sektionerna har `padding-block:clamp(56px,6vw,96px)`.
-  Accentfärg röd `#e5352b`, bara för interaktion (hover, fokus, bokningen) och i loggan, inte för text eller etiketter
-  (beslut 2026-12-03). Grå text (`--grey` #66665f ljust, #8e8e88 mörkt) klarar WCAG AA; axe-core ger 0 fel i ljust, mörkt och mobil.
+  Accentfärg röd `#e5352b` för interaktion (hover, fokus, bokningen), i loggan, för punkterna i listorna under Anlita oss
+  och för understrykningen på textlänkarna (`.cvl`). Små rubriker (`.eb`) och värdena efter "Gjort för" är röda med
+  text-tokenen `--red` (#c42b22 ljust, #f25a4f mörkt; `--dkred` #f25a4f på svarta ytor), eftersom #e5352b inte klarar AA
+  som liten text (färgvariant 1, beslut 2026-12-03 kväll; ersätter beslutet samma dag att inte ha röd text). Grå text (`--grey` #66665f ljust, #8e8e88 mörkt) klarar WCAG AA; axe-core ger 0 fel i ljust, mörkt och mobil.
   Rubriker h2 `clamp(34px,4.2vw,60px)`, max 22ch. En taggstil överallt (`.tags`, mono versaler med 1 px ram och 4 px radie).
   Copy: rubrik på 3–8 ord och högst två korta meningar per sektion.
 - **Menyn** (2026-12-01, beteendet hämtat från modulai.io): en flytande mörk ruta centrerad
@@ -61,7 +63,7 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   rätt. Fokusringen i menyn ritas innanför kontrollerna (annars klipps den). Första tabbstoppet är "Hoppa till innehållet".
 - **Hero:** rubrik, ingress och direkt under den knapparna "Boka introsamtal" och "Se referenser". Till höger (under på
   mobil) fyra rader i mono: svenska medborgare som kan säkerhetsprövas, två certifierade Azure AI-ingenjörer (AI-102),
-  hybrid eller på plats i Stockholm och länken "Fakta för avrop ↓" (`hf1`–`hf4`, beslut 2026-12-03). Inga årstal här.
+  hybrid eller på plats i Stockholm och länken "Fakta för avrop ↓" (`hf1`–`hf4`, beslut 2026-12-03). Raderna har ljus text (`--dkink`), eftersom grått inte går att läsa på glöden. Inga årstal här.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
@@ -85,8 +87,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
   EN "Roles", `g` = vilka beställare vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
-  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), i textfärg;
-  varumärkesfärgen visas vid hover (`COL`; Java har Javas orange, och Kafka, vars logga är svart, får sidans röda). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
+  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv), alltid i
+  varumärkesfärg (färgvariant 1, 2026-12-03; tidigare i textfärg med färg vid hover) (`COL`; Java har Javas orange, och Kafka, vars logga är svart, får sidans röda). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
   `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
   referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period ("2024–" visas som "Sedan 2024"), `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
@@ -148,8 +150,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   "Fast pris, offert efter ett första samtal" och introsamtalet kallas kostnadsfritt. Rabatt på en första pilot ges i offerten.
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
-  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i bandet
-  enfärgad via CSS-filter, i färg vid hover). AWS, Power BI,
+  färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i färg även
+  i bandet). AWS, Power BI,
   Azure DevOps, OpenAI (för Azure OpenAI) och LinkedIn (teamkorten) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Javas kaffekopp är hämtad från `simple-icons@6.23.0` av samma skäl
   (inte Duke-maskoten från `openjdk`, beslut 2026-12-03). Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
