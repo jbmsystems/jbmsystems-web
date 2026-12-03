@@ -244,15 +244,10 @@ footer.dark{border:0}
 .way .wfoot .cvl{color:var(--ink)}
 .way .wfoot .cvl:hover{color:var(--dot)}
 /* Fakta för avrop: ett datablad, inte ett fjärde kort. Vänster: rubrik, en rad och knappen. Höger: rader som på referensbladen. */
-.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .fakta{margin-top:clamp(40px,4vw,64px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);background:var(--band);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,40px)}
 .fhead{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .fhead h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
 .fhead p{color:var(--mute);font-size:15px;line-height:1.55;max-width:34ch}
-#fcopy{margin-top:6px;min-width:13.5em}
-#fcopy .ok{display:none}
-#fcopy[data-ok] .ic{display:none}
-#fcopy[data-ok] .ok{display:block}
 .fakta dl{margin:0}
 .fakta dl>div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .fakta dl>div:first-child{border-top:0;padding-top:0}
@@ -345,7 +340,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 @media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}
   /* Liggande teamkort: porträtt 88 px bredvid namn och roll */
   .person{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-items:start}
-  .person img{max-width:88px}.pid{margin-top:0}.person .one,.person .bg,.person .cvs{grid-column:1 / -1}.fakta dl>div{grid-template-columns:minmax(0,1fr);gap:4px}#fcopy{width:100%}.roles li{white-space:normal;line-height:1.3}}
+  .person img{max-width:88px}.pid{margin-top:0}.person .one,.person .bg,.person .cvs{grid-column:1 / -1}.fakta dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.roles li{white-space:normal;line-height:1.3}}
 @media(max-width:760px){
   .hfoot{grid-template-columns:minmax(0,1fr)}
   .case{grid-template-columns:minmax(0,1fr)}
@@ -449,7 +444,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
       <div class="ways">
         <div class="panel way"><h3 data-t="w2">Som underleverantör</h3><p data-t="w2d">Till ramavtalsleverantörer och konsultmäklare.</p>
           <ul class="incl"><li data-t="w2i1">Samarbetsavtal på era villkor</li><li data-t="w2i2">Säkerhetsskyddsavtal</li><li data-t="w2i3">Personuppgifts&shy;biträdes&shy;avtal</li><li data-t="w2i4">CV i er mall</li></ul>
-          <p class="wfoot"><span data-t="w2p">Ni äger kundrelationen.</span><a class="cvl" href="#fakta" data-t="w2l">Fakta för avrop ↓</a></p></div>
+          <p class="wfoot"><span data-t="w2p">Ni äger kundrelationen.</span><a class="cvl" href="#fakta" data-t="w2l">Fakta för avrop →</a></p></div>
         <div class="panel way"><h3 data-t="w1">AI-förstudie, fast pris</h3><p data-t="w1d">För kommuner och myndigheter, i en storlek som ryms i en direktupphandling.</p>
           <ul class="incl"><li data-t="w1i1">Workshop med verksamhet och IT</li><li data-t="w1i2">Nulägesanalys av data och system</li><li data-t="w1i3">AI-roadmap med prioriterade steg</li><li data-t="w1i4">Förslag på pilot med omfattning och pris</li></ul>
           <p class="wfoot"><span data-t="w1p">Fast pris, offert efter ett första samtal.</span><a class="cvl" href="#kontakt" data-t="w1l">Boka introsamtal →</a></p></div>
@@ -458,9 +453,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
           <p class="wfoot"><span data-t="w3p">Bemannas med konsulterna här på sidan.</span><a class="cvl" href="#teamet" data-t="w3l">Se teamet →</a></p></div>
       </div>
       <div class="fakta" id="fakta">
-        <div class="fhead"><h3 data-t="fk">Fakta för avrop</h3><p data-t="fkp">Det mäklare och avropare brukar fråga efter. Kopiera och klistra in i ert underlag.</p>
-          <button type="button" class="btn" id="fcopy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="fcl" data-t="fkc">Kopiera som text</span></button>
-          <span class="vh" id="fstat" role="status" aria-live="polite"></span></div>
+        <div class="fhead"><h3 data-t="fk">Fakta för avrop</h3><p data-t="fkp">Det mäklare och avropare brukar fråga efter.</p></div>
         <dl id="fdl">
           <div class="frole"><dt data-t="d3">Roller</dt><dd><span data-t="d3a">Fyra konsulter. Kan offereras som</span>
             <ul class="tags roles"><li data-t="ro1">AI-ingenjör</li><li data-t="ro2">dataingenjör/ETL-utvecklare</li><li data-t="ro3">BI-utvecklare</li><li data-t="ro4">plattformsingenjör/DevOps</li><li data-t="ro5">systemutvecklare (fullstack)</li><li data-t="ro6">integrationsutvecklare</li></ul></dd></div>
@@ -556,10 +549,10 @@ e3:"Team",s3:"Four engineers. The same people all the way.",
 
 
 e5:"Work with us",s5:"Through your framework agreement or directly.",
-w2:"As a subcontractor",w2d:"For framework agreement suppliers and consultant brokers.",w2i1:"Subcontracting agreement on your terms",w2i2:"Security protection agreement",w2i3:"Data processing agreement",w2i4:"CVs in your template",w2p:"You own the client relationship.",w2l:"Key facts for call-offs ↓",
+w2:"As a subcontractor",w2d:"For framework agreement suppliers and consultant brokers.",w2i1:"Subcontracting agreement on your terms",w2i2:"Security protection agreement",w2i3:"Data processing agreement",w2i4:"CVs in your template",w2p:"You own the client relationship.",w2l:"Key facts for call-offs →",
 w1:"AI pre-study, fixed price",w1d:"For municipalities and agencies, sized to stay under the direct award threshold.",w1i1:"Workshop with the business and IT",w1i2:"Current-state analysis of data and systems",w1i3:"AI roadmap with prioritised steps",w1i4:"Pilot proposal with scope and price",w1p:"Fixed price, quote after a first call.",w1l:"Book an intro call →",
 w3:"As a team",w3d:"Two to four consultants on the same assignment.",w3i1:"AI and language models",w3i2:"Data and integration",w3i3:"Software development",w3i4:"Platform and operations",w3p:"Staffed by the consultants on this page.",w3l:"Meet the team →",
-fk:"Key facts for call-offs",fkp:"What brokers and buyers usually ask for. Copy it straight into your bid documents.",fkc:"Copy as text",d1:"Company",d1v:"JBM Systems AB, company reg. no.",d3:"Roles",d3a:"Four consultants. Available as",ro1:"AI engineer",ro2:"data engineer/ETL developer",ro3:"BI developer",ro4:"platform engineer/DevOps",ro5:"software engineer (full-stack)",ro6:"integration developer",d5:"Security",d5v:"Swedish citizens, eligible for security vetting",d10:"Certification",d10v:"Johan Marbinah and Sylwester Liljegren: AI-102 (Microsoft Certified: Azure AI Engineer Associate)",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Profiles and CVs",d7v:"A PDF profile per consultant on jbmsystems.se, full CVs in your template on request",d9:"Contact",
+fk:"Key facts for call-offs",fkp:"What brokers and buyers usually ask for.",d1:"Company",d1v:"JBM Systems AB, company reg. no.",d3:"Roles",d3a:"Four consultants. Available as",ro1:"AI engineer",ro2:"data engineer/ETL developer",ro3:"BI developer",ro4:"platform engineer/DevOps",ro5:"software engineer (full-stack)",ro6:"integration developer",d5:"Security",d5v:"Swedish citizens, eligible for security vetting",d10:"Certification",d10v:"Johan Marbinah and Sylwester Liljegren: AI-102 (Microsoft Certified: Azure AI Engineer Associate)",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Profiles and CVs",d7v:"A PDF profile per consultant on jbmsystems.se, full CVs in your template on request",d9:"Contact",
 e6:"Contact",s6:"Have an assignment or call-off coming up?",s6b:"Book a 30-minute intro call below at no cost, or email",
 copy:"Copy the text",bt:"Intro call",bm1:"30 minutes",bm2:"Video call, link in the confirmation",bm3:"Swedish time (Stockholm)",bp:"Selected time",bb:"← Change time",bf1:"Name",bf2:"Email",bf3:"Organisation",bf4:"What is it about? (optional)",bsend:"Send request",bd0:"Almost done",bd1:"Your email app opens with the request. Send it and we will get back to you to confirm the time. Nothing opened? Copy the text and email it to kontakt@jbmsystems.se.",bd2:"Open the email",bd3:"Change",
 fd:"AI, data and systems from four engineers in Stockholm.",f1:"Services",f2:"Company",f3:"Contact",fs1:"AI and language models",fs2:"Data and integration",fs3:"Software development",fs4:"Platform and operations",fb:"Book an intro call",lg:"JBM Systems AB · Company reg. no. 559394-4274 · Stockholm"};
@@ -626,25 +619,6 @@ const render=()=>{
   document.getElementById('team').innerHTML=team.map(m=>`<article class="panel person"><img src="${P[m.p]}" alt="${m.n}" width="520" height="520" loading="lazy" decoding="async"><div class="pid"><h3>${m.n}</h3><div class="prole">${m.r[L]}</div><div class="yrs">${m.y[L]}<span>${m.c[L]}</span></div><div class="edu">${m.e[L]}</div></div><p class="one">${m.o[L]}</p><div class="bg">${bg}: ${m.b}</div><div class="cvs"><span class="cvb"><a class="btn sm out" href="${pdf(m.s)}" download target="_blank" rel="noopener">${DL}${L?'Profile (PDF)':'Profil (PDF)'}</a>${m.li?`<a class="btn sm out li" href="${m.li}" target="_blank" rel="noopener" title="LinkedIn" aria-label="${m.n} ${L?'on LinkedIn':'på LinkedIn'}">${LI}</a>`:''}</span></div></article>`).join('');
 };
 
-// Fakta för avrop: kopiera som ren text (för mäklare som klistrar in i anbud).
-// Rollerna visas som taggar men kopieras som en mening: "… som AI-ingenjör, … eller integrationsutvecklare".
-const fc=document.getElementById('fcopy');
-const fval=dd=>{
-  const r=[...dd.querySelectorAll('.roles li')].map(li=>li.textContent);
-  if(!r.length)return dd.textContent.trim();
-  return dd.querySelector('span').textContent+' '+r.slice(0,-1).join(', ')+(L?' or ':' eller ')+r[r.length-1];
-};
-const fcl=document.getElementById('fcl'),fst=document.getElementById('fstat');let ft;
-fc.addEventListener('click',async()=>{
-  const txt=[...document.querySelectorAll('#fdl>div')].map(d=>d.querySelector('dt').textContent+': '+fval(d.querySelector('dd'))).join('\n');
-  let ok=true;
-  try{await navigator.clipboard.writeText(txt)}catch(x){ok=false}
-  const msg=ok?(L?'Copied':'Kopierat'):(L?'Copy failed':'Kunde inte kopiera');
-  fcl.textContent=msg;fst.textContent=msg;
-  if(ok)fc.setAttribute('data-ok','');
-  clearTimeout(ft);
-  ft=setTimeout(()=>{fc.removeAttribute('data-ok');fcl.textContent=(L?EN:SV).fkc;fst.textContent=''},2400);
-});
 
 const tb=document.getElementById('theme');
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
