@@ -40,7 +40,7 @@ både ljust och mörkt läge samt SV/EN.
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
   den igen. Under 900 px: loggan och knappen "Meny", som öppnar en panel med länkarna.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), I korthet (säkerhetsprövbara, fast pris, AI-102,
-  hybrid eller på plats), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+  hybrid eller på plats; en panel med fyra kolumner och små rubriker, inte stora rutor, beslut 2026-12-03), Tjänster (fyra kort), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (underleverantör först, AI-förstudie med fast pris och en lista över vad som ingår, team + panelen "Fakta för avrop" med
   Kopiera-knapp som kopierar faktan som text), Kontakt med bokning.
 - **Tema:** ljust/mörkt via `body[data-mode]` med explicita CSS-variabler (inte bara

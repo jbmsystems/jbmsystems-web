@@ -132,10 +132,12 @@ section{padding-block:clamp(56px,6vw,96px)}
 
 /* i korthet */
 .facts{padding-top:clamp(28px,3.5vw,48px);padding-bottom:0}
-.fgrid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.fact{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:190px}
-.fact b{display:block;font-weight:400;font-size:clamp(26px,2.5vw,36px);line-height:1.05;letter-spacing:-.035em;hyphens:manual}
-.fact p{color:var(--mute);font-size:15px;line-height:1.5}
+/* I korthet: en lugn rad i en panel, inga stora tal */
+.fgrid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}
+.fact{display:flex;flex-direction:column;gap:6px;padding:clamp(20px,2vw,28px);border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-weight:500;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.fact p{color:var(--mute);font-size:14px;line-height:1.5}
 
 /* tjänster */
 .svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -298,6 +300,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
 @media(max-width:1000px){
   .tlogos{grid-template-columns:repeat(4,auto)}
   .fgrid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}
   .way,.way.first{grid-column:span 6}
   .way.first{grid-column:1 / -1}
   .fakta dl{grid-template-columns:minmax(0,1fr)}
@@ -317,7 +320,7 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
   .bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:520px){.fgrid4{grid-template-columns:minmax(0,1fr)}.fact{min-height:0}.fields{grid-template-columns:minmax(0,1fr)}.tlogos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}.tlogos li{font-size:14px;gap:8px;white-space:normal;line-height:1.15}.tlogos svg,.tlogos img{width:22px;height:22px}}
+@media(max-width:520px){.fgrid4{grid-template-columns:minmax(0,1fr)}.fact{border-left:0}.fact:nth-child(n+2){border-top:1px solid var(--line)}.fields{grid-template-columns:minmax(0,1fr)}.tlogos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 10px}.tlogos li{font-size:14px;gap:8px;white-space:normal;line-height:1.15}.tlogos svg,.tlogos img{width:22px;height:22px}}
 @media(max-width:350px){.tlogos{grid-template-columns:repeat(2,minmax(0,1fr))}.thead{flex-direction:column;align-items:flex-start;gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hglow i{animation:none}.pfold,.mtog i::before,.mtog i::after{transition:none!important}}
 </style>
@@ -373,12 +376,12 @@ footer{margin:0 clamp(8px,1vw,12px) clamp(8px,1vw,12px);border-radius:16px;paddi
   </section>
 
   <section class="facts" aria-label="I korthet">
-    <div class="wrap fgrid4">
-      <div class="panel fact"><b data-t="f1v">Säkerhets&shy;prövbara</b><p data-t="f1d">Alla fyra är svenska medborgare och kan säkerhetsprövas.</p></div>
-      <div class="panel fact"><b data-t="f2v">Fast pris</b><p data-t="f2d">Avgränsade förstudier och piloter som ryms i en direktupphandling.</p></div>
-      <div class="panel fact"><b>AI-102</b><p data-t="f3d">Två av oss är Microsoft Certified: Azure AI Engineer Associate.</p></div>
-      <div class="panel fact"><b data-t="f4v">Hybrid eller på plats</b><p data-t="f4d">I Stockholm, på svenska och engelska.</p></div>
-    </div>
+    <div class="wrap"><div class="panel fgrid4">
+      <div class="fact"><b data-t="f1v">Säkerhets&shy;prövbara</b><p data-t="f1d">Alla fyra är svenska medborgare och kan säkerhetsprövas.</p></div>
+      <div class="fact"><b data-t="f2v">Fast pris</b><p data-t="f2d">Avgränsade förstudier och piloter som ryms i en direktupphandling.</p></div>
+      <div class="fact"><b>AI-102</b><p data-t="f3d">Två av oss är Microsoft Certified: Azure AI Engineer Associate.</p></div>
+      <div class="fact"><b data-t="f4v">Hybrid eller på plats</b><p data-t="f4d">I Stockholm, på svenska och engelska.</p></div>
+    </div></div>
   </section>
 
   <section id="tjanster">
