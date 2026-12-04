@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Gör de enhetliga porträtten: friställer originalen i src/assets/original/*.jpg, gör dem svartvita och lägger dem på
+"""ANVÄNDS INTE sedan 2026-12-04 kväll: sidan och profilerna har de vanliga fotona i färg (src/assets/*.jpg = originalen).
+Kör inte skriptet om ni inte vill tillbaka till de svartvita porträtten, eftersom det skriver över src/assets/*.jpg.
+
+Gör de enhetliga porträtten: friställer originalen i src/assets/original/*.jpg, gör dem svartvita och lägger dem på
 samma svarta bakgrund med ett svagt rött och bärnstensfärgat sken (som i hero). Skriver src/assets/<namn>.jpg (600 px),
 som profil-PDF:erna använder och som scripts/portraits.py gör WebP av.
 
