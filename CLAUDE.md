@@ -17,16 +17,10 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
 - `src/404.html`: sidan som GitHub Pages visar för adresser som saknas (absoluta sökvägar). `src/static/`: `robots.txt` och
   `sitemap.xml`, kopieras som de är.
-- `src/assets/*.jpg`: porträtt (600 px, kvadratiska, svartvita på mörk bakgrund), källa för profil-PDF:erna. Genereras av
-  `scripts/portraits_bw.py` från originalfotona i `src/assets/original/`: frilägger med rembg och rensar kanten, gör
-  svartvitt med samma ljus och kontrast i ansiktet, skalar och placerar så att ansiktena blir lika stora och sitter på samma
-  ställe (ansiktsrutan per person står i `FACE`, mät om med `--detect`), lägger alla på samma mörka bakgrund med
-  röd/bärnstensglöd och tonar ut kroppen mot botten på samma höjd. Där originalet är beskuret vid halsen (Sylwester, Bari)
-  förlängs kroppen inne i övertoningen. Omgjort 2026-12-04 på Johans begäran ("lite ojämna").
-  Bari har en mjukare ton (`SOFT`: mer rött i gråskalan, lägre kontrast, ljusare skuggor och ljusare runt ögonen; samma
-  bakgrund som de andra), beslut 2026-12-04, Johan: han såg "lite evil" ut. Namn efter skriptet gör bara de porträtten
-  (`python3 scripts/portraits_bw.py bari`). Alla fyra gjorda ljusare 2026-12-04 kväll (Johan: "lite för mörkt"; ljusare
-  skuggor och mellantoner i `TONE`, övertoningen `FADE` börjar längre ned), med samma bakgrund som förut.
+- `src/assets/*.jpg`: porträtten, de vanliga fotona i färg med sina egna bakgrunder (600 px, kvadratiska; samma filer som
+  i `src/assets/original/`), källa för profil-PDF:erna. Beslut 2026-12-04 kväll, Johan ("våra vanliga bilder"); ersätter
+  de svartvita porträtten på mörk bakgrund från samma dag. `scripts/portraits_bw.py` (friläggning, svartvitt på samma
+  mörka bakgrund, `SOFT` för Bari) ligger kvar om ni vill tillbaka, men kör den inte: den skriver över porträtten.
   `src/assets/*.webp`: samma porträtt i 520 px för sidan (genereras av `scripts/portraits.py`). Kör båda och sedan
   `scripts/profiles.py` om ett foto byts. `src/assets/azure.png`: Azure-loggan i färg (128 px).
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
@@ -145,9 +139,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
 - **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
-  kvadratiska; under 600 px liggande teamkort med 88 px porträtt). Svartvita, frilagda och på samma mörka bakgrund med
-  röd/bärnstensglöd, även i profil-PDF:erna (beslut 2026-12-04, Johan; ersätter färgporträtten från 2026-12-03, eftersom
-  originalfotona har helt olika bakgrunder).
+  kvadratiska; under 600 px liggande teamkort med 88 px porträtt). De vanliga fotona i färg med sina egna bakgrunder, även
+  i profil-PDF:erna (beslut 2026-12-04 kväll, Johan; de svartvita porträtten på mörk bakgrund är borttagna).
 - **CV:** varje person i teamet har knappen "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar), som
   laddar ner den publika profilen (språk följer SV/EN), och bredvid den en ikonknapp till personens LinkedIn (`team.li`,
   öppnas i ny flik). Länken "Begär fullständigt CV" är borttagen (beslut 2026-12-03); att fullständiga CV lämnas på
@@ -221,7 +214,6 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 
 - Byt den gamla loggan (`jbm.` med röd punkt) där den finns kvar utanför sidan, t.ex. profilbilderna på GitHub och
   LinkedIn. Använd `brand/jbm-profilbild.png`. (Cal.com är bytt 2026-12-03.)
-- Nya porträtt tagna på samma sätt (samma avstånd, ljus och vinkel, med axlarna med), körda genom `scripts/portraits_bw.py`.
-  Dagens porträtt är jämnade, men Malik (långt bort, förstorat) och Sylwester (beskuren vid halsen, kroppen förlängd)
-  bygger på svaga original.
+- Nya porträtt tagna på samma sätt (samma avstånd, ljus och vinkel, med axlarna med), så att de fyra blir jämnare.
+  Malik är tagen långt bort och Sylwester är beskuren vid halsen.
 - Johans AI-102-badge (Credly) när den finns.
