@@ -170,10 +170,10 @@ footer.dark{border:0}
 
 /* tjänster */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.svc article{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(420px,34vw,500px);background:var(--sb)}
+.svc article{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(300px,24vw,360px);background:var(--sb)}
 .svc article>div:not(.sg){max-width:min(100%,46ch)}
 .svc article:nth-child(1){--sb:var(--s1)}.svc article:nth-child(2){--sb:var(--s2)}.svc article:nth-child(3){--sb:var(--s3)}.svc article:nth-child(4){--sb:var(--s4)}
-.sg{position:absolute;z-index:-1;right:0;top:var(--sgy,50%);width:var(--sgr,58%);aspect-ratio:1/2;translate:0 -50%;transform-origin:100% 50%;opacity:var(--sgo);pointer-events:none;
+.sg{position:absolute;z-index:-1;right:0;top:var(--sgy,50%);width:var(--sgr,46%);aspect-ratio:1/2;translate:0 -50%;transform-origin:100% 50%;opacity:var(--sgo);pointer-events:none;
   animation:sgIn 2.2s cubic-bezier(.075,.82,.165,1) backwards;animation-delay:calc(.15s + var(--i,0)*120ms);transition:scale 1.2s cubic-bezier(.075,.82,.165,1)}
 .sg canvas{display:block;width:100%;height:100%}
 .svc article:hover .sg{scale:1.07}
@@ -347,7 +347,7 @@ footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:
   .book{grid-template-columns:minmax(0,1fr)}.bside{border-right:0;border-bottom:1px solid #2c2c29}.bpick{margin-top:6px}
   .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1 / -1}
 }
-@media(max-width:1100px){.svc article{min-height:clamp(460px,56vw,560px)}.sg{--sgr:72%}.svc article>div:not(.sg){max-width:none}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta{grid-template-columns:minmax(0,1fr)}.fhead p{max-width:60ch}}
+@media(max-width:1100px){.svc article{min-height:clamp(320px,34vw,380px)}.sg{--sgr:66%}.svc article>div:not(.sg){max-width:none}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta{grid-template-columns:minmax(0,1fr)}.fhead p{max-width:60ch}}
 @media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}
   /* Liggande teamkort: porträtt 88 px bredvid namn och roll */
   .person{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-items:start}
@@ -357,7 +357,7 @@ footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:
   .cref dl div{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0}
   .more li{grid-template-columns:minmax(0,1fr);gap:4px}
   .more .wm{white-space:normal}
-  .svc{grid-template-columns:minmax(0,1fr)}.svc article{min-height:480px}.sg{--sgr:58%;--sgy:36%}
+  .svc{grid-template-columns:minmax(0,1fr)}.svc article{min-height:380px}.sg{--sgr:52%;--sgy:31%}
   .ways{grid-template-columns:minmax(0,1fr)}
   .bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
