@@ -7,7 +7,7 @@ Beslut 2026-12-04 (Johan): svartvitt på mörk bakgrund, eftersom originalen är
 dag ("lite ojämna"): alla har nu samma ansiktsstorlek och placering, samma ljus och kontrast i ansiktet, samma bakgrund
 och samma övertoning i botten, och friläggningskanten är renare.
 
-Kör från repots rot när ett original byts:
+Kör från repots rot när ett original byts (namn efter skriptet gör bara de porträtten, t.ex. `portraits_bw.py bari`):
     pip install "rembg[cpu]" pillow numpy scipy scikit-image
     python3 scripts/portraits_bw.py && python3 scripts/portraits.py && python3 scripts/profiles.py
 Första körningen laddar ner modellen isnet-general-use (cirka 180 MB) till ~/.u2net.
@@ -17,6 +17,11 @@ FACE = ansiktsrutan i originalet (överkant, vänsterkant, storlek i px av 600),
 Ansiktsrutan skalas till FS px och placeras med överkanten på FY, mitt i bilden. Kroppen tonas ut mot botten mellan
 FADE. Där originalet tar slut ovanför bildens nederkant (Sylwester och Bari är beskurna vid halsen) förlängs kroppen
 nedåt, men den delen ligger helt i övertoningen.
+
+SOFT = mjukare ton för den som behöver det (beslut 2026-12-04, Johan: Bari såg "lite evil" ut med hård kontrast och
+mörka ögonhålor i solljuset). mix = gråskala med mer rött (slätare hud, ljusare skuggor), smooth = dämpar den finaste
+detaljen (porer, stubb), flat = mindre storskalig kontrast (ögonhålor mot kinder), lo/k/mid = tonkurvan (ljusare
+skuggor, lägre kontrast, ljusare mellantoner) och eyes = lyfter skuggorna runt ögonen. Bakgrunden är densamma för alla.
 """
 import pathlib
 import sys
@@ -31,6 +36,8 @@ FACE = {"johan": (136, 167, 230), "malik": (179, 213, 154), "bari": (187, 143, 2
 FS, FY = 204, 172
 FADE = (370, 586)
 LUM = np.array([0.2126, 0.7152, 0.0722], np.float32)
+TONE = dict(mix=LUM, smooth=0.0, flat=1.0, lo=0.17, k=0.64, mid=0.52, eyes=0.0)
+SOFT = {"bari": dict(mix=(0.55, 0.4, 0.05), smooth=0.45, flat=0.7, lo=0.25, k=0.55, mid=0.6, eyes=0.4)}
 
 
 def detect():
@@ -95,20 +102,34 @@ def extend(lum, al, rows):
     return np.vstack([lum, np.array(new_l)]), np.vstack([al, np.array(new_a)])
 
 
-def tone(rgb, al, box):
+def tone(rgb, al, box, soft=None):
     """Svartvitt med samma ljus och kontrast i ansiktet för alla: percentilerna i ansiktsrutan läggs på samma värden,
-    med en mjuk tå så att skuggorna inte blir helt svarta."""
-    lum = rgb @ LUM
+    med en mjuk tå så att skuggorna inte blir helt svarta. soft (se SOFT) gör tonen mjukare för en person."""
+    t = {**TONE, **(soft or {})}
+    lum = rgb @ np.asarray(t["mix"], np.float32)
     r, c, s = box
     m = np.zeros_like(al, bool)
     m[r + s // 6 : r + s * 5 // 6, c + s // 6 : c + s * 5 // 6] = True
+    if t["smooth"]:
+        w = ndimage.gaussian_filter(al, 1.6)
+        b = ndimage.gaussian_filter(lum * al, 1.6) / np.maximum(w, 1e-4)
+        lum = np.where(al > 0.5, b + (1 - t["smooth"]) * (lum - b), lum)
+    if t["flat"] != 1:
+        w = ndimage.gaussian_filter(al, 10)
+        b = ndimage.gaussian_filter(lum * al, 10) / np.maximum(w, 1e-4)
+        lum = lum + (t["flat"] - 1) * (b - np.median(b[m & (al > 0.95)]))
     v = lum[m & (al > 0.95)]
     lo, mid, hi = np.percentile(v, [4, 50, 96])
+    a0, k = t["lo"], t["k"]
     x = (lum - lo) / max(hi - lo, 1e-3)
-    y = np.where(x >= 0, 0.17 + 0.64 * x, 0.17 * np.exp(0.64 * np.minimum(x, 0) / 0.17))
-    ym = 0.17 + 0.64 * (mid - lo) / max(hi - lo, 1e-3)
-    y = np.clip(y, 1e-4, None) ** (np.log(0.52) / np.log(np.clip(ym, 0.05, 0.95)))
+    y = np.where(x >= 0, a0 + k * x, a0 * np.exp(k * np.minimum(x, 0) / a0))
+    ym = a0 + k * (mid - lo) / max(hi - lo, 1e-3)
+    y = np.clip(y, 1e-4, None) ** (np.log(t["mid"]) / np.log(np.clip(ym, 0.05, 0.95)))
     y = np.where(y > 0.8, 0.8 + 0.15 * np.tanh((y - 0.8) / 0.15), y)
+    if t["eyes"]:
+        yy, xx = np.mgrid[0 : al.shape[0], 0 : al.shape[1]].astype(np.float32)
+        d = ((xx - (c + 0.5 * s)) / (0.34 * s)) ** 2 + ((yy - (r + 0.38 * s)) / (0.12 * s)) ** 2
+        y = np.clip(y, 1e-4, 1) ** (1 - t["eyes"] * np.exp(-1.5 * d))
     return np.clip(y, 0, 1)
 
 
@@ -131,7 +152,7 @@ def portrait(cut, name):
     sc = FS / s
     ox, oy = S / 2 - (c + s / 2) * sc, FY - r * sc
     rgb, al = clean(cut)
-    lum = tone(rgb, al, FACE[name])
+    lum = tone(rgb, al, FACE[name], SOFT.get(name))
     rows = int(np.ceil((S + 8 - (oy + cut.height * sc)) / sc))
     lum, al = extend(lum, al, rows)
     src = Image.fromarray((np.dstack([lum, al]) * 255).astype(np.uint8), "LA")
@@ -157,7 +178,7 @@ if __name__ == "__main__":
     from rembg import new_session, remove
 
     session = new_session("isnet-general-use")
-    for name in FACE:
+    for name in [a for a in sys.argv[1:] if a in FACE] or list(FACE):
         cut = remove(Image.open(ROOT / "original" / f"{name}.jpg").convert("RGB"), session=session)
         out = ROOT / f"{name}.jpg"
         portrait(cut, name).save(out, quality=92)
