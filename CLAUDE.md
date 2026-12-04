@@ -25,7 +25,8 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
   förlängs kroppen inne i övertoningen. Omgjort 2026-12-04 på Johans begäran ("lite ojämna").
   Bari har en mjukare ton (`SOFT`: mer rött i gråskalan, lägre kontrast, ljusare skuggor och ljusare runt ögonen; samma
   bakgrund som de andra), beslut 2026-12-04, Johan: han såg "lite evil" ut. Namn efter skriptet gör bara de porträtten
-  (`python3 scripts/portraits_bw.py bari`).
+  (`python3 scripts/portraits_bw.py bari`). Alla fyra gjorda ljusare 2026-12-04 kväll (Johan: "lite för mörkt"; ljusare
+  skuggor och mellantoner i `TONE`, övertoningen `FADE` börjar längre ned), med samma bakgrund som förut.
   `src/assets/*.webp`: samma porträtt i 520 px för sidan (genereras av `scripts/portraits.py`). Kör båda och sedan
   `scripts/profiles.py` om ett foto byts. `src/assets/azure.png`: Azure-loggan i färg (128 px).
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
