@@ -72,14 +72,23 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   plan i perspektiv, lutat så att det stiger åt höger, där höjden kommer från brus som rullar mot betraktaren. Topparna och
   rutorna nära glöden blir bärnstensfärgade, enstaka rutor röda, och var tolfte sekund sveper en ljusare våg genom fältet.
   Landskapet reser sig ur mörkret när sidan laddas, följer musen lite och är svagare nere till vänster där texten står.
-  Bakom landskapet svävar **datastoft** (beslut 2026-12-04, i stilen med stjärnorna hos modulai men inte en kopia): små
-  kvadratiska ljuspunkter som tänds en i taget, glimmar och stiger sakta i olika djup, och några få starkare punkter med ett
-  mjukt sken. Svagare nära glöden och nedåt.
-  Ritas bara när hero syns och fliken är aktiv (högst 30 bilder/s, glesare rutnät om enheten inte klarar 16 bilder/s).
+  Bakom landskapet ligger en **rutnätshimmel** (beslut 2026-12-04, Johan: "mer kongruent med det till höger"; ersätter
+  datastoftet med lösa prickar som liknade stjärnorna hos modulai): ett glest rutnät av samma små kvadrater som landskapet,
+  med raderna i samma lutning, där ljuset följer ett långsamt drivande brus som moln av data. Enstaka punkter tänds och
+  slocknar (bärnsten nära glöden) och korta datapaket löper längs raderna. Starkare åt höger mot glöden, svagare nedåt.
+  Samma landskap och himmel finns i **sidfoten** (`.fland`, lägre, bakom den stora loggan) och reser sig när sidfoten
+  syns första gången, med en glöd nere till höger (`.fglow`). Koden är en funktion, `scape(canvas, foot)`.
+  Ritas bara när hero (eller sidfoten) syns och fliken är aktiv (högst 30 bilder/s, glesare rutnät om enheten inte klarar 16 bilder/s).
   Med `prefers-reduced-motion` ritas en stillbild; utan JS syns bara glöden.
   Glöden (`.hglow`, röd och bärnsten) tonas och växer fram när sidan laddas (`glowIn`: från 0 till full täckning och från 35 % storlek,
   2,4 s easeOutExpo, bärnstenen 0,35 s efter den röda; beslut 2026-12-03, Johan) och driver sedan långsamt (`drift`). Ingen animering med `prefers-reduced-motion`.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort: AI och språkmodeller, Data och integration, Systemutveckling, Plattform och DevOps.
+  Korten (beslut 2026-12-04, inspirerat av modulai.io/offering men egna färger och motiv) ligger 2 × 2 (en kolumn under 760 px)
+  och har ett kornigt färgsken från högerkanten som zoomas in när kortet syns (`.sg`, 2,2 s, 120 ms mellan korten). Fyra
+  himlakroppar: AI = förmörkelse (mörk kärna, ring av eld), data = sol, systemutveckling = röd glöd, plattform = grå planet
+  med bärnstensring. Färgstoppen står i `SG`, kortens bakgrund i `--s1`–`--s4` per läge och skenets styrka i `--sgo`
+  (svagare i mörkt läge). Skenen ritas i canvas (brus i övergångarna) när besökaren närmar sig Tjänster. Överst roller,
+  sedan rubrik, och längst ned text och "Gjort för" (mörkare röd `--sred` så att det klarar AA på de ljusa korten).
   Tjänsten heter "Plattform och DevOps", inte "Plattform och drift" (beslut 2026-12-03): vi driftar som konsulter i kundens team,
   men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;

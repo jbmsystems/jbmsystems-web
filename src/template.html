@@ -43,12 +43,12 @@
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 :root{--dot:#e5352b;--dkred:#f25a4f;--dk:#000;--dkpanel:#141413;--dkline:#2a2a27;--dkink:#f0efeb;--dkmute:#a3a29c;--r:12px;
-  color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f}}
-:root[data-theme=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f}
-body[data-mode=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22}
-body[data-mode=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f}
+  color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22;--s1:#f7dccb;--s2:#f2e8db;--s3:#e9e7e2;--s4:#fdfcfa;--sgo:1;--sred:#a3221b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f;--s1:#1f1411;--s2:#1c1713;--s3:#1a1918;--s4:#141413;--sgo:.62;--sred:#f25a4f}}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22;--s1:#f7dccb;--s2:#f2e8db;--s3:#e9e7e2;--s4:#fdfcfa;--sgo:1;--sred:#a3221b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f;--s1:#1f1411;--s2:#1c1713;--s3:#1a1918;--s4:#141413;--sgo:.62;--sred:#f25a4f}
+body[data-mode=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22;--s1:#f7dccb;--s2:#f2e8db;--s3:#e9e7e2;--s4:#fdfcfa;--sgo:1;--sred:#a3221b}
+body[data-mode=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f;--s1:#1f1411;--s2:#1c1713;--s3:#1a1918;--s4:#141413;--sgo:.62;--sred:#f25a4f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 @media(max-width:900px){html{scroll-padding-top:72px}}
@@ -169,12 +169,19 @@ footer.dark{border:0}
 
 
 /* tjänster */
-.svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.svc article{grid-column:span 3;display:flex;flex-direction:column;gap:clamp(24px,2.6vw,40px);transition:background-color .3s ease}
-.svc article:hover{background:var(--panel2)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.svc article{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(420px,34vw,500px);background:var(--sb)}
+.svc article>div:not(.sg){max-width:min(100%,46ch)}
+.svc article:nth-child(1){--sb:var(--s1)}.svc article:nth-child(2){--sb:var(--s2)}.svc article:nth-child(3){--sb:var(--s3)}.svc article:nth-child(4){--sb:var(--s4)}
+.sg{position:absolute;z-index:-1;right:0;top:var(--sgy,50%);width:var(--sgr,58%);aspect-ratio:1/2;translate:0 -50%;transform-origin:100% 50%;opacity:var(--sgo);pointer-events:none;
+  animation:sgIn 2.2s cubic-bezier(.075,.82,.165,1) backwards;animation-delay:calc(.15s + var(--i,0)*120ms);transition:scale 1.2s cubic-bezier(.075,.82,.165,1)}
+.sg canvas{display:block;width:100%;height:100%}
+.svc article:hover .sg{scale:1.07}
+@keyframes sgIn{from{opacity:0;scale:.25}}
 .svc h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
-.role{margin-top:10px;font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.svc p{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.55;max-width:52ch}
+.role{font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.svc p{color:var(--ink);font-size:15px;line-height:1.55;max-width:52ch}
+.svc .done{color:var(--mute)}.svc .done b{color:var(--sred)}
 .done{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:500 12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--grey)}
 .done b{font-weight:500;color:var(--red)}
 
@@ -318,14 +325,21 @@ footer.dark{border:0}
 .bdone p{color:#c9c8c2;font-size:15px;max-width:60ch}
 
 /* sidfot */
-footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
+footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
+.fgrid,.legal{position:relative;z-index:1}
+.fland{position:relative;margin-top:clamp(32px,5vw,64px)}
+.fland canvas{position:absolute;left:50%;translate:-50% 0;width:100vw;top:-160px;height:calc(100% + 210px);pointer-events:none;display:block}
+.fglow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fglow i{position:absolute;border-radius:50%;animation:drift 44s ease-in-out infinite alternate}
+.fglow i:nth-child(1){width:min(70vmax,920px);aspect-ratio:1;right:-16%;bottom:-58%;background:radial-gradient(closest-side,rgba(229,53,43,.44),rgba(229,53,43,.12) 55%,rgba(229,53,43,0))}
+.fglow i:nth-child(2){width:min(44vmax,560px);aspect-ratio:1;right:4%;bottom:-40%;background:radial-gradient(closest-side,rgba(255,170,90,.26),rgba(255,170,90,0));animation-duration:56s;animation-direction:alternate-reverse}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 .fgrid h3{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dkmute);margin-bottom:16px}
 .fgrid a{display:block;text-decoration:none;padding:5px 0;font-size:16px}
 .fgrid a:hover{color:var(--dot)}
 .fgrid a.logo{font-size:28px;padding:0}.fgrid a.logo:hover{color:inherit}
 .fgrid p{color:var(--dkmute);font-size:14px;margin-top:12px;max-width:34ch}
-.mark{font-weight:600;font-size:clamp(72px,13vw,190px);line-height:1;padding-bottom:.1em;letter-spacing:-.07em;margin-top:clamp(32px,5vw,64px);user-select:none;white-space:nowrap}
+.mark{position:relative;font-weight:600;font-size:clamp(72px,13vw,190px);line-height:1;padding-bottom:.1em;letter-spacing:-.07em;user-select:none;white-space:nowrap}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px;padding-top:18px;border-top:1px solid var(--dkline);font-size:13px;color:var(--dkmute)}
 
 @media(max-width:1000px){
@@ -333,7 +347,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
   .book{grid-template-columns:minmax(0,1fr)}.bside{border-right:0;border-bottom:1px solid #2c2c29}.bpick{margin-top:6px}
   .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1 / -1}
 }
-@media(max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta{grid-template-columns:minmax(0,1fr)}.fhead p{max-width:60ch}}
+@media(max-width:1100px){.svc article{min-height:clamp(460px,56vw,560px)}.sg{--sgr:72%}.svc article>div:not(.sg){max-width:none}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta{grid-template-columns:minmax(0,1fr)}.fhead p{max-width:60ch}}
 @media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}
   /* Liggande teamkort: porträtt 88 px bredvid namn och roll */
   .person{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-items:start}
@@ -343,7 +357,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
   .cref dl div{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0}
   .more li{grid-template-columns:minmax(0,1fr);gap:4px}
   .more .wm{white-space:normal}
-  .svc article{grid-column:1 / -1}
+  .svc{grid-template-columns:minmax(0,1fr)}.svc article{min-height:480px}.sg{--sgr:58%;--sgy:36%}
   .ways{grid-template-columns:minmax(0,1fr)}
   .bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
   .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -361,8 +375,8 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 .rv,.rv *{animation-play-state:paused}
 .rv.in,.rv.in *{animation-play-state:running}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media print{.rw>span,.rc,.rb{animation:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hglow i{animation:none}.rw>span,.rc,.rb{animation:none}.pfold,.pill,.mtog i::before,.mtog i::after{transition:none!important}}
+@media print{.rw>span,.rc,.rb,.sg{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hglow i,.fglow i{animation:none}.rw>span,.rc,.rb,.sg{animation:none}.pfold,.pill,.mtog i::before,.mtog i::after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -520,6 +534,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
 </main>
 
 <footer class="dark">
+  <div class="fglow" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="#top" aria-label="JBM Systems">{{LOGO}}</a><p data-t="fd">AI, data och system från fyra utvecklare i Stockholm.</p></div>
@@ -527,7 +542,7 @@ footer{margin:0;border-radius:0;padding-block:clamp(48px,6vw,80px) 28px}
       <div><h3 data-t="f2">Bolaget</h3><a href="#teamet" data-t="n3">Teamet</a><a href="#referenser" data-t="n2">Referenser</a><a href="#anlita" data-t="n4">Anlita oss</a></div>
       <div><h3 data-t="f3">Kontakt</h3><a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a><a href="#kontakt" data-t="fb">Boka introsamtal</a></div>
     </div>
-    <div class="mark" aria-hidden="true">{{LOGO}}</div>
+    <div class="fland"><canvas aria-hidden="true"></canvas><div class="mark" aria-hidden="true">{{LOGO}}</div></div>
     <div class="legal"><span data-t="lg">JBM Systems AB · Org.nr 559394-4274 · Stockholm</span><span>© 2026</span></div>
   </div>
 </footer>
@@ -574,6 +589,28 @@ const SV={};
 document.querySelectorAll('[data-t]').forEach(el=>{if(!(el.dataset.t in SV))SV[el.dataset.t]=el.textContent});
 
 // Tjänster: t = område, r = roller som avrop brukar skrivas med, d = en mening, g = vilka beställare vi har gjort det för (ur referenserna).
+/* Tjänstekorten: ett kornigt färgsken från högerkanten (inspirerat av modulai.io/offering, egna färger) som zoomas in
+   när kortet syns. Ritas en gång per kort i en canvas när besökaren närmar sig Tjänster. SG = färgstopp från mitten och
+   utåt: [läge, färg, täckning]. Fyra himlakroppar: AI är en förmörkelse (mörk kärna med en ring av eld), data en sol,
+   systemutveckling en röd glöd och plattform en grå planet med bärnstensring. */
+const SG=[
+ [[0,'#4a120c',1],[.2,'#6e1a12',1],[.36,'#e5352b',1],[.54,'#ff8f4a',.92],[.76,'#ffc29a',.42],[1,'#ffd6bb',0]],
+ [[0,'#fff6ea',1],[.14,'#ffd6a8',1],[.32,'#ffa45e',.96],[.5,'#e5352b',.82],[.72,'#f2a185',.32],[1,'#f6c3b0',0]],
+ [[0,'#c9281f',.95],[.28,'#e5352b',.85],[.5,'#f68a62',.6],[.74,'#ffc9a6',.28],[1,'#ffe3cf',0]],
+ [[0,'#5f5650',.95],[.2,'#7d716a',.92],[.4,'#ffad6e',.94],[.6,'#ffd6b2',.5],[.8,'#ffe8d6',.18],[1,'#fff3e8',0]]
+];
+const sgC=[];let sgOn=false;
+const sgPaint=(i,w)=>{if(sgC[i])return sgC[i];
+  const h=w*2,c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d'),im=g.createImageData(w,h),d=new Uint32Array(im.data.buffer),N=1024,lut=new Uint32Array(N+1);
+  const st=SG[i].map(([q,col,a])=>[q,parseInt(col.slice(1,3),16),parseInt(col.slice(3,5),16),parseInt(col.slice(5,7),16),a]);
+  for(let k=0;k<=N;k++){const t=k/N;let j=0;while(j<st.length-2&&t>st[j+1][0])j++;const A=st[j],B=st[j+1],u=Math.min(1,Math.max(0,(t-A[0])/(B[0]-A[0])));
+    lut[k]=(((A[4]+(B[4]-A[4])*u)*255|0)<<24|((A[3]+(B[3]-A[3])*u)|0)<<16|((A[2]+(B[2]-A[2])*u)|0)<<8|((A[1]+(B[1]-A[1])*u)|0))>>>0}
+  for(let y=0,k=0;y<h;y++)for(let x=0;x<w;x++,k++){let t=Math.hypot(x-w,y-w)/w+(Math.random()+Math.random()-1)*.08;d[k]=lut[(t<0?0:t>1?1:t)*N|0]}
+  g.putImageData(im,0,0);return sgC[i]=c};
+// Ett kort per bild, så att ritandet inte blir en lång paus.
+const sgFill=()=>{if(!sgOn)return;const els=[...document.querySelectorAll('.sg')];let i=0;
+  const next=()=>{const el=els[i];if(!el)return;if(!el.firstChild)el.append(sgPaint(i,Math.round(Math.min(720,Math.max(240,el.clientWidth*Math.min(devicePixelRatio||1,2))))));i++;requestAnimationFrame(next)};next()};
 const svc=[
  {t:["AI och språkmodeller","AI and language models"],r:["AI-ingenjör","AI engineer"],d:["AI-sök i egna dokument, säkra AI-chattar och tolkning av dokument till strukturerad data. Oftast i Azure, med automatisk utvärdering av svarens kvalitet.","AI search over your own documents, secure AI chat and turning documents into structured data. Mostly on Azure, with automated evaluation of answer quality."],g:["statlig myndighet, a-kassa, försäkringsbolag, grossist","government agency, unemployment fund, insurer, wholesaler"]},
  {t:["Data och integration","Data and integration"],r:["Dataingenjör, ETL- och BI-utvecklare, integrationsutvecklare","Data engineer, ETL and BI developer, integration developer"],d:["Integrationer och dataflöden mellan verksamhetssystem, analysplattformar med rapporter i Power BI och anonymisering av känsliga data.","Integrations and data flows between business systems, analytics platforms with Power BI reporting and anonymisation of sensitive data."],g:["bank, försäkringsbolag, a-kassa, idrottsförbund","bank, insurer, unemployment fund, sports federation"]},
@@ -625,7 +662,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const render=()=>{
   document.getElementById('band').innerHTML=lrow(BAND);
-  document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><div class="body"><h3>${s.t[L]}</h3><div class="role">${L?'Roles':'Offereras som'}: ${s.r[L]}</div><p>${s.d[L]}</p><div class="done">${L?'Delivered for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');
+  document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><div class="sg" aria-hidden="true"></div><div><div class="role">${L?'Roles':'Offereras som'}: ${s.r[L]}</div><h3>${s.t[L]}</h3></div><div><p>${s.d[L]}</p><div class="done">${L?'Delivered for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');sgFill();
   const lab=L?['Client','Consultant','Period','Outcome','Technology']:['Beställare','Konsult','Period','Resultat','Teknik'];
   document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="ctext"><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm out" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${cap(since(c.per))}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
   document.getElementById('more').innerHTML=more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="wm">${c.w} · ${since(c.m)}</span></li>`).join('');
@@ -798,12 +835,10 @@ cb.addEventListener('click',async()=>{
 /* Hero-bakgrund: ett datalandskap. Ett rutnät av små kvadrater (som pricken i loggan) på ett plan i perspektiv, där
    höjden kommer från brus som rör sig mot betraktaren, så att vågor rullar fram genom fältet. Topparna blir varma och
    enstaka rutor röda. Landskapet reser sig ur mörkret när sidan laddas och följer musen lite. Svagare nere till vänster där
-   texten står. Bakom landskapet svävar datastoft: små kvadratiska ljuspunkter som tänds en i taget, glimmar och stiger
-   långsamt uppåt i olika djup, och några få starkare punkter med ett mjukt sken. Körs bara när hero syns och fliken är aktiv, i högst
-   30 bilder/s. Med reducerad rörelse ritas en stillbild. */
+   texten står. Himlen bakom är ett glest rutnät av samma kvadrater i samma lutning, där ljuset driver som moln av data,
+   enstaka punkter tänds och korta datapaket löper längs raderna. Samma landskap används i sidfoten. Körs bara när
+   det syns och fliken är aktiv, i högst 30 bilder/s. Med reducerad rörelse ritas en stillbild. */
 (()=>{
-  const cv=document.querySelector('.hgrid');if(!cv||!cv.getContext)return;
-  const cx=cv.getContext('2d'),hero=cv.parentElement;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const P=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
   const GX=[1,-1,1,-1,1,-1,0,0],GY=[1,1,-1,-1,0,0,1,-1],fd=t=>t*t*t*(t*(t*6-15)+10);
@@ -812,35 +847,55 @@ cb.addEventListener('click',async()=>{
     const a=gr(P[P[xi]+yi],xf,yf),b=gr(P[P[xi+1]+yi],xf-1,yf),c=gr(P[P[xi]+yi+1],xf,yf-1),d=gr(P[P[xi+1]+yi+1],xf-1,yf-1);
     const l=a+(b-a)*u,r=c+(d-c)*u;return l+(r-l)*v};
   const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-  const Z0=1.25,Z1=11;
-  let W=0,H=0,G=new Float32Array(0),ST=new Float32Array(0),BR=new Float32Array(0),t0=0,raf=0,last=0,shown=true,mx=0,tx=0,ema=33,lite=false;
   const spr=document.createElement('canvas');spr.width=spr.height=64;
   {const g=spr.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,250,244,.95)');r.addColorStop(.1,'rgba(255,242,230,.5)');
    r.addColorStop(.35,'rgba(255,226,206,.12)');r.addColorStop(1,'rgba(255,226,206,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}
+  const Z0=1.25,Z1=11;
+  // foot = samma landskap i sidfoten, lägre och bakom den stora loggan. Det reser sig när sidfoten syns första gången.
+  const scape=(cv,foot)=>{if(!cv||!cv.getContext)return;
+  const cx=cv.getContext('2d'),host=foot?cv.closest('footer'):cv.parentElement;
+  let W=0,H=0,G=new Float32Array(0),LX=new Float32Array(0),LY=new Float32Array(0),LM=new Float32Array(0),LN=new Uint8Array(0),NL=0,gx=0,gy=0,r0=0,sp=22,sf=()=>0,t0=performance.now(),raf=0,last=0,shown=!foot,woke=!foot,mx=0,tx=0,ema=33,lite=false;
+  const hs=n=>{n=Math.imul(n^n>>>16,0x45d9f3b);n=Math.imul(n^n>>>16,0x45d9f3b);return(n^n>>>16)>>>0};
+  const TW=new Float32Array(foot?150:270);{const R=Math.random;for(let k=0;k<TW.length;k+=3){TW[k]=.25+R()*.55;TW[k+1]=R()*6.28;TW[k+2]=R()<.07?.95:.25+R()*.5}}
   const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/Math.max(1,r.width*r.height)));
     if(Math.round(r.width)===W&&Math.abs(r.height-H)<2&&G.length)return;
     W=r.width;H=r.height;cv.width=W*dpr|0;cv.height=H*dpr|0;cx.setTransform(dpr,0,0,dpr,0,0);
-    const q=lite?.75:1,nx=(W<700?66:136)*q|0,nz=(W<700?52:78)*q|0;G=new Float32Array(nx*nz*3);let k=0;
+    const mob=W<700,q=lite?.75:1,nx=(mob?66:136)*q|0,nz=(mob?52:78)*q|0;G=new Float32Array(nx*nz*3);let k=0;
     for(let j=nz-1;j>=0;j--)for(let i=0;i<nx;i++){G[k++]=(i/(nx-1)-.5)*7;G[k++]=Z0+(Z1-Z0)*j/(nz-1);G[k++]=Math.random()}
-    const R=Math.random,ns=Math.round(W*H/(W<700?1700:2100)),nb=W<700?4:9;ST=new Float32Array(ns*7);BR=new Float32Array(nb*7);k=0;
-    for(let i=0;i<ns;i++){ST[k++]=R()*W;ST[k++]=R()*H;ST[k++]=.8+R()**3*1.3;ST[k++]=.12+R()**2*.7;ST[k++]=.4+R()*1.8;ST[k++]=R()*6.28;ST[k++]=.25+R()*.75}
-    k=0;for(let i=0;i<nb;i++){BR[k++]=(i+.15+R()*.7)/nb*W;BR[k++]=H*(.06+R()*.5);BR[k++]=16+R()*20;BR[k++]=.45+R()*.4;BR[k++]=.25+R()*.5;BR[k++]=R()*6.28;BR[k++]=.4+R()*.6}};
+    // Himlen är ett glest rutnät av samma små kvadrater som landskapet, med raderna i samma lutning. Ljuset i rutnätet
+    // följer ett långsamt drivande brus (som moln av data), starkare åt höger mot glöden och svagare där texten står.
+    r0=foot?(mob?-.06:-.16):(mob?-.12:-.3);gx=W*(foot?(mob?.7:.8):(mob?.55:.78));gy=H*(foot?.9:(mob?.28:.42));sp=mob?18:22;
+    sf=foot?(x,y)=>sm(0,H*.3,y)*sm(H,H*.7,y):(x,y)=>sm(H*.96,H*.5,y);
+    const c=Math.cos(r0),s=Math.sin(r0),n=Math.ceil(Math.hypot(W,H)/2/sp)+1,X=[],Y=[],M=[],Nr=[];
+    for(let v=-n;v<=n;v++)for(let u=-n;u<=n;u++){const x=W/2+u*sp*c-v*sp*s,y=H/2+u*sp*s+v*sp*c;if(x<-24||x>W+24||y<-4||y>H+4)continue;
+      const m=sf(x,y)*(.3+.7*sm(foot?0:-W*.1,W*.85,x));if(m<.02)continue;
+      X.push(x);Y.push(y);M.push(m);Nr.push(Math.hypot(x-gx,(y-gy)*1.3)<W*(mob?.55:.36)?1:0)}
+    LX=Float32Array.from(X);LY=Float32Array.from(Y);LM=Float32Array.from(M);LN=Uint8Array.from(Nr);NL=LX.length};
   const W1=[],W2=[],W3=[];
   const draw=now=>{const t=still?6:(now-t0)/1000;cx.clearRect(0,0,W,H);
     mx+=(tx-mx)*.05;
     const rise=still?1:1-Math.pow(1-Math.min(1,Math.max(0,(t-.15)/2.4)),3);
-    const mob=W<700,f=Math.max(W*.62,H*.6),hz=H*(mob?.3:.38),vx=W*(mob?.55:.64)+mx*W*.035,cam=mob?1.3:1.25,fl=t*.3;
-    const zs=Z1+1-((t*1.7)%(Z1+9)),ro=(mob?-.12:-.3)+Math.sin(t*.21)*.025,rc=Math.cos(ro),rs=Math.sin(ro),gx=W*(mob?.55:.78),gy=H*(mob?.28:.42);
-    // Datastoft: tänds en i taget, glimmar, stiger sakta och vajar lite i sidled; närmare punkter rör sig mer och följer musen.
-    const sx0=(x,d,ph)=>x+Math.sin(t*.15+ph)*10*d+mx*14*d,sy0=(y,d)=>{y=(y-t*5*d)%H;return y<0?y+H:y},sf=(x,y)=>sm(H*.96,H*.45,y)*Math.min(1,Math.hypot(x-gx,y-gy)/(W*(mob?.5:.3)));
-    cx.fillStyle='#f0efeb';
-    for(let k=0;k<ST.length;k+=7){const ph=ST[k+5],x=sx0(ST[k],ST[k+6],ph),y=sy0(ST[k+1],ST[k+6]);
-      const on=still?1:sm(.3+ph*.28,.8+ph*.28,t),a=ST[k+3]*(.5+.5*Math.sin(t*ST[k+4]+ph))*on*sf(x,y);if(a<.015)continue;
-      const z=ST[k+2];cx.globalAlpha=a;cx.fillRect(x-z/2,y-z/2,z,z)}
-    for(let k=0;k<BR.length;k+=7){const ph=BR[k+5],x=sx0(BR[k],BR[k+6],ph),y=sy0(BR[k+1],BR[k+6]*.5);
-      const on=still?1:sm(.6+ph*.2,1.4+ph*.2,t),p=.6+.4*Math.sin(t*BR[k+4]+ph),f2=on*sf(x,y);if(f2<.02)continue;
-      const g=BR[k+2]*(.85+.3*p);cx.globalAlpha=BR[k+3]*p*f2;cx.drawImage(spr,x-g/2,y-g/2,g,g);
-      cx.globalAlpha=.9*f2;cx.fillRect(x-1,y-1,2,2)}
+    const mob=W<700,fl=t*.3,zs=Z1+1-((t*1.7)%(Z1+9));
+    const f=foot?Math.max(W*.5,H*1.15):Math.max(W*.62,H*.6),hz=H*(foot?(mob?.3:.2):(mob?.3:.38)),vx=W*(foot?(mob?.5:.6):(mob?.55:.64))+mx*W*.035,cam=foot?1.2:(mob?1.3:1.25);
+    const ro=(foot?(mob?-.06:-.16):(mob?-.12:-.3))+Math.sin(t*.21)*.025,rc=Math.cos(ro),rs=Math.sin(ro);
+    // Punkter i rutnätet tänds och slocknar en i taget (glödnära i bärnsten), och korta datapaket löper längs raderna.
+    const ox=mx*10,mob2=mob;
+    const D1=W1,D2=W2;D1.length=D2.length=0;
+    for(let i=0;i<NL;i++){const x=LX[i]+ox,y=LY[i],nn=noise(x*.0042+t*.035,y*.0065-t*.018)*1.25+noise(x*.011-t*.05,y*.013+t*.02)*.45;
+      const cl=nn>0?nn:0,a=LM[i]*(.03+cl*(mob?.5:.6))*rise;if(a<.012)continue;const z=mob?1+cl*.9:1.2+cl*1.4;(LN[i]?D2:D1).push(x-z/2,y-z/2,z,a)}
+    cx.fillStyle='#f0efeb';for(let i=0;i<D1.length;i+=4){cx.globalAlpha=Math.min(1,D1[i+3]);cx.fillRect(D1[i],D1[i+1],D1[i+2],D1[i+2])}
+    cx.fillStyle='#ffb37a';for(let i=0;i<D2.length;i+=4){cx.globalAlpha=Math.min(1,D2[i+3]);cx.fillRect(D2[i],D2[i+1],D2[i+2],D2[i+2])}
+    for(let k=0,j=0;k<TW.length;k+=3,j++){const q=t*TW[k]+TW[k+1],s0=Math.sin(q);if(s0<=0)continue;
+      const id=hs(j*7919+Math.floor(q/6.2832)*104729+1)%NL,x=LX[id]+ox,y=LY[id],b=TW[k+2];
+      const a=s0*s0*b*sf(x,y)*(still?1:sm(.3,1.3,t-(j%9)*.12));if(a<.02)continue;
+      const near=1-Math.hypot(x-gx,(y-gy)*1.3)/(W*(mob2?.9:.5)),z=b>.9?2.6:1.8;
+      cx.fillStyle=near>.3||hs(id)%9===0?'#ffb37a':'#f0efeb';cx.globalAlpha=a;cx.fillRect(x-z/2,y-z/2,z,z);
+      if(b>.9){cx.globalAlpha=a*.5;cx.drawImage(spr,x-9,y-9,18,18)}}
+    {const c=Math.cos(r0),s=Math.sin(r0);
+     for(let j=0;j<(mob2?2:4);j++){const P=6+j*1.7,e=t+j*2.3,cy=Math.floor(e/P),hd=(e-cy*P)*8,h=hs(cy*31+j*977+5),L=5+h%6;if(hd>L+6)continue;
+      const id=h%NL,x0=LX[id]+ox,y0=LY[id],f0=Math.floor(hd);
+      for(let i=Math.max(0,f0-5);i<=Math.min(L,f0);i++){const x=x0+i*sp*c,y=y0+i*sp*s,a=(1-(hd-i)/6)*sf(x,y)*.85;if(a<.03)continue;
+        cx.fillStyle=i===f0?'#ffb37a':'#f0efeb';cx.globalAlpha=a;cx.fillRect(x-1,y-1,2,2)}}}
     W1.length=W2.length=W3.length=0;
     for(let k=0;k<G.length;k+=3){const x=G[k],z=G[k+1];
       const zr=z-(1-rise)*6;if(zr<Z0*.9)continue;
@@ -848,27 +903,30 @@ cb.addEventListener('click',async()=>{
       const y=n*(mob?1.6:1.45)*rise;
       const py=(cam-y)*f/z,px=x*f/z,sx=vx+px*rc-py*rs,sy=hz+px*rs+py*rc;
       if(sx<-4||sx>W+4||sy<-4||sy>H+4)continue;
-      const fog=sm(Z1,Z1*.5,z)*sm(Z0,Z0+.9,z)*sm(H,H*.84,sy);
-      const m=Math.min(1,Math.max(.06,mob?(1-sy/H)*1.9-.6+sx/W*.3:sx/W*1.5+(1-sy/H)*.6-.5));
+      const fog=sm(Z1,Z1*.5,z)*sm(Z0,Z0+.9,z)*sm(H,H*(foot?.7:.84),sy);
+      const m=Math.min(1,Math.max(.06,foot?sx/W*1.1+.05:mob?(1-sy/H)*1.9-.6+sx/W*.3:sx/W*1.5+(1-sy/H)*.6-.5));
       const q=(z-zs)/.5,sc=Math.exp(-q*q);
       const h=Math.min(1,Math.max(0,y*.95+.42+sc*.4));
       const a=fog*m*(.22+h*.9)*(1.25+sc*.9)*rise*(lite?1.35:1);if(a<.02)continue;
       const z2=Math.min(mob?2.6:3.6,Math.max(.9,((mob?4.6:6)/z)*(.7+h*.6)*(lite?1.2:1)));
       const L0=sx-z2/2,L1=sy-z2/2,L3=Math.min(1,a);
-      const wm=1-Math.hypot(sx-gx,(sy-gy)*1.3)/(mob?W*.9:W*.45);
+      const wm=1-Math.hypot(sx-gx,(sy-gy)*1.3)/(mob?W*.9:W*(foot?.32:.45));
       if((G[k+2]>.993&&h>.62)||(sc>.8&&G[k+2]>.82)||(wm>.55&&h>.88))W3.push(L0,L1,z2,L3);else if(h>.8||wm>.3||sc>.5)W2.push(L0,L1,z2,L3);else W1.push(L0,L1,z2,L3)}
     const paint=(L,c,g)=>{cx.fillStyle=c;for(let i=0;i<L.length;i+=4){cx.globalAlpha=Math.min(1,L[i+3]*g);cx.fillRect(L[i],L[i+1],L[i+2],L[i+2])}};
     paint(W1,'#f0efeb',.9);paint(W2,'#ffb37a',1);paint(W3,'#e5352b',1.6);cx.globalAlpha=1};
   // Klarar enheten inte 20 bilder/s ritas ett glesare rutnät.
   const loop=now=>{raf=0;if(!shown||document.hidden)return;raf=requestAnimationFrame(loop);const dt=now-last;if(dt<33)return;
     if(last&&now-t0>3e3&&dt<200){ema=ema*.9+dt*.1;if(ema>60&&!lite){lite=true;W=0;size()}}last=now;draw(now)};
-  const go=()=>{if(!raf&&!still&&shown&&!document.hidden)raf=requestAnimationFrame(loop)};
-  size();t0=performance.now();
+  const go=()=>{if(!raf&&!still&&shown&&!document.hidden){last=0;raf=requestAnimationFrame(loop)}};
+  size();
   if(still)draw(t0);else go();
   addEventListener('resize',()=>{size();if(still)draw(performance.now())},{passive:true});
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tx=e.clientX/innerWidth*2-1},{passive:true});
   document.addEventListener('visibilitychange',go);
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{shown=es[0].isIntersecting;go()}).observe(hero);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{shown=es[0].isIntersecting;if(shown&&!woke){woke=true;t0=performance.now()}go()}).observe(host);
+  else if(foot){shown=true;go()}};
+  scape(document.querySelector('.hgrid'),false);
+  scape(document.querySelector('.fland canvas'),true);
 })();
 renderBook();
 let start='sv';
@@ -876,6 +934,8 @@ try{start=localStorage.getItem('jbm-lang')||'sv'}catch(e){}
 if(location.hash==='#en')start='en';
 booted=true;
 setLang(start);
+// Färgskenen i tjänstekorten ritas först när besökaren närmar sig Tjänster.
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();sgOn=true;sgFill()}},{rootMargin:'800px 0px'});io.observe(document.getElementById('tjanster'))}else{sgOn=true;sgFill()}
 /* Cal.com: fyll i er länk (t.ex. 'jbmsystems/introsamtal') så ersätts formuläret av riktig bokning mot er kalender. Tomt = mejlförfrågan.
    Cal.com laddas först när besökaren närmar sig Kontakt (eller kommer till #kontakt direkt), så att ingen som bara läser
    sidan skickas vidare till Cal.com. Laddar den inte inom 8 s visas reservkortet. */
