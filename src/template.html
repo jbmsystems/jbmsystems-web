@@ -178,7 +178,7 @@ footer.dark{border:0}
 .sg canvas{display:block;width:100%;height:100%}
 .svc article:hover .sg{scale:1.07}
 @keyframes sgIn{from{opacity:0;scale:.25}}
-.svc h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
+.svc h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1;margin-top:clamp(12px,1.1vw,18px)}
 .role{font:500 12px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .svc p{color:var(--ink);font-size:15px;line-height:1.55;max-width:52ch}
 .svc .done{color:var(--mute)}.svc .done b{color:var(--sred)}
@@ -204,13 +204,16 @@ footer.dark{border:0}
 .cref dd{margin:0;font-size:15px;line-height:1.55;color:var(--dkink)}
 .cref .tags li{border-color:#3a3a36;color:#c9c8c2}
 .more{margin-top:clamp(40px,5vw,72px)}
-.more h3{font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.more h3{font-size:clamp(24px,2vw,30px);line-height:1.1;margin-bottom:clamp(18px,2vw,28px)}
 .more ol{list-style:none;margin:0;padding:0}
-.more li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-.more li:last-child{border-bottom:0;padding-bottom:4px}
-.more .sec{font:500 11.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.more li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,150px) minmax(0,104px);gap:24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.more li.mh{padding:0 0 10px;border-top:0}
+.more li.mh span,.more .sec,.more .per{font:500 11.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.more li.mh span:last-child,.more .per{text-align:right;font-variant-numeric:tabular-nums}
 .more .t{font-weight:500;font-size:16px;line-height:1.45}
-.more .wm{font:500 12.5px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--grey);white-space:nowrap}
+.more .who{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;color:var(--ink);min-width:0}
+.more .av{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;background:#111}
+.more .av img{display:block;width:50px;height:50px;max-width:none;margin:-8px 0 0 -10px}
 
 /* teamet */
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -347,7 +350,8 @@ footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:
   .book{grid-template-columns:minmax(0,1fr)}.bside{border-right:0;border-bottom:1px solid #2c2c29}.bpick{margin-top:6px}
   .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1 / -1}
 }
-@media(max-width:1100px){.svc article{min-height:clamp(320px,34vw,380px)}.sg{--sgr:66%}.svc article>div:not(.sg){max-width:none}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta{grid-template-columns:minmax(0,1fr)}.fhead p{max-width:60ch}}
+@media(max-width:1100px){.more li{grid-template-columns:minmax(0,1fr) minmax(0,140px) minmax(0,96px);row-gap:4px}.more li.mh span:first-child{display:none}.more .sec{grid-area:1 / 1}.more .t{grid-area:2 / 1}.more .who{grid-area:1 / 2 / 3}.more .per{grid-area:1 / 3 / 3}
+  .svc article{min-height:clamp(320px,34vw,380px)}.sg{--sgr:66%}.svc article>div:not(.sg){max-width:none}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.fakta{grid-template-columns:minmax(0,1fr)}.fhead p{max-width:60ch}}
 @media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}
   /* Liggande teamkort: porträtt 88 px bredvid namn och roll */
   .person{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-items:start}
@@ -355,8 +359,10 @@ footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:
 @media(max-width:760px){
   .case{grid-template-columns:minmax(0,1fr)}
   .cref dl div{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px;padding:10px 0}
-  .more li{grid-template-columns:minmax(0,1fr);gap:4px}
-  .more .wm{white-space:normal}
+  .more li{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0}
+  .more li.mh{display:none}.more li:nth-child(2){border-top:0;padding-top:4px}
+  .more .sec,.more .t{grid-area:auto;grid-column:1 / -1}.more .who{grid-area:auto}.more .per{grid-area:auto}
+  .more .who{font-size:14px}
   .svc{grid-template-columns:minmax(0,1fr)}.svc article{min-height:380px}.sg{--sgr:52%;--sgy:31%}
   .ways{grid-template-columns:minmax(0,1fr)}
   .bmain{grid-template-columns:minmax(0,1fr)}.bcal{border-right:0;border-bottom:1px solid #2c2c29;padding:20px}.btimes{padding:20px}.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}
@@ -612,10 +618,10 @@ const sgPaint=(i,w)=>{if(sgC[i])return sgC[i];
 const sgFill=()=>{if(!sgOn)return;const els=[...document.querySelectorAll('.sg')];let i=0;
   const next=()=>{const el=els[i];if(!el)return;if(!el.firstChild)el.append(sgPaint(i,Math.round(Math.min(720,Math.max(240,el.clientWidth*Math.min(devicePixelRatio||1,2))))));i++;requestAnimationFrame(next)};next()};
 const svc=[
- {t:["AI och språkmodeller","AI and language models"],r:["AI-ingenjör","AI engineer"],d:["AI-sök i egna dokument, säkra AI-chattar och tolkning av dokument till strukturerad data. Oftast i Azure, med automatisk utvärdering av svarens kvalitet.","AI search over your own documents, secure AI chat and turning documents into structured data. Mostly on Azure, with automated evaluation of answer quality."],g:["statlig myndighet, a-kassa, försäkringsbolag, grossist","government agency, unemployment fund, insurer, wholesaler"]},
- {t:["Data och integration","Data and integration"],r:["Dataingenjör, ETL- och BI-utvecklare, integrationsutvecklare","Data engineer, ETL and BI developer, integration developer"],d:["Integrationer och dataflöden mellan verksamhetssystem, analysplattformar med rapporter i Power BI och anonymisering av känsliga data.","Integrations and data flows between business systems, analytics platforms with Power BI reporting and anonymisation of sensitive data."],g:["bank, försäkringsbolag, a-kassa, idrottsförbund","bank, insurer, unemployment fund, sports federation"]},
- {t:["Systemutveckling","Software development"],r:["Systemutvecklare, fullstack","Software engineer, full-stack"],d:["Webbapplikationer och interna verktyg, från API till gränssnitt.","Web applications and internal tools, from API to interface."],g:["bank, försäkringsbolag","bank, insurer"]},
- {t:["Plattform och DevOps","Platform and DevOps"],r:["Plattformsingenjör, DevOps","Platform engineer, DevOps"],d:["Containrar, CI/CD och drift av interna tjänster på Kubernetes och OpenShift.","Containers, CI/CD and running internal services on Kubernetes and OpenShift."],g:["bank","bank"]}
+ {t:["AI och språkmodeller","AI and language models"],r:["AI-ingenjör","AI engineer"],d:["AI-sök i egna dokument, säkra AI-chattar och tolkning av dokument till strukturerad data. Oftast i Azure, med automatisk utvärdering av svarens kvalitet.","AI search over your own documents, secure AI chat and turning documents into structured data. Mostly on Azure, with automated evaluation of answer quality."],g:["Statlig myndighet, A-kassa, Försäkringsbolag, Grossist","Government agency, Unemployment fund, Insurer, Wholesaler"]},
+ {t:["Data och integration","Data and integration"],r:["Dataingenjör, ETL- och BI-utvecklare, integrationsutvecklare","Data engineer, ETL and BI developer, integration developer"],d:["Integrationer och dataflöden mellan verksamhetssystem, analysplattformar med rapporter i Power BI och anonymisering av känsliga data.","Integrations and data flows between business systems, analytics platforms with Power BI reporting and anonymisation of sensitive data."],g:["Bank, Försäkringsbolag, A-kassa, Idrottsförbund","Bank, Insurer, Unemployment fund, Sports federation"]},
+ {t:["Systemutveckling","Software development"],r:["Systemutvecklare, fullstack","Software engineer, full-stack"],d:["Webbapplikationer och interna verktyg, från API till gränssnitt.","Web applications and internal tools, from API to interface."],g:["Bank, Försäkringsbolag","Bank, Insurer"]},
+ {t:["Plattform och DevOps","Platform and DevOps"],r:["Plattformsingenjör, DevOps","Platform engineer, DevOps"],d:["Containrar, CI/CD och drift av interna tjänster på Kubernetes och OpenShift.","Containers, CI/CD and running internal services on Kubernetes and OpenShift."],g:["Bank","Bank"]}
 ];
 // Konsultreferenser: fyra utvalda uppdrag som referensblad. b = beställare (anonymiserad som i profilen), e = arbetsgivare,
 // per = period, res = resultat (bara där profilen säger något), s = profilens filnamn.
@@ -665,7 +671,7 @@ const render=()=>{
   document.getElementById('svc').innerHTML=svc.map((s,i)=>`<article class="panel"><div class="sg" aria-hidden="true"></div><div><div class="role">${L?'Roles':'Offereras som'}: ${s.r[L]}</div><h3>${s.t[L]}</h3></div><div><p>${s.d[L]}</p><div class="done">${L?'Delivered for':'Gjort för'}: <b>${s.g[L]}</b></div></div></article>`).join('');sgFill();
   const lab=L?['Client','Consultant','Period','Outcome','Technology']:['Beställare','Konsult','Period','Resultat','Teknik'];
   document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="ctext"><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm out" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${cap(since(c.per))}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
-  document.getElementById('more').innerHTML=more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="wm">${c.w} · ${since(c.m)}</span></li>`).join('');
+  document.getElementById('more').innerHTML=`<li class="mh" aria-hidden="true"><span>${L?'Client':'Beställare'}</span><span>${L?'Assignment':'Uppdrag'}</span><span>${L?'Consultant':'Konsult'}</span><span>Period</span></li>`+more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="who"><span class="av"><img src="${P[c.w.toLowerCase()]}" alt="" width="50" height="50" loading="lazy" decoding="async"></span>${c.w}</span><span class="per">${since(c.m)}</span></li>`).join('');
   const bg=L?'Background':'Bakgrund';
   document.getElementById('team').innerHTML=team.map(m=>`<article class="panel person"><img src="${P[m.p]}" alt="${m.n}" width="520" height="520" loading="lazy" decoding="async"><div class="pid"><h3>${m.n}</h3><div class="prole">${m.r[L]}</div><div class="yrs">${m.y[L]}<span>${m.c[L]}</span></div><div class="edu">${m.e[L]}</div></div><p class="one">${m.o[L]}</p><div class="bg">${bg}: ${m.b}</div><div class="cvs"><span class="cvb"><a class="btn sm out" href="${pdf(m.s)}" download target="_blank" rel="noopener">${DL}${L?'Profile (PDF)':'Profil (PDF)'}</a>${m.li?`<a class="btn sm out li" href="${m.li}" target="_blank" rel="noopener" title="LinkedIn" aria-label="${m.n} ${L?'on LinkedIn':'på LinkedIn'}">${LI}</a>`:''}</span></div></article>`).join('');
 };
