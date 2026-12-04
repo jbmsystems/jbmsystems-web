@@ -22,6 +22,9 @@ SOFT = mjukare ton för den som behöver det (beslut 2026-12-04, Johan: Bari så
 mörka ögonhålor i solljuset). mix = gråskala med mer rött (slätare hud, ljusare skuggor), smooth = dämpar den finaste
 detaljen (porer, stubb), flat = mindre storskalig kontrast (ögonhålor mot kinder), lo/k/mid = tonkurvan (ljusare
 skuggor, lägre kontrast, ljusare mellantoner) och eyes = lyfter skuggorna runt ögonen. Bakgrunden är densamma för alla.
+
+Ljusare 2026-12-04 kväll (Johan: "lite för mörkt"): TONE ger ljusare skuggor och mellantoner (ansiktets median runt 0,67
+i stället för 0,51) och FADE börjar längre ned, så att mer av kroppen syns. Bakgrunden är oförändrad.
 """
 import pathlib
 import sys
@@ -34,10 +37,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "src" / "assets"
 S = 600
 FACE = {"johan": (136, 167, 230), "malik": (179, 213, 154), "bari": (187, 143, 254), "sylwester": (190, 161, 292)}
 FS, FY = 204, 172
-FADE = (370, 586)
+FADE = (410, 600)
 LUM = np.array([0.2126, 0.7152, 0.0722], np.float32)
-TONE = dict(mix=LUM, smooth=0.0, flat=1.0, lo=0.17, k=0.64, mid=0.52, eyes=0.0)
-SOFT = {"bari": dict(mix=(0.55, 0.4, 0.05), smooth=0.45, flat=0.7, lo=0.25, k=0.55, mid=0.6, eyes=0.4)}
+TONE = dict(mix=LUM, smooth=0.0, flat=1.0, lo=0.24, k=0.68, mid=0.68, eyes=0.0)
+SOFT = {"bari": dict(mix=(0.55, 0.4, 0.05), smooth=0.45, flat=0.7, lo=0.31, k=0.57, mid=0.68, eyes=0.4)}
 
 
 def detect():
