@@ -17,8 +17,11 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
 - `src/404.html`: sidan som GitHub Pages visar för adresser som saknas (absoluta sökvägar). `src/static/`: `robots.txt` och
   `sitemap.xml`, kopieras som de är.
-- `src/assets/*.jpg`: porträtt (600 px, kvadratiska), källa för profil-PDF:erna. `src/assets/*.webp`: samma porträtt i 520 px
-  för sidan (genereras av `scripts/portraits.py`). `src/assets/azure.png`: Azure-loggan i färg (128 px).
+- `src/assets/*.jpg`: porträtt (600 px, kvadratiska, svartvita på mörk bakgrund), källa för profil-PDF:erna. Genereras av
+  `scripts/portraits_bw.py` från originalfotona i `src/assets/original/` (frilägger med rembg, gör svartvitt, skalar så att
+  huvudena blir lika stora och lägger dem på samma mörka bakgrund med röd/bärnstensglöd; inramningen per person står i `P`).
+  `src/assets/*.webp`: samma porträtt i 520 px för sidan (genereras av `scripts/portraits.py`). Kör båda och sedan
+  `scripts/profiles.py` om ett foto byts. `src/assets/azure.png`: Azure-loggan i färg (128 px).
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
   `src/assets/og.png`: delningsbilden 1200 × 630 (genereras av `scripts/og.py`; kör den om rubriken i hero eller loggan ändras).
 - `scripts/build.py`: bygger hela sajten till `dist/` (ignoreras av git): `index.html` med loggan som SVG-kod (`{{LOGO}}`,
@@ -83,7 +86,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   Glöden (`.hglow`, röd och bärnsten) tonas och växer fram när sidan laddas (`glowIn`: från 0 till full täckning och från 35 % storlek,
   2,4 s easeOutExpo, bärnstenen 0,35 s efter den röda; beslut 2026-12-03, Johan) och driver sedan långsamt (`drift`). Ingen animering med `prefers-reduced-motion`.
 - **Sektioner i ordning:** hero, teknikbandet (statiskt vitt band i full bredd med tolv loggor och namn), Tjänster ("Från data till drift.", fyra kort: AI och språkmodeller, Data och integration, Systemutveckling, Plattform och DevOps.
-  Korten (beslut 2026-12-04, inspirerat av modulai.io/offering men egna färger och motiv) ligger 2 × 2 (en kolumn under 760 px)
+  Korten (beslut 2026-12-04, inspirerat av modulai.io/offering men egna färger och motiv) ligger 2 × 2 (en kolumn under 760 px),
+  är låga (`min-height:clamp(300px,24vw,360px)`, lägre under 1100 och 760 px; sänkta 2026-12-04, Johan: för mycket luft)
   och har ett kornigt färgsken från högerkanten som zoomas in när kortet syns (`.sg`, 2,2 s, 120 ms mellan korten). Fyra
   himlakroppar: AI = förmörkelse (mörk kärna, ring av eld), data = sol, systemutveckling = röd glöd, plattform = grå planet
   med bärnstensring. Färgstoppen står i `SG`, kortens bakgrund i `--s1`–`--s4` per läge och skenets styrka i `--sgo`
@@ -131,8 +135,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
 - **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
-  kvadratiska; under 600 px liggande teamkort med 88 px porträtt) och i färg (beslut 2026-12-03, ersätter gråskalan med
-  färg vid hover).
+  kvadratiska; under 600 px liggande teamkort med 88 px porträtt). Svartvita, frilagda och på samma mörka bakgrund med
+  röd/bärnstensglöd, även i profil-PDF:erna (beslut 2026-12-04, Johan; ersätter färgporträtten från 2026-12-03, eftersom
+  originalfotona har helt olika bakgrunder).
 - **CV:** varje person i teamet har knappen "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar), som
   laddar ner den publika profilen (språk följer SV/EN), och bredvid den en ikonknapp till personens LinkedIn (`team.li`,
   öppnas i ny flik). Länken "Begär fullständigt CV" är borttagen (beslut 2026-12-03); att fullständiga CV lämnas på
@@ -206,5 +211,6 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 
 - Byt den gamla loggan (`jbm.` med röd punkt) där den finns kvar utanför sidan, t.ex. profilbilderna på GitHub och
   LinkedIn. Använd `brand/jbm-profilbild.png`. (Cal.com är bytt 2026-12-03.)
-- Enhetliga porträtt.
+- Nya porträtt tagna på samma sätt (samma avstånd, ljus och vinkel), körda genom `scripts/portraits_bw.py`. Dagens
+  frilagda porträtt är enhetliga, men Malik (långt bort, svagt ljus) och Bari (motljus) blir sämre än de andra.
 - Johans AI-102-badge (Credly) när den finns.

@@ -133,7 +133,11 @@ def main() -> int:
 
     OUT.mkdir(exist_ok=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        try:
+            browser = pw.chromium.launch()
+        except Exception:
+            # Förinstallerad Chromium i vissa miljöer (t.ex. Claude Code i molnet).
+            browser = pw.chromium.launch(executable_path="/opt/pw-browsers/chromium")
         page = browser.new_page()
         for p in DATA["people"]:
             for lang in ("sv", "en"):
